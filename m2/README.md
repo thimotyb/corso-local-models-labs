@@ -153,3 +153,21 @@ For each runtime:
 | llama.cpp |  | 8192 |  |  |  |  |  |  |  |
 
 The purpose is to learn how to make a controlled measurement on the target machine, not to establish a universal winner. See the [Ollama API](https://docs.ollama.com/api/chat), [Ollama Modelfile reference](https://docs.ollama.com/modelfile), and [llama.cpp server documentation](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) for version-specific options.
+
+## Automated GPU run
+
+`benchmark.py` implements the experiment using native raw-completion APIs so both
+runtimes receive exactly the same formatted prompt. It requires an already
+downloaded Qwen3-0.6B Q8_0 GGUF and a CUDA llama-server build:
+
+```bash
+python m2/benchmark.py --gguf /absolute/path/Qwen3-0.6B-Q8_0.gguf \
+  --llama-server /absolute/path/llama-server --output m2/results/run-01
+```
+
+It starts the servers sequentially on loopback, imports a temporary Ollama model
+alias, saves warm-up and three repetitions with native timing fields and complete
+outputs, captures placement and startup logs, then unloads/removes the alias and
+stops its servers. It refuses to reuse existing servers or overwrite a run folder.
+Do not run alongside another GPU job. Cache behavior and implementation details
+can still differ; inspect prompt token counts before comparing prefill time.

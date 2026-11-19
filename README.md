@@ -8,12 +8,16 @@ Hands-on notebooks and data for the course on local language models. This reposi
 | --- | --- |
 | `m1/` | Three M1 notebooks: focused BERT tokenization, extended text classification, and Hugging Face Hub model search with memory estimates. |
 | `m2/` | A hardware-specific worksheet to run the same GGUF model with Ollama and llama.cpp and compare throughput. |
+| `m3/` | CUDA context-scaling benchmark: separate prefill/decode, allocator peaks and saved outputs. |
+| `m4/` | BF16/INT8/NF4 comparison with a fixed English/Italian diagnostic quality set. |
+| `m7/` | PEFT QLoRA ticket routing: saved splits, baseline, training, adapter reload and held-out evaluation. |
+| `m10/` | vLLM startup capture, streamed latency, concurrency sweep and device monitoring. |
 | `m5/` | A weather tool built step by step (mock, FastAPI over OpenWeather, MCP) and a tool-calling loop for a local model. |
 | `m8/` | Five notebooks on Retrieval-Augmented Generation with Chroma, LangChain and local models, plus all the data they use; a LiteLLM gateway example. Fully offline once the models are downloaded. |
 | `m15/` | Compact local judges and decision models (OpenDecider, a chat model as judge, a classical classifier): typed questions, calibration metrics, cascades. Runs on CPU. |
 | `scripts/` | Data preparation scripts (only needed to refresh the saved web pages). |
 
-More labs (quantization, fine-tuning, serving) will be added in their own folders.
+See `GPU-LABS.md` for coordination with the course repository and saved GPU results.
 
 ## Prerequisites
 

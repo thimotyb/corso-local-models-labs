@@ -1,0 +1,47 @@
+{
+  "p95_target_ms": 2000,
+  "rows": [
+    {
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 2048,
+      "throughput_tokens_s": 229.18830152101523,
+      "median_p95_latency_ms": 1179.724417000216
+    },
+    {
+      "max_num_seqs": 1,
+      "max_num_batched_tokens": 2048,
+      "throughput_tokens_s": 68.25663598087291,
+      "median_p95_latency_ms": 3882.666517000416
+    },
+    {
+      "max_num_seqs": 4,
+      "max_num_batched_tokens": 2048,
+      "throughput_tokens_s": 261.1135635584969,
+      "median_p95_latency_ms": 998.6613849996502
+    },
+    {
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 512,
+      "throughput_tokens_s": 257.56878469285226,
+      "median_p95_latency_ms": 1022.3069199996644
+    },
+    {
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 1024,
+      "throughput_tokens_s": 262.45508101150193,
+      "median_p95_latency_ms": 992.7193260000422
+    }
+  ],
+  "fastest": {
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 1024,
+    "throughput_tokens_s": 262.45508101150193,
+    "median_p95_latency_ms": 992.7193260000422
+  },
+  "fastest_meeting_target": {
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 1024,
+    "throughput_tokens_s": 262.45508101150193,
+    "median_p95_latency_ms": 992.7193260000422
+  }
+}

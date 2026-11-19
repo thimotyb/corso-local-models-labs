@@ -1,0 +1,2 @@
+FROM /home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+PARAMETER num_ctx 8192

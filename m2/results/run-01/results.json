@@ -1,0 +1,1069 @@
+{
+  "gguf": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+  "bytes": 639446688,
+  "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "model_repo": "Qwen/Qwen3-0.6B-GGUF",
+  "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+  "quantization": "Q8_0",
+  "context": 8192,
+  "max_output_tokens": 128,
+  "prompt": "<|im_start|>user\nExplain why a local inference runtime needs model weights in memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "runs": [
+    {
+      "runtime": "ollama",
+      "repeat": -1,
+      "warmup": true,
+      "wall_seconds": 13.950224055000035,
+      "raw": {
+        "model": "course-m2-qwen3-q8",
+        "created_at": "2026-11-19T08:44:09.094074981Z",
+        "response": "A **local inference runtime** (often used in edge devices or embedded systems) requires **model weights in memory** for several key reasons:\n\n1. **Efficiency of Execution**:  \n   - Model weights are stored in the device's RAM, which is a limited resource. If the model were to be loaded into the CPU or GPU, it would require more memory and processing power.\n\n2. **Speed of Processing**:  \n   - Inference tasks (like image recognition, speech-to-text) can only be completed if the weights are available in memory. Without them, the model cannot be executed quickly enough.\n\n3. **Memory Constraints**:",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 13949357941,
+        "load_duration": 7513607299,
+        "prompt_eval_count": 25,
+        "prompt_eval_duration": 5890991000,
+        "eval_count": 128,
+        "eval_duration": 542446000
+      },
+      "tokens_s": 235.96818853858264
+    },
+    {
+      "runtime": "ollama",
+      "repeat": 0,
+      "warmup": false,
+      "wall_seconds": 0.6345441670000582,
+      "raw": {
+        "model": "course-m2-qwen3-q8",
+        "created_at": "2026-11-19T08:44:09.729105386Z",
+        "response": "A **local inference runtime** (often used in edge devices or embedded systems) requires **model weights in memory** for several key reasons:\n\n1. **Efficiency and Resource Constraints**:  \n   - In environments with limited processing power, memory is a critical resource. If the model weights were stored on disk instead of in RAM, they would take up significant space and could be inaccessible during runtime.\n\n2. **On-the-fly Processing**:  \n   - During inference (e.g., real-time tasks like image recognition or speech-to-text), the model must process data locally. Storing weights in memory ensures that the model can run quickly without relying",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 633873620,
+        "load_duration": 144493062,
+        "prompt_eval_count": 25,
+        "prompt_eval_duration": 3914000,
+        "eval_count": 128,
+        "eval_duration": 473965000
+      },
+      "tokens_s": 270.062135389744
+    },
+    {
+      "runtime": "ollama",
+      "repeat": 1,
+      "warmup": false,
+      "wall_seconds": 0.6253041300001314,
+      "raw": {
+        "model": "course-m2-qwen3-q8",
+        "created_at": "2026-11-19T08:44:10.354806061Z",
+        "response": "A **local inference runtime** (often used in edge devices or embedded systems) requires **model weights in memory** for several key reasons:\n\n1. **Efficiency and Resource Constraints**:  \n   - In environments with limited processing power, memory is a critical resource. If the model weights were stored on disk instead of in RAM, they would take up significant space and could be inaccessible during runtime.\n\n2. **On-the-fly Processing**:  \n   - During inference (e.g., real-time tasks like image recognition or speech-to-text), the model must process data locally. Storing weights in memory ensures that the model can run quickly without relying",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 624588205,
+        "load_duration": 136347641,
+        "prompt_eval_count": 25,
+        "prompt_eval_duration": 3957000,
+        "eval_count": 128,
+        "eval_duration": 472064000
+      },
+      "tokens_s": 271.14967462039044
+    },
+    {
+      "runtime": "ollama",
+      "repeat": 2,
+      "warmup": false,
+      "wall_seconds": 0.6272402209997381,
+      "raw": {
+        "model": "course-m2-qwen3-q8",
+        "created_at": "2026-11-19T08:44:20.263545853Z",
+        "response": "A **local inference runtime** (often used in edge devices or embedded systems) requires **model weights in memory** for several key reasons:\n\n1. **Efficiency and Resource Constraints**:  \n   - In environments with limited processing power, memory is a critical resource. If the model weights were stored on disk instead of in RAM, they would take up significant space and could be inaccessible during runtime.\n\n2. **On-the-fly Processing**:  \n   - During inference (e.g., real-time tasks like image recognition or speech-to-text), the model must process data locally. Storing weights in memory ensures that the model can run quickly without relying",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 626576069,
+        "load_duration": 142985690,
+        "prompt_eval_count": 25,
+        "prompt_eval_duration": 4442000,
+        "eval_count": 128,
+        "eval_duration": 478065000
+      },
+      "tokens_s": 267.74601780092667
+    },
+    {
+      "runtime": "llama.cpp",
+      "repeat": -1,
+      "warmup": true,
+      "wall_seconds": 0.43660077000004094,
+      "raw": {
+        "index": 0,
+        "content": "A local inference runtime (also known as a lightweight model execution engine) needs **model weights in memory** for several key reasons:\n\n1. **Execution Efficiency**:  \n   When a model is run locally, the weights are stored in memory to allow the model to be executed quickly. This reduces the need for external storage and speeds up the inference process.\n\n2. **Model Adaptability**:  \n   The weights are used to compute the model's output, and they are stored in memory to enable dynamic adaptation of the model during runtime.\n\n3. **Memory Constraints**:  \n   Local inference runs often have limited memory, so storing weights in memory is",
+        "tokens": [],
+        "id_slot": 0,
+        "stop": true,
+        "model": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+        "tokens_predicted": 128,
+        "tokens_evaluated": 25,
+        "generation_settings": {
+          "seed": 42,
+          "temperature": 0.0,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ],
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "stop": [],
+          "max_tokens": 128,
+          "n_predict": 128,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "logit_bias": [],
+          "n_probs": 0,
+          "min_keep": 0,
+          "grammar": "",
+          "grammar_lazy": false,
+          "grammar_triggers": [],
+          "preserved_tokens": [],
+          "chat_format": "Content-only",
+          "reasoning_format": "deepseek",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "prompt": "<|im_start|>user\nExplain why a local inference runtime needs model weights in memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "has_new_line": true,
+        "truncated": false,
+        "stop_type": "limit",
+        "stopping_word": "",
+        "tokens_cached": 152,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 25,
+          "prompt_ms": 31.648,
+          "prompt_per_token_ms": 1.26592,
+          "prompt_per_second": 789.9393326592517,
+          "predicted_n": 128,
+          "predicted_ms": 403.402,
+          "predicted_per_token_ms": 3.1763937007874015,
+          "predicted_per_second": 314.8224351887199
+        }
+      },
+      "tokens_s": 314.8224351887199
+    },
+    {
+      "runtime": "llama.cpp",
+      "repeat": 0,
+      "warmup": false,
+      "wall_seconds": 0.4117473050000626,
+      "raw": {
+        "index": 0,
+        "content": "A local inference runtime (also known as a lightweight model execution engine) needs **model weights in memory** for several key reasons:\n\n### 1. **Execution Efficiency**\n   - Model weights are stored in memory to allow the inference runtime to quickly load and process the model without requiring disk access. This reduces latency and improves performance.\n\n### 2. **Model Adaptability**\n   - Model weights are essential for adapting the model to different tasks or environments. For example, a model trained for image recognition can be fine-tuned for speech recognition if the weights are stored in memory.\n\n### 3. **Memory Constraints**\n   - In environments",
+        "tokens": [],
+        "id_slot": 0,
+        "stop": true,
+        "model": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+        "tokens_predicted": 128,
+        "tokens_evaluated": 25,
+        "generation_settings": {
+          "seed": 42,
+          "temperature": 0.0,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ],
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "stop": [],
+          "max_tokens": 128,
+          "n_predict": 128,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "logit_bias": [],
+          "n_probs": 0,
+          "min_keep": 0,
+          "grammar": "",
+          "grammar_lazy": false,
+          "grammar_triggers": [],
+          "preserved_tokens": [],
+          "chat_format": "Content-only",
+          "reasoning_format": "deepseek",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "prompt": "<|im_start|>user\nExplain why a local inference runtime needs model weights in memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "has_new_line": true,
+        "truncated": false,
+        "stop_type": "limit",
+        "stopping_word": "",
+        "tokens_cached": 152,
+        "timings": {
+          "cache_n": 24,
+          "prompt_n": 1,
+          "prompt_ms": 3.138,
+          "prompt_per_token_ms": 3.138,
+          "prompt_per_second": 318.6743148502231,
+          "predicted_n": 128,
+          "predicted_ms": 396.36,
+          "predicted_per_token_ms": 3.120944881889764,
+          "predicted_per_second": 320.4157836310425
+        }
+      },
+      "tokens_s": 320.4157836310425
+    },
+    {
+      "runtime": "llama.cpp",
+      "repeat": 1,
+      "warmup": false,
+      "wall_seconds": 0.40456145399957677,
+      "raw": {
+        "index": 0,
+        "content": "A local inference runtime (also known as a lightweight model execution engine) needs **model weights in memory** for several key reasons:\n\n### 1. **Execution Efficiency**\n   - Model weights are stored in memory to allow the inference runtime to quickly load and process the model without requiring disk access. This reduces latency and improves performance.\n\n### 2. **Model Adaptability**\n   - Model weights are essential for adapting the model to different tasks or environments. For example, a model trained for image recognition can be fine-tuned for speech recognition if the weights are stored in memory.\n\n### 3. **Memory Constraints**\n   - In environments",
+        "tokens": [],
+        "id_slot": 0,
+        "stop": true,
+        "model": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+        "tokens_predicted": 128,
+        "tokens_evaluated": 25,
+        "generation_settings": {
+          "seed": 42,
+          "temperature": 0.0,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ],
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "stop": [],
+          "max_tokens": 128,
+          "n_predict": 128,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "logit_bias": [],
+          "n_probs": 0,
+          "min_keep": 0,
+          "grammar": "",
+          "grammar_lazy": false,
+          "grammar_triggers": [],
+          "preserved_tokens": [],
+          "chat_format": "Content-only",
+          "reasoning_format": "deepseek",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "prompt": "<|im_start|>user\nExplain why a local inference runtime needs model weights in memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "has_new_line": true,
+        "truncated": false,
+        "stop_type": "limit",
+        "stopping_word": "",
+        "tokens_cached": 152,
+        "timings": {
+          "cache_n": 24,
+          "prompt_n": 1,
+          "prompt_ms": 3.247,
+          "prompt_per_token_ms": 3.247,
+          "prompt_per_second": 307.9765937788728,
+          "predicted_n": 128,
+          "predicted_ms": 389.766,
+          "predicted_per_token_ms": 3.0690236220472444,
+          "predicted_per_second": 325.8365275575602
+        }
+      },
+      "tokens_s": 325.8365275575602
+    },
+    {
+      "runtime": "llama.cpp",
+      "repeat": 2,
+      "warmup": false,
+      "wall_seconds": 0.39911342699997476,
+      "raw": {
+        "index": 0,
+        "content": "A local inference runtime (also known as a lightweight model execution engine) needs **model weights in memory** for several key reasons:\n\n### 1. **Execution Efficiency**\n   - Model weights are stored in memory to allow the inference runtime to quickly load and process the model without requiring disk access. This reduces latency and improves performance.\n\n### 2. **Model Adaptability**\n   - Model weights are essential for adapting the model to different tasks or environments. For example, a model trained for image recognition can be fine-tuned for speech recognition if the weights are stored in memory.\n\n### 3. **Memory Constraints**\n   - In environments",
+        "tokens": [],
+        "id_slot": 0,
+        "stop": true,
+        "model": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+        "tokens_predicted": 128,
+        "tokens_evaluated": 25,
+        "generation_settings": {
+          "seed": 42,
+          "temperature": 0.0,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ],
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "stop": [],
+          "max_tokens": 128,
+          "n_predict": 128,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "logit_bias": [],
+          "n_probs": 0,
+          "min_keep": 0,
+          "grammar": "",
+          "grammar_lazy": false,
+          "grammar_triggers": [],
+          "preserved_tokens": [],
+          "chat_format": "Content-only",
+          "reasoning_format": "deepseek",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "prompt": "<|im_start|>user\nExplain why a local inference runtime needs model weights in memory.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "has_new_line": true,
+        "truncated": false,
+        "stop_type": "limit",
+        "stopping_word": "",
+        "tokens_cached": 152,
+        "timings": {
+          "cache_n": 24,
+          "prompt_n": 1,
+          "prompt_ms": 3.196,
+          "prompt_per_token_ms": 3.196,
+          "prompt_per_second": 312.89111389236547,
+          "predicted_n": 128,
+          "predicted_ms": 394.804,
+          "predicted_per_token_ms": 3.1086929133858265,
+          "predicted_per_second": 321.6786050799891
+        }
+      },
+      "tokens_s": 321.6786050799891
+    }
+  ],
+  "gpu_samples": [
+    {
+      "runtime": "ollama.log",
+      "time": 1795077833.9510093,
+      "raw": "530, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077834.1975145,
+      "raw": "530, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077834.4401126,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077834.703365,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077834.9689784,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077835.219267,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077835.467571,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077835.7284503,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077835.4771545,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077835.7451558,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077836.0017054,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077836.2496955,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077836.6409655,
+      "raw": "530, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077836.8834918,
+      "raw": "530, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077837.1284132,
+      "raw": "530, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077837.361109,
+      "raw": "657, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077837.597082,
+      "raw": "657, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077837.8327806,
+      "raw": "2229, 16"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077838.070811,
+      "raw": "2245, 24"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077838.30863,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077838.545225,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077838.7792354,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077839.0123975,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077839.2450228,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077839.4837034,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077839.7154808,
+      "raw": "2245, 0"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077839.9526734,
+      "raw": "2245, 0"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077840.1866422,
+      "raw": "2245, 0"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077840.415853,
+      "raw": "2245, 0"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077840.6572063,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077840.9022396,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077840.6309927,
+      "raw": "2245, 0"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077840.8788362,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077841.1118665,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077841.3460317,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077841.575603,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077841.8066738,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077842.036746,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077842.2703764,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077842.5024564,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077842.7368422,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077842.9644132,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077843.1978679,
+      "raw": "2245, 7"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077843.4286473,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077843.6628015,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077843.8966672,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077844.1559184,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077844.390883,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077844.6251116,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077844.8539681,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.084679,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.3147256,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.557179,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.7886574,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.5263088,
+      "raw": "2245, 1"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.7568457,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077845.9882252,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077846.2187772,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077846.4483776,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077846.676675,
+      "raw": "2245, 4"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077846.9040368,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077847.1348765,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077847.370822,
+      "raw": "2245, 2"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077847.6015637,
+      "raw": "2245, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077847.8348305,
+      "raw": "2245, 4"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077848.066841,
+      "raw": "2245, 4"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077848.3004026,
+      "raw": "2245, 5"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077848.5337043,
+      "raw": "2245, 3"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077848.7699606,
+      "raw": "2245, 62"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077848.9999783,
+      "raw": "2245, 67"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077849.2299638,
+      "raw": "2245, 65"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077849.4643476,
+      "raw": "2245, 20"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077849.6951122,
+      "raw": "2245, 67"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077849.9371612,
+      "raw": "2245, 23"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077850.1754153,
+      "raw": "2245, 67"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077850.4101605,
+      "raw": "2245, 67"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077850.6391714,
+      "raw": "2245, 23"
+    },
+    {
+      "runtime": "ollama.log",
+      "time": 1795077850.868445,
+      "raw": "2245, 66"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077851.6673706,
+      "raw": "2211, 1"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077851.8958733,
+      "raw": "2211, 64"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077852.1208215,
+      "raw": "2211, 78"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077852.3438067,
+      "raw": "2211, 75"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077852.5682342,
+      "raw": "2211, 74"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077852.7945967,
+      "raw": "2211, 79"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077853.019883,
+      "raw": "2211, 80"
+    },
+    {
+      "runtime": "llama.log",
+      "time": 1795077853.244109,
+      "raw": "2211, 78"
+    }
+  ],
+  "nvidia_smi": "Thu Nov 19 09:43:50 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 590.57                 Driver Version: 591.86         CUDA Version: 13.1     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5060 Ti     On  |   00000000:01:00.0 Off |                  N/A |\n|  0%   49C    P8              9W /  180W |     530MiB /  16311MiB |      3%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A              25      G   /Xwayland                             N/A      |\n+-----------------------------------------------------------------------------------------+\n",
+  "ollama_version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.30.8\n",
+  "llama_version": "version: 1.0.0-dev (build 1, commit 76f186d)\nbuilt with GNU 13.3.0 for Linux x86_64\n",
+  "ollama_runtime_version": {
+    "version": "0.30.8"
+  },
+  "ollama_placement": {
+    "models": [
+      {
+        "name": "course-m2-qwen3-q8:latest",
+        "model": "course-m2-qwen3-q8:latest",
+        "size": 1644345425,
+        "digest": "b5ab9bbb18ef7a1b1a2d168c608903efa22b61d3d3810cd42217239297626978",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "596.05M",
+          "quantization_level": "Q8_0"
+        },
+        "expires_at": "2026-11-19T09:49:20.263672945+01:00",
+        "size_vram": 1644345425,
+        "context_length": 8192
+      }
+    ]
+  },
+  "llama_command": [
+    "/tmp/local-models-llama-source/build/bin/llama-server",
+    "-m",
+    "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-ngl",
+    "all",
+    "-fa",
+    "on",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "llama_props": {
+    "default_generation_settings": {
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      },
+      "n_ctx": 8192
+    },
+    "total_slots": 1,
+    "model_alias": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+    "model_ftype": "Q8_0",
+    "model_path": "/home/thimoty/git/corso-local-models-labs/.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+    "modalities": {
+      "vision": false,
+      "video": false,
+      "audio": false
+    },
+    "media_marker": "<__media_QWj5shZYIgUwxsU2ZPlYlnwgYd8CULov__>",
+    "endpoint_slots": true,
+    "endpoint_props": false,
+    "endpoint_metrics": false,
+    "ui": true,
+    "ui_settings": {},
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+    "chat_template_caps": {
+      "supports_object_arguments": true,
+      "supports_parallel_tool_calls": true,
+      "supports_preserve_reasoning": false,
+      "supports_reasoning_effort": false,
+      "supports_string_content": true,
+      "supports_system_role": true,
+      "supports_tool_calls": true,
+      "supports_tools": true,
+      "supports_typed_content": false,
+      "reasoning_effort_levels": [],
+      "reasoning_effort_rejected": []
+    },
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|im_end|>",
+    "build_info": "b1-76f186d",
+    "is_sleeping": false,
+    "cors_proxy_enabled": false
+  },
+  "medians": {
+    "ollama": 270.062135389744,
+    "llama.cpp": 321.6786050799891
+  },
+  "status": "complete"
+}

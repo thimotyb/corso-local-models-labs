@@ -1,0 +1,164 @@
+{
+  "train": [
+    {
+      "text": "I was charged twice",
+      "label": "A17"
+    },
+    {
+      "text": "Please refund my payment",
+      "label": "A17"
+    },
+    {
+      "text": "The invoice amount is wrong",
+      "label": "A17"
+    },
+    {
+      "text": "My card was debited again",
+      "label": "A17"
+    },
+    {
+      "text": "I need a copy of my receipt",
+      "label": "A17"
+    },
+    {
+      "text": "Cancel this charge",
+      "label": "A17"
+    },
+    {
+      "text": "There is an error in my bill",
+      "label": "A17"
+    },
+    {
+      "text": "Why did the subscription price increase?",
+      "label": "A17"
+    },
+    {
+      "text": "The app crashes on startup",
+      "label": "B42"
+    },
+    {
+      "text": "I cannot log in",
+      "label": "B42"
+    },
+    {
+      "text": "The screen is blank",
+      "label": "B42"
+    },
+    {
+      "text": "The upload fails with an error",
+      "label": "B42"
+    },
+    {
+      "text": "Reset my password please",
+      "label": "B42"
+    },
+    {
+      "text": "The server is down",
+      "label": "B42"
+    },
+    {
+      "text": "The software freezes every minute",
+      "label": "B42"
+    },
+    {
+      "text": "The API returns error 500",
+      "label": "B42"
+    },
+    {
+      "text": "Send a quote for twenty licences",
+      "label": "C93"
+    },
+    {
+      "text": "I want to buy your product",
+      "label": "C93"
+    },
+    {
+      "text": "Can we schedule a product demo?",
+      "label": "C93"
+    },
+    {
+      "text": "What plans do you offer?",
+      "label": "C93"
+    },
+    {
+      "text": "Our team needs a pricing proposal",
+      "label": "C93"
+    },
+    {
+      "text": "Do you sell enterprise subscriptions?",
+      "label": "C93"
+    },
+    {
+      "text": "We are interested in purchasing seats",
+      "label": "C93"
+    },
+    {
+      "text": "Can a representative call about a new contract?",
+      "label": "C93"
+    }
+  ],
+  "validation": [
+    {
+      "text": "I cannot find the invoice",
+      "label": "A17"
+    },
+    {
+      "text": "Return the money to my card",
+      "label": "A17"
+    },
+    {
+      "text": "My login token is rejected",
+      "label": "B42"
+    },
+    {
+      "text": "The application will not open",
+      "label": "B42"
+    },
+    {
+      "text": "Please show us the product before we buy",
+      "label": "C93"
+    },
+    {
+      "text": "How much is a team subscription?",
+      "label": "C93"
+    }
+  ],
+  "test": [
+    {
+      "text": "The monthly fee appears twice on my statement",
+      "label": "A17"
+    },
+    {
+      "text": "Ho ricevuto un addebito duplicato",
+      "label": "A17"
+    },
+    {
+      "text": "Our accounting team needs a corrected tax invoice",
+      "label": "A17"
+    },
+    {
+      "text": "After the update the dashboard stops responding",
+      "label": "B42"
+    },
+    {
+      "text": "Non riesco ad accedere al sistema",
+      "label": "B42"
+    },
+    {
+      "text": "All requests to the service are timing out",
+      "label": "B42"
+    },
+    {
+      "text": "We are evaluating vendors and would like a commercial offer",
+      "label": "C93"
+    },
+    {
+      "text": "Vorremmo acquistare cinquanta licenze",
+      "label": "C93"
+    },
+    {
+      "text": "Arrange a demonstration for our procurement department",
+      "label": "C93"
+    }
+  ]
+}

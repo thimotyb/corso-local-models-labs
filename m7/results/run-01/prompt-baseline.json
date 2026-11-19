@@ -1,0 +1,63 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "system": "Route each support ticket to its internal queue. Return exactly one queue code: A17, B42, or C93. No explanation. A17 handles billing. B42 handles technical support. C93 handles sales.",
+  "cases": [
+    {
+      "text": "The monthly fee appears twice on my statement",
+      "label": "A17",
+      "answer": "The issue is likely with the **B42** queue",
+      "correct": false
+    },
+    {
+      "text": "Ho ricevuto un addebito duplicato",
+      "label": "A17",
+      "answer": "Se ricevete un addebito duplicato, significa",
+      "correct": false
+    },
+    {
+      "text": "Our accounting team needs a corrected tax invoice",
+      "label": "A17",
+      "answer": "The accounting team is responsible for processing and correcting tax invoices.",
+      "correct": false
+    },
+    {
+      "text": "After the update the dashboard stops responding",
+      "label": "B42",
+      "answer": "After the update, the dashboard stopped responding. This could be",
+      "correct": false
+    },
+    {
+      "text": "Non riesco ad accedere al sistema",
+      "label": "B42",
+      "answer": "Se non riesci ad accedere al sistema, potrebbe",
+      "correct": false
+    },
+    {
+      "text": "All requests to the service are timing out",
+      "label": "B42",
+      "answer": "It appears that there are some requests to the service are timing",
+      "correct": false
+    },
+    {
+      "text": "We are evaluating vendors and would like a commercial offer",
+      "label": "C93",
+      "answer": "The evaluation of vendors is a process that involves assessing their capabilities",
+      "correct": false
+    },
+    {
+      "text": "Vorremmo acquistare cinquanta licenze",
+      "label": "C93",
+      "answer": "The message \"Vorremmo acquistare cinqu",
+      "correct": false
+    },
+    {
+      "text": "Arrange a demonstration for our procurement department",
+      "label": "C93",
+      "answer": "To arrange a demonstration for the procurement department, we can assign",
+      "correct": false
+    }
+  ],
+  "correct": 0,
+  "total": 9
+}

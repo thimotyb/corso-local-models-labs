@@ -1,0 +1,118 @@
+"""Measure actual CUDA inference; save every repeat and output (no external APIs)."""
+import argparse
+import importlib.metadata
+import json
+import platform
+import statistics
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import torch
+from huggingface_hub import snapshot_download
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', default='Qwen/Qwen3-0.6B')
+    parser.add_argument('--revision', default='c1899de289a04d12100db370d81485cdf75e47ca')
+    parser.add_argument('--precision', choices=['bf16', 'int8', 'nf4'], default='bf16')
+    parser.add_argument('--contexts', type=int, nargs='+', default=[128, 512, 2048])
+    parser.add_argument('--tokens', type=int, default=64)
+    parser.add_argument('--repeats', type=int, default=3)
+    parser.add_argument('--local-files-only', action='store_true')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if min(args.contexts + [args.tokens, args.repeats]) < 1:
+        parser.error('contexts, tokens and repeats must be positive')
+    if not torch.cuda.is_available():
+        raise RuntimeError('CUDA required; CPU fallback would invalidate this lab')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    report = {'started_utc': datetime.now(timezone.utc).isoformat(),
+              'settings': {**vars(args), 'output': str(args.output)},
+              'platform': platform.platform(),
+              'versions': {p: importlib.metadata.version(p) for p in
+                           ['torch', 'transformers', 'accelerate', 'bitsandbytes']},
+              'gpu': torch.cuda.get_device_name(0),
+              'nvidia_smi': subprocess.check_output(['nvidia-smi'], text=True),
+              'runs': [], 'status': 'running'}
+
+    def save():
+        args.output.write_text(json.dumps(report, indent=2) + '\n')
+
+    save()
+    try:
+        torch.manual_seed(42)
+        snapshot = snapshot_download(args.model, revision=args.revision,
+                                     local_files_only=args.local_files_only)
+        tokenizer = AutoTokenizer.from_pretrained(snapshot)
+        kwargs = dict(torch_dtype=torch.bfloat16,
+                      device_map={'': 0}, attn_implementation='sdpa')
+        if args.precision != 'bf16':
+            kwargs['quantization_config'] = BitsAndBytesConfig(
+                load_in_8bit=args.precision == 'int8', load_in_4bit=args.precision == 'nf4',
+                bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
+                bnb_4bit_use_double_quant=True)
+        start = time.perf_counter()
+        model = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs).eval()
+        torch.cuda.synchronize()
+        report['load_seconds'] = time.perf_counter() - start
+        report['resolved_revision'] = Path(snapshot).name
+        report['model_footprint_bytes'] = model.get_memory_footprint()
+        report['device_map'] = {k: str(v) for k, v in model.hf_device_map.items()}
+        # Synthetic exact-length inputs isolate context scaling, not answer quality.
+        seed = tokenizer.encode('Local models keep weights and key value caches in GPU memory. ',
+                                add_special_tokens=False)
+        with torch.inference_mode():
+            for context in args.contexts:
+                ids = torch.tensor([(seed * (context // len(seed) + 1))[:context]], device='cuda')
+                for repeat in range(-1, args.repeats):
+                    torch.cuda.reset_peak_memory_stats()
+                    torch.cuda.synchronize()
+                    start = time.perf_counter()
+                    result = model(input_ids=ids, use_cache=True)
+                    token = result.logits[:, -1:].argmax(-1)
+                    cache = result.past_key_values
+                    del result
+                    torch.cuda.synchronize()
+                    prefill = time.perf_counter() - start
+                    generated = [token.item()]
+                    start = time.perf_counter()
+                    for _ in range(args.tokens - 1):
+                        result = model(input_ids=token, past_key_values=cache, use_cache=True)
+                        token = result.logits[:, -1:].argmax(-1)
+                        cache = result.past_key_values
+                        generated.append(token.item())
+                        del result
+                    torch.cuda.synchronize()
+                    decode = time.perf_counter() - start
+                    row = dict(context_tokens=context, repeat=repeat, warmup=repeat == -1,
+                               prefill_seconds=prefill, decode_seconds=decode,
+                               output_tokens=args.tokens,
+                               decode_tokens_per_second=(args.tokens - 1) / decode,
+                               peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                               peak_reserved_bytes=torch.cuda.max_memory_reserved(),
+                               output=tokenizer.decode(generated))
+                    report['runs'].append(row)
+                    del cache, token
+                    save()
+                    print(json.dumps({k: v for k, v in row.items() if k != 'output'}), flush=True)
+        report['summary'] = []
+        for context in args.contexts:
+            rows = [r for r in report['runs'] if r['context_tokens'] == context and not r['warmup']]
+            report['summary'].append(dict(context_tokens=context,
+                median_prefill_ms=statistics.median(r['prefill_seconds'] for r in rows) * 1000,
+                median_decode_tokens_s=statistics.median(r['decode_tokens_per_second'] for r in rows),
+                peak_allocated_mib=max(r['peak_allocated_bytes'] for r in rows) / 2**20))
+        report['status'] = 'complete'
+    except Exception as exc:
+        report.update(status='failed', error=f'{type(exc).__name__}: {exc}')
+        raise
+    finally:
+        save()
+
+
+if __name__ == '__main__':
+    main()

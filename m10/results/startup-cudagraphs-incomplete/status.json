@@ -1,0 +1,6 @@
+{
+  "status": "interrupted",
+  "reason": "Full decode CUDA-graph capture remained at 0/4 for about 46 seconds after piecewise capture completed; interrupted to test eager execution.",
+  "scope": "Incomplete startup only; no request benchmark was run. This does not establish that CUDA graphs are unsupported on the GPU.",
+  "cleanup": "Runner terminated its own server process group; device memory returned to the desktop baseline."
+}

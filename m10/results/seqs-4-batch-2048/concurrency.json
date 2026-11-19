@@ -1,0 +1,706 @@
+{
+  "settings": {
+    "url": "http://127.0.0.1:8000",
+    "model": "Qwen/Qwen3-0.6B",
+    "concurrency": [
+      4
+    ],
+    "requests": 16,
+    "repeats": 3,
+    "output": "/home/thimoty/git/corso-local-models-labs/m10/results/seqs-4-batch-2048/concurrency.json"
+  },
+  "runs": [
+    {
+      "concurrency": 4,
+      "repeat": 0,
+      "wall_seconds": 3.9981909469997845,
+      "requests": [
+        {
+          "index": 40000,
+          "ttft_seconds": 0.07348976599996604,
+          "latency_seconds": 1.0197745350001242,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, or **RoBERTa**. They are used to store and retrieve information about the model's weights and key-value (KV) caches during inference. Here"
+        },
+        {
+          "index": 40001,
+          "ttft_seconds": 0.0577635529998588,
+          "latency_seconds": 1.0183781259997886,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "**Request 40001: Explain how local model weights and KV caches use memory**\n\nLocal model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, **RoBERTa**, and others. These components store"
+        },
+        {
+          "index": 40002,
+          "ttft_seconds": 0.07239574400000492,
+          "latency_seconds": 1.0184522079998715,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, and **RoBERTa**. They are used to store and retrieve information that is critical for the model's performance, particularly during inference. Here's a"
+        },
+        {
+          "index": 40003,
+          "ttft_seconds": 0.07190125399984026,
+          "latency_seconds": 1.0181542219997937,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, **RoBERTa**, and others. They are used to store and retrieve information that helps the model process input sequences more efficiently. Here's a detailed explanation"
+        },
+        {
+          "index": 40004,
+          "ttft_seconds": 0.036499756000011985,
+          "latency_seconds": 0.9988323719999244,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs), such as those found in **GPT**, **BERT**, and **RoBERTa**. These components are responsible for **memory usage** and **cache efficiency**, which are critical for performance and"
+        },
+        {
+          "index": 40005,
+          "ttft_seconds": 0.03566060299999663,
+          "latency_seconds": 0.9984833620001154,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs), such as those found in **GPT**, **BERT**, and **RoBERTa**. These components are responsible for **memory usage** and **cache efficiency**, which are critical for performance and"
+        },
+        {
+          "index": 40006,
+          "ttft_seconds": 0.049666676000015286,
+          "latency_seconds": 0.9988664749998861,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, **RoBERTa**, and others. They are used to store and retrieve information that helps the model process input sequences efficiently. Here's a detailed explanation of"
+        },
+        {
+          "index": 40007,
+          "ttft_seconds": 0.04959292400008053,
+          "latency_seconds": 0.9988776340001095,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs), such as those found in **GPT**, **BERT**, and **RoBERTa**. These components are responsible for **memory usage** and **cache efficiency**, which are critical for performance and"
+        },
+        {
+          "index": 40008,
+          "ttft_seconds": 0.03452726600016831,
+          "latency_seconds": 0.9945306880003955,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, and **RoBERTa**. They are used to store and retrieve information that is critical for the model's performance, particularly during inference. Here's a"
+        },
+        {
+          "index": 40009,
+          "ttft_seconds": 0.048663781999948696,
+          "latency_seconds": 0.9950365360000433,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, and **RoBERTa**. They are used to store and retrieve information that is critical for the model's performance, such as the **weights** of"
+        },
+        {
+          "index": 40010,
+          "ttft_seconds": 0.0482679530000496,
+          "latency_seconds": 0.9943767419999858,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, or **RoBERTa**. They are used to store and retrieve information that is critical for the model's performance, particularly during inference. Here's a"
+        },
+        {
+          "index": 40011,
+          "ttft_seconds": 0.047915408999870124,
+          "latency_seconds": 0.9940974319997622,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, or **RoBERTa**. They are used to store and retrieve information that helps the model process input sequences more efficiently. Here's a detailed explanation of"
+        },
+        {
+          "index": 40012,
+          "ttft_seconds": 0.03469861099983973,
+          "latency_seconds": 0.9845244799998909,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs), such as those found in **GPT**, **BERT**, and **RoBERTa**. These components are responsible for **memory usage** and **cache efficiency**, which are critical for performance and"
+        },
+        {
+          "index": 40013,
+          "ttft_seconds": 0.048619014999985666,
+          "latency_seconds": 0.9847057759998279,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, or **RoBERTa**. They are used to store and retrieve information that helps the model process input sequences more efficiently. Here's a detailed explanation of"
+        },
+        {
+          "index": 40014,
+          "ttft_seconds": 0.048716205000346235,
+          "latency_seconds": 0.9847061620002933,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs), such as those found in **GPT**, **BERT**, or **RoBERTa**. These components are responsible for **memory usage** and **cache efficiency**, which are critical for performance and"
+        },
+        {
+          "index": 40015,
+          "ttft_seconds": 0.04861475799998516,
+          "latency_seconds": 0.984580122999887,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs), such as those found in **GPT**, **BERT**, or **RoBERTa**. These components are responsible for **memory usage** and **cache management**, which are critical for efficient computation"
+        }
+      ],
+      "throughput_tokens_s": 256.1158317784704,
+      "median_ttft_ms": 48.64139849996718,
+      "p95_ttft_ms": 73.48976599996604,
+      "p95_latency_ms": 1019.7745350001242
+    },
+    {
+      "concurrency": 4,
+      "repeat": 1,
+      "wall_seconds": 3.921665293999922,
+      "requests": [
+        {
+          "index": 40100,
+          "ttft_seconds": 0.03804020400002628,
+          "latency_seconds": 0.9914672840000094,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40100 is a specific error message related to the **Kubernetes** system, particularly when a **Kubernetes deployment** fails to load the model weights or the **KV caches** (Key-Value caches) from a local model. This typically occurs when the model is not properly loaded or the"
+        },
+        {
+          "index": 40101,
+          "ttft_seconds": 0.05114844399986396,
+          "latency_seconds": 0.9921487619999425,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40101 is a specific error message related to the **Kubernetes** system, particularly when a **Kubernetes deployment** fails to load the model weights and KV caches. This error typically occurs when the model weights and KV caches are not properly loaded into memory, which can be due to incorrect configuration"
+        },
+        {
+          "index": 40102,
+          "ttft_seconds": 0.05105191799975728,
+          "latency_seconds": 0.9921821039997667,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40102 is a specific error message related to the **Kubernetes** system, particularly when a **Kubernetes deployment** fails to load the model weights and KV caches. This error typically occurs when the model is not properly initialized or the cache is not available in the correct location.\n\n### Explanation of"
+        },
+        {
+          "index": 40103,
+          "ttft_seconds": 0.05084419500008153,
+          "latency_seconds": 0.9920810700000402,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40103 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use **memory** in a model training process.\n\n### Explanation of Local Model Weights and KV C"
+        },
+        {
+          "index": 40104,
+          "ttft_seconds": 0.03607628999998269,
+          "latency_seconds": 0.9786283519997596,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40104 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use memory in a model training process.\n\n### Explanation of Local Model Weights and KV Caches\n\n"
+        },
+        {
+          "index": 40105,
+          "ttft_seconds": 0.050222076999943965,
+          "latency_seconds": 0.9782910630001425,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40105 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. Let's break down how **local model weights and KV caches** use memory in a detailed explanation.\n\n---\n\n### **1. Local Model Weights"
+        },
+        {
+          "index": 40106,
+          "ttft_seconds": 0.05022775199995522,
+          "latency_seconds": 0.9784252750000633,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40106 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use **memory** in a **transformer architecture**.\n\n### Explanation of Local Model Weights and"
+        },
+        {
+          "index": 40107,
+          "ttft_seconds": 0.04981354200026544,
+          "latency_seconds": 0.9780086079999819,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40107 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use memory in a model training process.\n\n### Explanation of Local Model Weights and KV Caches\n\n"
+        },
+        {
+          "index": 40108,
+          "ttft_seconds": 0.035079737000160094,
+          "latency_seconds": 0.9895666349998464,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40108 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use memory in a model training process.\n\n### Explanation of Local Model Weights and KV Caches\n\n"
+        },
+        {
+          "index": 40109,
+          "ttft_seconds": 0.04996849899998779,
+          "latency_seconds": 0.9902670629999193,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40109 is a specific request that refers to a question about how **local model weights and KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### **1. Local Model Weights**\n\n**Local model weights** refer to the weights stored"
+        },
+        {
+          "index": 40110,
+          "ttft_seconds": 0.04993521000005785,
+          "latency_seconds": 0.9896295010003087,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40110 is a specific error message related to **model weights and KV caches** in a language model, such as **GPT-401** or **GPT-40110**. This error typically occurs when the model is trying to access memory that is not available"
+        },
+        {
+          "index": 40111,
+          "ttft_seconds": 0.04988406200027384,
+          "latency_seconds": 0.9896324740002456,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40111 is a specific error message related to **model weights and KV caches** in a **transformer model**. This error typically occurs when the model is being used in a context where the model's memory (such as the weights and key-value caches) is not properly initialized or managed.\n\n"
+        },
+        {
+          "index": 40112,
+          "ttft_seconds": 0.03430160200014143,
+          "latency_seconds": 0.9605828339999789,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40112 is a specific error message related to the **Kubernetes** system, particularly when a **Kubernetes deployment** fails to load the model weights and KV caches. This error typically occurs when the model is not properly initialized or the cache is not available in the correct format.\n\n### Explanation of"
+        },
+        {
+          "index": 40113,
+          "ttft_seconds": 0.047029579999616544,
+          "latency_seconds": 0.960583017999852,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40113 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use **memory** in a model training process.\n\n### Explanation of Local Model Weights and KV C"
+        },
+        {
+          "index": 40114,
+          "ttft_seconds": 0.0468164330000036,
+          "latency_seconds": 0.9603722510000807,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40114 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use **memory** in a model training process.\n\n### Explanation of Local Model Weights and KV C"
+        },
+        {
+          "index": 40115,
+          "ttft_seconds": 0.04674372899989976,
+          "latency_seconds": 0.9600310609998814,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40115 is a specific request related to **local model weights and KV caches** in the context of **transformers** and **pre-training**. This request is likely related to how these components use **memory** in a model training process.\n\n### Explanation of Local Model Weights and KV C"
+        }
+      ],
+      "throughput_tokens_s": 261.1135635584969,
+      "median_ttft_ms": 49.84880200026964,
+      "p95_ttft_ms": 51.14844399986396,
+      "p95_latency_ms": 992.1821039997667
+    },
+    {
+      "concurrency": 4,
+      "repeat": 2,
+      "wall_seconds": 3.890572510000311,
+      "requests": [
+        {
+          "index": 40200,
+          "ttft_seconds": 0.032710211999983585,
+          "latency_seconds": 0.9986613849996502,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40200 is a specific request that refers to a **request to explain how local model weights and KV caches use memory**. This is a common question in the context of **model training and inference**, particularly when working with large language models (LLMs) or other large-scale models.\n\n---\n\n###"
+        },
+        {
+          "index": 40201,
+          "ttft_seconds": 0.032334045999959926,
+          "latency_seconds": 0.9980777299997499,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40201 is a request to explain how **local model weights** and **KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### 1. **Local Model Weights**\n\nIn a transformer model, the **local model weights** are"
+        },
+        {
+          "index": 40202,
+          "ttft_seconds": 0.049036605000310374,
+          "latency_seconds": 0.9985675960001572,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40202 is a specific request that appears to be related to a system or framework that uses **local model weights and KV caches** to manage memory usage. However, since this request is not provided in the context of a real-world system or framework, I will explain how **local model weights and"
+        },
+        {
+          "index": 40203,
+          "ttft_seconds": 0.048581539999759116,
+          "latency_seconds": 0.998513014999844,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40203 asks for a detailed explanation of how **local model weights** and **KV caches** use memory. Let's break this down in a clear and structured way:\n\n---\n\n### **1. Local Model Weights**\n\n**Local model weights** are the parameters used to train a model, such"
+        },
+        {
+          "index": 40204,
+          "ttft_seconds": 0.03594011199993474,
+          "latency_seconds": 0.96605061199989,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40204: **\"Explain how local model weights and KV caches use memory.\"**\n\nThis request is asking for a detailed explanation of how **local model weights** and **KV caches** (Key-Value caches) utilize memory in a neural network, particularly in the context of **local model"
+        },
+        {
+          "index": 40205,
+          "ttft_seconds": 0.050763503999860404,
+          "latency_seconds": 0.9665846289999536,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40205: **Explain how local model weights and KV caches use memory**\n\n---\n\n### **1. Local Model Weights**\n\n**Local model weights** are the parameters used to train a model, such as in a transformer or a language model. These weights are stored in a **model file"
+        },
+        {
+          "index": 40206,
+          "ttft_seconds": 0.05058256499978597,
+          "latency_seconds": 0.9665225519997875,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40206: **Explain how local model weights and KV caches use memory**\n\n---\n\n### **1. Local Model Weights**\n\n**Local model weights** are the parameters used to train a model, such as those used in a transformer or a language model. These weights are stored in a **"
+        },
+        {
+          "index": 40207,
+          "ttft_seconds": 0.050312199000018154,
+          "latency_seconds": 0.9656234699996276,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40207 asks for a detailed explanation of how **local model weights** and **KV caches** use memory. Let's break this down step by step.\n\n---\n\n### 1. **Local Model Weights**\n\n**Local model weights** are the parameters used to train a model, such as those"
+        },
+        {
+          "index": 40208,
+          "ttft_seconds": 0.033513472999857186,
+          "latency_seconds": 0.9611902769997869,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40208 is a specific request that asks for an explanation of how **local model weights** and **KV caches** use memory. Let's break this down in detail:\n\n---\n\n### **1. Local Model Weights**\n\n**Local model weights** refer to the parameters (weights) used to train"
+        },
+        {
+          "index": 40209,
+          "ttft_seconds": 0.03296567999996114,
+          "latency_seconds": 0.9609468789999482,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40209 asks for a detailed explanation of how **local model weights** and **KV caches** use memory. Let's break this down in a clear and structured way:\n\n---\n\n### **1. Local Model Weights**\n\n**Local model weights** are the parameters used to train a model, such"
+        },
+        {
+          "index": 40210,
+          "ttft_seconds": 0.04848138799980006,
+          "latency_seconds": 0.9611192339998524,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40210 is a request to explain how **local model weights** and **KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### 1. **Local Model Weights**\n\nIn a transformer model, the **local model weights** are"
+        },
+        {
+          "index": 40211,
+          "ttft_seconds": 0.04806090800002494,
+          "latency_seconds": 0.9611286899998959,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40211 is a request to explain how **local model weights** and **KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### 1. **Local Model Weights**\n\nIn a transformer model, the **local model weights** are"
+        },
+        {
+          "index": 40212,
+          "ttft_seconds": 0.036161175000415824,
+          "latency_seconds": 0.9636840920002214,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40212 is a specific request that appears to be related to a system or framework that uses **local model weights and KV caches** to manage memory usage. However, since this request is not provided in the context of a real system or framework, I will explain how **local model weights and KV"
+        },
+        {
+          "index": 40213,
+          "ttft_seconds": 0.049959945999944466,
+          "latency_seconds": 0.9641137469998284,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40213 is a request to explain how **local model weights** and **KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### 1. **Local Model Weights**\n\nIn a transformer model, the **local model weights** are"
+        },
+        {
+          "index": 40214,
+          "ttft_seconds": 0.04938754600016182,
+          "latency_seconds": 0.9636771890000091,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40214 is a request to explain how **local model weights** and **KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### 1. **Local Model Weights**\n\nIn a transformer model, the **local model weights** are"
+        },
+        {
+          "index": 40215,
+          "ttft_seconds": 0.04914271699999517,
+          "latency_seconds": 0.9631984659999944,
+          "usage": {
+            "prompt_tokens": 36,
+            "total_tokens": 100,
+            "completion_tokens": 64
+          },
+          "output": "Request 40215 is a request to explain how **local model weights** and **KV caches** use memory in a **transformer model**. Let's break this down in detail:\n\n---\n\n### 1. **Local Model Weights**\n\nIn a transformer model, the **local model weights** are"
+        }
+      ],
+      "throughput_tokens_s": 263.2003380910945,
+      "median_ttft_ms": 48.53146399977959,
+      "p95_ttft_ms": 50.763503999860404,
+      "p95_latency_ms": 998.6613849996502
+    }
+  ],
+  "gpu_samples": [
+    {
+      "time": 1795077938.9088023,
+      "raw": "13821, 34, 55.01",
+      "error": ""
+    },
+    {
+      "time": 1795077939.436806,
+      "raw": "13823, 33, 57.69",
+      "error": ""
+    },
+    {
+      "time": 1795077939.9610872,
+      "raw": "13823, 33, 52.54",
+      "error": ""
+    },
+    {
+      "time": 1795077940.4898512,
+      "raw": "13823, 35, 53.28",
+      "error": ""
+    },
+    {
+      "time": 1795077941.0210922,
+      "raw": "13823, 32, 53.30",
+      "error": ""
+    },
+    {
+      "time": 1795077950.831107,
+      "raw": "13823, 33, 52.21",
+      "error": ""
+    },
+    {
+      "time": 1795077951.3613086,
+      "raw": "13823, 35, 52.83",
+      "error": ""
+    },
+    {
+      "time": 1795077951.8910549,
+      "raw": "13823, 33, 52.90",
+      "error": ""
+    },
+    {
+      "time": 1795077952.421593,
+      "raw": "13823, 33, 53.16",
+      "error": ""
+    },
+    {
+      "time": 1795077952.9521282,
+      "raw": "13823, 34, 53.01",
+      "error": ""
+    },
+    {
+      "time": 1795077953.4856565,
+      "raw": "13823, 34, 52.94",
+      "error": ""
+    },
+    {
+      "time": 1795077954.0138059,
+      "raw": "13823, 33, 53.09",
+      "error": ""
+    },
+    {
+      "time": 1795077954.54615,
+      "raw": "13823, 33, 53.14",
+      "error": ""
+    },
+    {
+      "time": 1795077955.071348,
+      "raw": "13823, 33, 53.12",
+      "error": ""
+    },
+    {
+      "time": 1795077955.6059105,
+      "raw": "13823, 34, 53.32",
+      "error": ""
+    },
+    {
+      "time": 1795077956.1354408,
+      "raw": "13823, 34, 54.11",
+      "error": ""
+    },
+    {
+      "time": 1795077956.6674173,
+      "raw": "13823, 32, 53.35",
+      "error": ""
+    },
+    {
+      "time": 1795077957.2134879,
+      "raw": "13823, 33, 53.34",
+      "error": ""
+    },
+    {
+      "time": 1795077957.739276,
+      "raw": "13823, 34, 53.41",
+      "error": ""
+    },
+    {
+      "time": 1795077958.2664704,
+      "raw": "13823, 35, 54.37",
+      "error": ""
+    },
+    {
+      "time": 1795077958.7956438,
+      "raw": "13823, 34, 54.53",
+      "error": ""
+    },
+    {
+      "time": 1795077959.3218877,
+      "raw": "13823, 34, 53.84",
+      "error": ""
+    },
+    {
+      "time": 1795077959.8527243,
+      "raw": "13823, 34, 53.69",
+      "error": ""
+    }
+  ],
+  "metrics_before": "# HELP python_gc_objects_collected_total Objects collected during gc\n# TYPE python_gc_objects_collected_total counter\npython_gc_objects_collected_total{generation=\"0\"} 11951.0\npython_gc_objects_collected_total{generation=\"1\"} 2121.0\npython_gc_objects_collected_total{generation=\"2\"} 369.0\n# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC\n# TYPE python_gc_objects_uncollectable_total counter\npython_gc_objects_uncollectable_total{generation=\"0\"} 0.0\npython_gc_objects_uncollectable_total{generation=\"1\"} 0.0\npython_gc_objects_uncollectable_total{generation=\"2\"} 0.0\n# HELP python_gc_collections_total Number of times this generation was collected\n# TYPE python_gc_collections_total counter\npython_gc_collections_total{generation=\"0\"} 1260.0\npython_gc_collections_total{generation=\"1\"} 115.0\npython_gc_collections_total{generation=\"2\"} 9.0\n# HELP python_info Python platform information\n# TYPE python_info gauge\npython_info{implementation=\"CPython\",major=\"3\",minor=\"12\",patchlevel=\"3\",version=\"3.12.3\"} 1.0\n# HELP process_virtual_memory_bytes Virtual memory size in bytes.\n# TYPE process_virtual_memory_bytes gauge\nprocess_virtual_memory_bytes 8.998182912e+09\n# HELP process_resident_memory_bytes Resident memory size in bytes.\n# TYPE process_resident_memory_bytes gauge\nprocess_resident_memory_bytes 1.142616064e+09\n# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.\n# TYPE process_start_time_seconds gauge\nprocess_start_time_seconds 1.79507792407e+09\n# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.\n# TYPE process_cpu_seconds_total counter\nprocess_cpu_seconds_total 6.03\n# HELP process_open_fds Number of open file descriptors.\n# TYPE process_open_fds gauge\nprocess_open_fds 40.0\n# HELP process_max_fds Maximum number of open file descriptors.\n# TYPE process_max_fds gauge\nprocess_max_fds 1.048576e+06\n# HELP vllm:estimated_flops_per_gpu_total Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_flops_per_gpu_total counter\nvllm:estimated_flops_per_gpu_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:estimated_flops_per_gpu_created Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_flops_per_gpu_created gauge\nvllm:estimated_flops_per_gpu_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366189675e+09\n# HELP vllm:estimated_read_bytes_per_gpu_total Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_read_bytes_per_gpu_total counter\nvllm:estimated_read_bytes_per_gpu_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:estimated_read_bytes_per_gpu_created Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_read_bytes_per_gpu_created gauge\nvllm:estimated_read_bytes_per_gpu_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366189892e+09\n# HELP vllm:estimated_write_bytes_per_gpu_total Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_write_bytes_per_gpu_total counter\nvllm:estimated_write_bytes_per_gpu_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:estimated_write_bytes_per_gpu_created Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_write_bytes_per_gpu_created gauge\nvllm:estimated_write_bytes_per_gpu_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619003e+09\n# HELP vllm:num_requests_running Number of requests in model execution batches.\n# TYPE vllm:num_requests_running gauge\nvllm:num_requests_running{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:num_requests_waiting Number of requests waiting to be processed.\n# TYPE vllm:num_requests_waiting gauge\nvllm:num_requests_waiting{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:engine_sleep_state Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.\n# TYPE vllm:engine_sleep_state gauge\nvllm:engine_sleep_state{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",sleep_state=\"awake\"} 1.0\nvllm:engine_sleep_state{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",sleep_state=\"weights_offloaded\"} 0.0\nvllm:engine_sleep_state{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",sleep_state=\"discard_all\"} 0.0\n# HELP vllm:kv_cache_usage_perc KV-cache usage. 1 means 100 percent usage.\n# TYPE vllm:kv_cache_usage_perc gauge\nvllm:kv_cache_usage_perc{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prefix_cache_queries_total Prefix cache queries, in terms of number of queried tokens.\n# TYPE vllm:prefix_cache_queries_total counter\nvllm:prefix_cache_queries_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prefix_cache_queries_created Prefix cache queries, in terms of number of queried tokens.\n# TYPE vllm:prefix_cache_queries_created gauge\nvllm:prefix_cache_queries_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191103e+09\n# HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.\n# TYPE vllm:prefix_cache_hits_total counter\nvllm:prefix_cache_hits_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prefix_cache_hits_created Prefix cache hits, in terms of number of cached tokens.\n# TYPE vllm:prefix_cache_hits_created gauge\nvllm:prefix_cache_hits_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191237e+09\n# HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.\n# TYPE vllm:external_prefix_cache_queries_total counter\nvllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:external_prefix_cache_queries_created External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.\n# TYPE vllm:external_prefix_cache_queries_created gauge\nvllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191337e+09\n# HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.\n# TYPE vllm:external_prefix_cache_hits_total counter\nvllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:external_prefix_cache_hits_created External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.\n# TYPE vllm:external_prefix_cache_hits_created gauge\nvllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191423e+09\n# HELP vllm:mm_cache_queries_total Multi-modal cache queries, in terms of number of queried items.\n# TYPE vllm:mm_cache_queries_total counter\nvllm:mm_cache_queries_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:mm_cache_queries_created Multi-modal cache queries, in terms of number of queried items.\n# TYPE vllm:mm_cache_queries_created gauge\nvllm:mm_cache_queries_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619151e+09\n# HELP vllm:mm_cache_hits_total Multi-modal cache hits, in terms of number of cached items.\n# TYPE vllm:mm_cache_hits_total counter\nvllm:mm_cache_hits_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:mm_cache_hits_created Multi-modal cache hits, in terms of number of cached items.\n# TYPE vllm:mm_cache_hits_created gauge\nvllm:mm_cache_hits_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191595e+09\n# HELP vllm:num_preemptions_total Cumulative number of preemption from the engine.\n# TYPE vllm:num_preemptions_total counter\nvllm:num_preemptions_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:num_preemptions_created Cumulative number of preemption from the engine.\n# TYPE vllm:num_preemptions_created gauge\nvllm:num_preemptions_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191678e+09\n# HELP vllm:prompt_tokens_total Number of prefill tokens processed.\n# TYPE vllm:prompt_tokens_total counter\nvllm:prompt_tokens_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prompt_tokens_created Number of prefill tokens processed.\n# TYPE vllm:prompt_tokens_created gauge\nvllm:prompt_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619176e+09\n# HELP vllm:prompt_tokens_by_source_total Number of prompt tokens by source.\n# TYPE vllm:prompt_tokens_by_source_total counter\nvllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_compute\"} 0.0\nvllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_cache_hit\"} 0.0\nvllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"external_kv_transfer\"} 0.0\n# HELP vllm:prompt_tokens_by_source_created Number of prompt tokens by source.\n# TYPE vllm:prompt_tokens_by_source_created gauge\nvllm:prompt_tokens_by_source_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_compute\"} 1.7950779366191885e+09\nvllm:prompt_tokens_by_source_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_cache_hit\"} 1.795077936619193e+09\nvllm:prompt_tokens_by_source_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"external_kv_transfer\"} 1.7950779366191974e+09\n# HELP vllm:prompt_tokens_cached_total Number of cached prompt tokens (local + external).\n# TYPE vllm:prompt_tokens_cached_total counter\nvllm:prompt_tokens_cached_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prompt_tokens_cached_created Number of cached prompt tokens (local + external).\n# TYPE vllm:prompt_tokens_cached_created gauge\nvllm:prompt_tokens_cached_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192062e+09\n# HELP vllm:prompt_tokens_recomputed_total Number of cached tokens recomputed for forward pass.\n# TYPE vllm:prompt_tokens_recomputed_total counter\nvllm:prompt_tokens_recomputed_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prompt_tokens_recomputed_created Number of cached tokens recomputed for forward pass.\n# TYPE vllm:prompt_tokens_recomputed_created gauge\nvllm:prompt_tokens_recomputed_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192176e+09\n# HELP vllm:generation_tokens_total Number of generation tokens processed.\n# TYPE vllm:generation_tokens_total counter\nvllm:generation_tokens_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:generation_tokens_created Number of generation tokens processed.\n# TYPE vllm:generation_tokens_created gauge\nvllm:generation_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192284e+09\n# HELP vllm:request_success_total Count of successfully processed requests.\n# TYPE vllm:request_success_total counter\nvllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_success_created Count of successfully processed requests.\n# TYPE vllm:request_success_created gauge\nvllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192482e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192544e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192589e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192632e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619267e+09\n# HELP vllm:request_prompt_tokens Number of prefill tokens processed.\n# TYPE vllm:request_prompt_tokens histogram\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_prompt_tokens_created Number of prefill tokens processed.\n# TYPE vllm:request_prompt_tokens_created gauge\nvllm:request_prompt_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192985e+09\n# HELP vllm:request_generation_tokens Number of generation tokens processed.\n# TYPE vllm:request_generation_tokens histogram\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_generation_tokens_created Number of generation tokens processed.\n# TYPE vllm:request_generation_tokens_created gauge\nvllm:request_generation_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619335e+09\n# HELP vllm:iteration_tokens_total Histogram of number of tokens per engine_step.\n# TYPE vllm:iteration_tokens_total histogram\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"8.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"16.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"32.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"64.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"128.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"256.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"512.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"1024.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"2048.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"4096.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"8192.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"16384.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:iteration_tokens_total_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:iteration_tokens_total_created Histogram of number of tokens per engine_step.\n# TYPE vllm:iteration_tokens_total_created gauge\nvllm:iteration_tokens_total_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619359e+09\n# HELP vllm:request_max_num_generation_tokens Histogram of maximum number of requested generation tokens.\n# TYPE vllm:request_max_num_generation_tokens histogram\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_max_num_generation_tokens_created Histogram of maximum number of requested generation tokens.\n# TYPE vllm:request_max_num_generation_tokens_created gauge\nvllm:request_max_num_generation_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366193876e+09\n# HELP vllm:request_params_n Histogram of the n request parameter.\n# TYPE vllm:request_params_n histogram\nvllm:request_params_n_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_n_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_params_n_created Histogram of the n request parameter.\n# TYPE vllm:request_params_n_created gauge\nvllm:request_params_n_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366194096e+09\n# HELP vllm:request_params_max_tokens Histogram of the max_tokens request parameter.\n# TYPE vllm:request_params_max_tokens histogram\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_params_max_tokens_created Histogram of the max_tokens request parameter.\n# TYPE vllm:request_params_max_tokens_created gauge\nvllm:request_params_max_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619428e+09\n# HELP vllm:time_to_first_token_seconds Histogram of time to first token in seconds.\n# TYPE vllm:time_to_first_token_seconds histogram\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.001\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.005\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.01\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.02\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.04\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.06\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.08\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.1\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.25\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.75\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"7.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"80.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"160.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"640.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"2560.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:time_to_first_token_seconds_created Histogram of time to first token in seconds.\n# TYPE vllm:time_to_first_token_seconds_created gauge\nvllm:time_to_first_token_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366194506e+09\n# HELP vllm:inter_token_latency_seconds Histogram of inter-token latency in seconds.\n# TYPE vllm:inter_token_latency_seconds histogram\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.01\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.025\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.05\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.075\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.1\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.15\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.2\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.4\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.75\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"7.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"80.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:inter_token_latency_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:inter_token_latency_seconds_created Histogram of inter-token latency in seconds.\n# TYPE vllm:inter_token_latency_seconds_created gauge\nvllm:inter_token_latency_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366194918e+09\n# HELP vllm:request_time_per_output_token_seconds Histogram of time_per_output_token_seconds per request.\n# TYPE vllm:request_time_per_output_token_seconds histogram\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.01\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.025\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.05\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.075\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.1\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.15\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.2\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.4\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.75\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"7.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"80.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_time_per_output_token_seconds_created Histogram of time_per_output_token_seconds per request.\n# TYPE vllm:request_time_per_output_token_seconds_created gauge\nvllm:request_time_per_output_token_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366195183e+09\n# HELP vllm:e2e_request_latency_seconds Histogram of e2e request latency in seconds.\n# TYPE vllm:e2e_request_latency_seconds histogram\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:e2e_request_latency_seconds_created Histogram of e2e request latency in seconds.\n# TYPE vllm:e2e_request_latency_seconds_created gauge\nvllm:e2e_request_latency_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366195443e+09\n# HELP vllm:request_queue_time_seconds Histogram of time spent in WAITING phase for request.\n# TYPE vllm:request_queue_time_seconds histogram\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_queue_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_queue_time_seconds_created Histogram of time spent in WAITING phase for request.\n# TYPE vllm:request_queue_time_seconds_created gauge\nvllm:request_queue_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619618e+09\n# HELP vllm:request_inference_time_seconds Histogram of time spent in RUNNING phase for request.\n# TYPE vllm:request_inference_time_seconds histogram\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_inference_time_seconds_created Histogram of time spent in RUNNING phase for request.\n# TYPE vllm:request_inference_time_seconds_created gauge\nvllm:request_inference_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366196501e+09\n# HELP vllm:request_prefill_time_seconds Histogram of time spent in PREFILL phase for request.\n# TYPE vllm:request_prefill_time_seconds histogram\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_prefill_time_seconds_created Histogram of time spent in PREFILL phase for request.\n# TYPE vllm:request_prefill_time_seconds_created gauge\nvllm:request_prefill_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619679e+09\n# HELP vllm:request_decode_time_seconds Histogram of time spent in DECODE phase for request.\n# TYPE vllm:request_decode_time_seconds histogram\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_decode_time_seconds_created Histogram of time spent in DECODE phase for request.\n# TYPE vllm:request_decode_time_seconds_created gauge\nvllm:request_decode_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366197078e+09\n# HELP vllm:request_prefill_kv_computed_tokens Histogram of new KV tokens computed during prefill (excluding cached tokens).\n# TYPE vllm:request_prefill_kv_computed_tokens histogram\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_prefill_kv_computed_tokens_created Histogram of new KV tokens computed during prefill (excluding cached tokens).\n# TYPE vllm:request_prefill_kv_computed_tokens_created gauge\nvllm:request_prefill_kv_computed_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619736e+09\n# HELP vllm:cache_config_info Information of the LLMEngine CacheConfig\n# TYPE vllm:cache_config_info gauge\nvllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"False\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"6752\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0\n# HELP http_requests_total Total number of requests by method, status and handler.\n# TYPE http_requests_total counter\n# HELP http_request_size_bytes Content length of incoming requests by handler. Only value of header is respected. Otherwise ignored. No percentile calculated. \n# TYPE http_request_size_bytes summary\n# HELP http_response_size_bytes Content length of outgoing responses by handler. Only value of header is respected. Otherwise ignored. No percentile calculated. \n# TYPE http_response_size_bytes summary\n# HELP http_request_duration_highr_seconds Latency with many buckets but no API specific labels. Made for more accurate percentile calculations. \n# TYPE http_request_duration_highr_seconds histogram\nhttp_request_duration_highr_seconds_bucket{le=\"0.01\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.025\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.05\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.075\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.1\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.25\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.75\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"1.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"1.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"2.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"2.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"3.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"3.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"4.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"4.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"5.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"7.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"10.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"30.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"60.0\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"+Inf\"} 0.0\nhttp_request_duration_highr_seconds_count 0.0\nhttp_request_duration_highr_seconds_sum 0.0\n# HELP http_request_duration_highr_seconds_created Latency with many buckets but no API specific labels. Made for more accurate percentile calculations. \n# TYPE http_request_duration_highr_seconds_created gauge\nhttp_request_duration_highr_seconds_created 1.7950779366917737e+09\n# HELP http_request_duration_seconds Latency with only few buckets by handler. Made to be only used if aggregation by handler is important. \n# TYPE http_request_duration_seconds histogram\n",
+  "warmup": {
+    "index": -1,
+    "ttft_seconds": 0.19283359999963068,
+    "latency_seconds": 1.04891833199963,
+    "usage": {
+      "prompt_tokens": 32,
+      "total_tokens": 96,
+      "completion_tokens": 64
+    },
+    "output": "Local model weights and KV caches are essential components in the **transformer architecture** used in large language models (LLMs) like **GPT**, **BERT**, or **RoBERTa**. They are used to store and retrieve information that is relevant to the current task, such as the **context** or **"
+  },
+  "metrics_after": "# HELP python_gc_objects_collected_total Objects collected during gc\n# TYPE python_gc_objects_collected_total counter\npython_gc_objects_collected_total{generation=\"0\"} 11951.0\npython_gc_objects_collected_total{generation=\"1\"} 2121.0\npython_gc_objects_collected_total{generation=\"2\"} 369.0\n# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC\n# TYPE python_gc_objects_uncollectable_total counter\npython_gc_objects_uncollectable_total{generation=\"0\"} 0.0\npython_gc_objects_uncollectable_total{generation=\"1\"} 0.0\npython_gc_objects_uncollectable_total{generation=\"2\"} 0.0\n# HELP python_gc_collections_total Number of times this generation was collected\n# TYPE python_gc_collections_total counter\npython_gc_collections_total{generation=\"0\"} 1270.0\npython_gc_collections_total{generation=\"1\"} 116.0\npython_gc_collections_total{generation=\"2\"} 9.0\n# HELP python_info Python platform information\n# TYPE python_info gauge\npython_info{implementation=\"CPython\",major=\"3\",minor=\"12\",patchlevel=\"3\",version=\"3.12.3\"} 1.0\n# HELP process_virtual_memory_bytes Virtual memory size in bytes.\n# TYPE process_virtual_memory_bytes gauge\nprocess_virtual_memory_bytes 8.998182912e+09\n# HELP process_resident_memory_bytes Resident memory size in bytes.\n# TYPE process_resident_memory_bytes gauge\nprocess_resident_memory_bytes 1.14300928e+09\n# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.\n# TYPE process_start_time_seconds gauge\nprocess_start_time_seconds 1.79507792407e+09\n# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.\n# TYPE process_cpu_seconds_total counter\nprocess_cpu_seconds_total 6.609999999999999\n# HELP process_open_fds Number of open file descriptors.\n# TYPE process_open_fds gauge\nprocess_open_fds 40.0\n# HELP process_max_fds Maximum number of open file descriptors.\n# TYPE process_max_fds gauge\nprocess_max_fds 1.048576e+06\n# HELP vllm:estimated_flops_per_gpu_total Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_flops_per_gpu_total counter\nvllm:estimated_flops_per_gpu_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:estimated_flops_per_gpu_created Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_flops_per_gpu_created gauge\nvllm:estimated_flops_per_gpu_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366189675e+09\n# HELP vllm:estimated_read_bytes_per_gpu_total Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_read_bytes_per_gpu_total counter\nvllm:estimated_read_bytes_per_gpu_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:estimated_read_bytes_per_gpu_created Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_read_bytes_per_gpu_created gauge\nvllm:estimated_read_bytes_per_gpu_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366189892e+09\n# HELP vllm:estimated_write_bytes_per_gpu_total Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_write_bytes_per_gpu_total counter\nvllm:estimated_write_bytes_per_gpu_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:estimated_write_bytes_per_gpu_created Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).\n# TYPE vllm:estimated_write_bytes_per_gpu_created gauge\nvllm:estimated_write_bytes_per_gpu_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619003e+09\n# HELP vllm:num_requests_running Number of requests in model execution batches.\n# TYPE vllm:num_requests_running gauge\nvllm:num_requests_running{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:num_requests_waiting Number of requests waiting to be processed.\n# TYPE vllm:num_requests_waiting gauge\nvllm:num_requests_waiting{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:engine_sleep_state Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.\n# TYPE vllm:engine_sleep_state gauge\nvllm:engine_sleep_state{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",sleep_state=\"awake\"} 1.0\nvllm:engine_sleep_state{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",sleep_state=\"weights_offloaded\"} 0.0\nvllm:engine_sleep_state{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",sleep_state=\"discard_all\"} 0.0\n# HELP vllm:kv_cache_usage_perc KV-cache usage. 1 means 100 percent usage.\n# TYPE vllm:kv_cache_usage_perc gauge\nvllm:kv_cache_usage_perc{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prefix_cache_queries_total Prefix cache queries, in terms of number of queried tokens.\n# TYPE vllm:prefix_cache_queries_total counter\nvllm:prefix_cache_queries_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prefix_cache_queries_created Prefix cache queries, in terms of number of queried tokens.\n# TYPE vllm:prefix_cache_queries_created gauge\nvllm:prefix_cache_queries_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191103e+09\n# HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.\n# TYPE vllm:prefix_cache_hits_total counter\nvllm:prefix_cache_hits_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prefix_cache_hits_created Prefix cache hits, in terms of number of cached tokens.\n# TYPE vllm:prefix_cache_hits_created gauge\nvllm:prefix_cache_hits_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191237e+09\n# HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.\n# TYPE vllm:external_prefix_cache_queries_total counter\nvllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:external_prefix_cache_queries_created External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.\n# TYPE vllm:external_prefix_cache_queries_created gauge\nvllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191337e+09\n# HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.\n# TYPE vllm:external_prefix_cache_hits_total counter\nvllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:external_prefix_cache_hits_created External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.\n# TYPE vllm:external_prefix_cache_hits_created gauge\nvllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191423e+09\n# HELP vllm:mm_cache_queries_total Multi-modal cache queries, in terms of number of queried items.\n# TYPE vllm:mm_cache_queries_total counter\nvllm:mm_cache_queries_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:mm_cache_queries_created Multi-modal cache queries, in terms of number of queried items.\n# TYPE vllm:mm_cache_queries_created gauge\nvllm:mm_cache_queries_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619151e+09\n# HELP vllm:mm_cache_hits_total Multi-modal cache hits, in terms of number of cached items.\n# TYPE vllm:mm_cache_hits_total counter\nvllm:mm_cache_hits_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:mm_cache_hits_created Multi-modal cache hits, in terms of number of cached items.\n# TYPE vllm:mm_cache_hits_created gauge\nvllm:mm_cache_hits_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191595e+09\n# HELP vllm:num_preemptions_total Cumulative number of preemption from the engine.\n# TYPE vllm:num_preemptions_total counter\nvllm:num_preemptions_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:num_preemptions_created Cumulative number of preemption from the engine.\n# TYPE vllm:num_preemptions_created gauge\nvllm:num_preemptions_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366191678e+09\n# HELP vllm:prompt_tokens_total Number of prefill tokens processed.\n# TYPE vllm:prompt_tokens_total counter\nvllm:prompt_tokens_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1760.0\n# HELP vllm:prompt_tokens_created Number of prefill tokens processed.\n# TYPE vllm:prompt_tokens_created gauge\nvllm:prompt_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619176e+09\n# HELP vllm:prompt_tokens_by_source_total Number of prompt tokens by source.\n# TYPE vllm:prompt_tokens_by_source_total counter\nvllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_compute\"} 1760.0\nvllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_cache_hit\"} 0.0\nvllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"external_kv_transfer\"} 0.0\n# HELP vllm:prompt_tokens_by_source_created Number of prompt tokens by source.\n# TYPE vllm:prompt_tokens_by_source_created gauge\nvllm:prompt_tokens_by_source_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_compute\"} 1.7950779366191885e+09\nvllm:prompt_tokens_by_source_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"local_cache_hit\"} 1.795077936619193e+09\nvllm:prompt_tokens_by_source_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\",source=\"external_kv_transfer\"} 1.7950779366191974e+09\n# HELP vllm:prompt_tokens_cached_total Number of cached prompt tokens (local + external).\n# TYPE vllm:prompt_tokens_cached_total counter\nvllm:prompt_tokens_cached_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prompt_tokens_cached_created Number of cached prompt tokens (local + external).\n# TYPE vllm:prompt_tokens_cached_created gauge\nvllm:prompt_tokens_cached_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192062e+09\n# HELP vllm:prompt_tokens_recomputed_total Number of cached tokens recomputed for forward pass.\n# TYPE vllm:prompt_tokens_recomputed_total counter\nvllm:prompt_tokens_recomputed_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:prompt_tokens_recomputed_created Number of cached tokens recomputed for forward pass.\n# TYPE vllm:prompt_tokens_recomputed_created gauge\nvllm:prompt_tokens_recomputed_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192176e+09\n# HELP vllm:generation_tokens_total Number of generation tokens processed.\n# TYPE vllm:generation_tokens_total counter\nvllm:generation_tokens_total{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 3136.0\n# HELP vllm:generation_tokens_created Number of generation tokens processed.\n# TYPE vllm:generation_tokens_created gauge\nvllm:generation_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192284e+09\n# HELP vllm:request_success_total Count of successfully processed requests.\n# TYPE vllm:request_success_total counter\nvllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\n# HELP vllm:request_success_created Count of successfully processed requests.\n# TYPE vllm:request_success_created gauge\nvllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192482e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192544e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192589e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192632e+09\nvllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619267e+09\n# HELP vllm:request_prompt_tokens Number of prefill tokens processed.\n# TYPE vllm:request_prompt_tokens histogram\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prompt_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1760.0\n# HELP vllm:request_prompt_tokens_created Number of prefill tokens processed.\n# TYPE vllm:request_prompt_tokens_created gauge\nvllm:request_prompt_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366192985e+09\n# HELP vllm:request_generation_tokens Number of generation tokens processed.\n# TYPE vllm:request_generation_tokens histogram\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_generation_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 3136.0\n# HELP vllm:request_generation_tokens_created Number of generation tokens processed.\n# TYPE vllm:request_generation_tokens_created gauge\nvllm:request_generation_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619335e+09\n# HELP vllm:iteration_tokens_total Histogram of number of tokens per engine_step.\n# TYPE vllm:iteration_tokens_total histogram\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 63.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"8.0\",model_name=\"Qwen/Qwen3-0.6B\"} 819.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"16.0\",model_name=\"Qwen/Qwen3-0.6B\"} 819.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"32.0\",model_name=\"Qwen/Qwen3-0.6B\"} 819.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"64.0\",model_name=\"Qwen/Qwen3-0.6B\"} 829.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"128.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"256.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"512.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"1024.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"2048.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"4096.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"8192.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"16384.0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 844.0\nvllm:iteration_tokens_total_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 4896.0\n# HELP vllm:iteration_tokens_total_created Histogram of number of tokens per engine_step.\n# TYPE vllm:iteration_tokens_total_created gauge\nvllm:iteration_tokens_total_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619359e+09\n# HELP vllm:request_max_num_generation_tokens Histogram of maximum number of requested generation tokens.\n# TYPE vllm:request_max_num_generation_tokens histogram\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_max_num_generation_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 3136.0\n# HELP vllm:request_max_num_generation_tokens_created Histogram of maximum number of requested generation tokens.\n# TYPE vllm:request_max_num_generation_tokens_created gauge\nvllm:request_max_num_generation_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366193876e+09\n# HELP vllm:request_params_n Histogram of the n request parameter.\n# TYPE vllm:request_params_n histogram\nvllm:request_params_n_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_n_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\n# HELP vllm:request_params_n_created Histogram of the n request parameter.\n# TYPE vllm:request_params_n_created gauge\nvllm:request_params_n_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366194096e+09\n# HELP vllm:request_params_max_tokens Histogram of the max_tokens request parameter.\n# TYPE vllm:request_params_max_tokens histogram\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_params_max_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 3136.0\n# HELP vllm:request_params_max_tokens_created Histogram of the max_tokens request parameter.\n# TYPE vllm:request_params_max_tokens_created gauge\nvllm:request_params_max_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619428e+09\n# HELP vllm:time_to_first_token_seconds Histogram of time to first token in seconds.\n# TYPE vllm:time_to_first_token_seconds histogram\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.001\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.005\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.01\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.02\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.04\",model_name=\"Qwen/Qwen3-0.6B\"} 14.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.06\",model_name=\"Qwen/Qwen3-0.6B\"} 45.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.08\",model_name=\"Qwen/Qwen3-0.6B\"} 48.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.1\",model_name=\"Qwen/Qwen3-0.6B\"} 48.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.25\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"0.75\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"7.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"80.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"160.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"640.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"2560.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:time_to_first_token_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 2.326165199279785\n# HELP vllm:time_to_first_token_seconds_created Histogram of time to first token in seconds.\n# TYPE vllm:time_to_first_token_seconds_created gauge\nvllm:time_to_first_token_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366194506e+09\n# HELP vllm:inter_token_latency_seconds Histogram of inter-token latency in seconds.\n# TYPE vllm:inter_token_latency_seconds histogram\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.01\",model_name=\"Qwen/Qwen3-0.6B\"} 34.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.025\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.05\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.075\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.1\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.15\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.2\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.4\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"0.75\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"7.5\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"80.0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 3087.0\nvllm:inter_token_latency_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 45.81460064699786\n# HELP vllm:inter_token_latency_seconds_created Histogram of inter-token latency in seconds.\n# TYPE vllm:inter_token_latency_seconds_created gauge\nvllm:inter_token_latency_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366194918e+09\n# HELP vllm:request_time_per_output_token_seconds Histogram of time_per_output_token_seconds per request.\n# TYPE vllm:request_time_per_output_token_seconds histogram\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.01\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.025\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.05\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.075\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.1\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.15\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.2\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.4\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"0.75\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"7.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"80.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_time_per_output_token_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.7272158832856807\n# HELP vllm:request_time_per_output_token_seconds_created Histogram of time_per_output_token_seconds per request.\n# TYPE vllm:request_time_per_output_token_seconds_created gauge\nvllm:request_time_per_output_token_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366195183e+09\n# HELP vllm:e2e_request_latency_seconds Histogram of e2e request latency in seconds.\n# TYPE vllm:e2e_request_latency_seconds histogram\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 40.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 45.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 45.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 45.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 45.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 45.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:e2e_request_latency_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 85.30028796195984\n# HELP vllm:e2e_request_latency_seconds_created Histogram of e2e request latency in seconds.\n# TYPE vllm:e2e_request_latency_seconds_created gauge\nvllm:e2e_request_latency_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366195443e+09\n# HELP vllm:request_queue_time_seconds Histogram of time spent in WAITING phase for request.\n# TYPE vllm:request_queue_time_seconds histogram\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_queue_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.00033910800266312435\n# HELP vllm:request_queue_time_seconds_created Histogram of time spent in WAITING phase for request.\n# TYPE vllm:request_queue_time_seconds_created gauge\nvllm:request_queue_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619618e+09\n# HELP vllm:request_inference_time_seconds Histogram of time spent in RUNNING phase for request.\n# TYPE vllm:request_inference_time_seconds histogram\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 47.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_inference_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 47.35390155599862\n# HELP vllm:request_inference_time_seconds_created Histogram of time spent in RUNNING phase for request.\n# TYPE vllm:request_inference_time_seconds_created gauge\nvllm:request_inference_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366196501e+09\n# HELP vllm:request_prefill_time_seconds Histogram of time spent in PREFILL phase for request.\n# TYPE vllm:request_prefill_time_seconds histogram\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.539300909000758\n# HELP vllm:request_prefill_time_seconds_created Histogram of time spent in PREFILL phase for request.\n# TYPE vllm:request_prefill_time_seconds_created gauge\nvllm:request_prefill_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619679e+09\n# HELP vllm:request_decode_time_seconds Histogram of time spent in DECODE phase for request.\n# TYPE vllm:request_decode_time_seconds histogram\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"0.3\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"0.5\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"0.8\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"1.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"2.5\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"15.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"30.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"40.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"60.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"120.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"240.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"480.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"960.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"1920.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"7680.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_decode_time_seconds_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 45.81460064699786\n# HELP vllm:request_decode_time_seconds_created Histogram of time spent in DECODE phase for request.\n# TYPE vllm:request_decode_time_seconds_created gauge\nvllm:request_decode_time_seconds_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.7950779366197078e+09\n# HELP vllm:request_prefill_kv_computed_tokens Histogram of new KV tokens computed during prefill (excluding cached tokens).\n# TYPE vllm:request_prefill_kv_computed_tokens histogram\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"1.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"2.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"5.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"10.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"20.0\",model_name=\"Qwen/Qwen3-0.6B\"} 0.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"50.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"100.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"200.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"500.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"1000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"2000.0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_bucket{engine=\"0\",le=\"+Inf\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_count{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 49.0\nvllm:request_prefill_kv_computed_tokens_sum{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1760.0\n# HELP vllm:request_prefill_kv_computed_tokens_created Histogram of new KV tokens computed during prefill (excluding cached tokens).\n# TYPE vllm:request_prefill_kv_computed_tokens_created gauge\nvllm:request_prefill_kv_computed_tokens_created{engine=\"0\",model_name=\"Qwen/Qwen3-0.6B\"} 1.795077936619736e+09\n# HELP vllm:cache_config_info Information of the LLMEngine CacheConfig\n# TYPE vllm:cache_config_info gauge\nvllm:cache_config_info{block_size=\"16\",cache_dtype=\"auto\",calculate_kv_scales=\"False\",cpu_kvcache_space_bytes=\"None\",cpu_offload_gb=\"0\",cpu_offload_params=\"set()\",enable_prefix_caching=\"False\",engine=\"0\",gpu_memory_utilization=\"0.8\",is_attention_free=\"False\",kv_cache_memory_bytes=\"None\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"None\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"none\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"auto\",num_cpu_blocks=\"None\",num_gpu_blocks=\"6752\",num_gpu_blocks_override=\"None\",prefix_caching_hash_algo=\"sha256\",sliding_window=\"None\",swap_space=\"4.0\"} 1.0\n# HELP http_requests_total Total number of requests by method, status and handler.\n# TYPE http_requests_total counter\nhttp_requests_total{handler=\"/v1/chat/completions\",method=\"POST\",status=\"2xx\"} 49.0\n# HELP http_requests_created Total number of requests by method, status and handler.\n# TYPE http_requests_created gauge\nhttp_requests_created{handler=\"/v1/chat/completions\",method=\"POST\",status=\"2xx\"} 1.7950779388693142e+09\n# HELP http_request_size_bytes Content length of incoming requests by handler. Only value of header is respected. Otherwise ignored. No percentile calculated. \n# TYPE http_request_size_bytes summary\nhttp_request_size_bytes_count{handler=\"/v1/chat/completions\"} 49.0\nhttp_request_size_bytes_sum{handler=\"/v1/chat/completions\"} 16951.0\n# HELP http_request_size_bytes_created Content length of incoming requests by handler. Only value of header is respected. Otherwise ignored. No percentile calculated. \n# TYPE http_request_size_bytes_created gauge\nhttp_request_size_bytes_created{handler=\"/v1/chat/completions\"} 1.7950779388693328e+09\n# HELP http_response_size_bytes Content length of outgoing responses by handler. Only value of header is respected. Otherwise ignored. No percentile calculated. \n# TYPE http_response_size_bytes summary\nhttp_response_size_bytes_count{handler=\"/v1/chat/completions\"} 49.0\nhttp_response_size_bytes_sum{handler=\"/v1/chat/completions\"} 0.0\n# HELP http_response_size_bytes_created Content length of outgoing responses by handler. Only value of header is respected. Otherwise ignored. No percentile calculated. \n# TYPE http_response_size_bytes_created gauge\nhttp_response_size_bytes_created{handler=\"/v1/chat/completions\"} 1.79507793886938e+09\n# HELP http_request_duration_highr_seconds Latency with many buckets but no API specific labels. Made for more accurate percentile calculations. \n# TYPE http_request_duration_highr_seconds histogram\nhttp_request_duration_highr_seconds_bucket{le=\"0.01\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.025\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.05\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.075\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.1\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.25\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.5\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"0.75\"} 0.0\nhttp_request_duration_highr_seconds_bucket{le=\"1.0\"} 44.0\nhttp_request_duration_highr_seconds_bucket{le=\"1.5\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"2.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"2.5\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"3.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"3.5\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"4.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"4.5\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"5.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"7.5\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"10.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"30.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"60.0\"} 49.0\nhttp_request_duration_highr_seconds_bucket{le=\"+Inf\"} 49.0\nhttp_request_duration_highr_seconds_count 49.0\nhttp_request_duration_highr_seconds_sum 48.2231928820006\n# HELP http_request_duration_highr_seconds_created Latency with many buckets but no API specific labels. Made for more accurate percentile calculations. \n# TYPE http_request_duration_highr_seconds_created gauge\nhttp_request_duration_highr_seconds_created 1.7950779366917737e+09\n# HELP http_request_duration_seconds Latency with only few buckets by handler. Made to be only used if aggregation by handler is important. \n# TYPE http_request_duration_seconds histogram\nhttp_request_duration_seconds_bucket{handler=\"/v1/chat/completions\",le=\"0.1\",method=\"POST\"} 0.0\nhttp_request_duration_seconds_bucket{handler=\"/v1/chat/completions\",le=\"0.5\",method=\"POST\"} 0.0\nhttp_request_duration_seconds_bucket{handler=\"/v1/chat/completions\",le=\"1.0\",method=\"POST\"} 44.0\nhttp_request_duration_seconds_bucket{handler=\"/v1/chat/completions\",le=\"+Inf\",method=\"POST\"} 49.0\nhttp_request_duration_seconds_count{handler=\"/v1/chat/completions\",method=\"POST\"} 49.0\nhttp_request_duration_seconds_sum{handler=\"/v1/chat/completions\",method=\"POST\"} 48.2231928820006\n# HELP http_request_duration_seconds_created Latency with only few buckets by handler. Made to be only used if aggregation by handler is important. \n# TYPE http_request_duration_seconds_created gauge\nhttp_request_duration_seconds_created{handler=\"/v1/chat/completions\",method=\"POST\"} 1.7950779388694067e+09\n",
+  "status": "complete"
+}

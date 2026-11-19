@@ -1,0 +1,129 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "precision": "nf4",
+  "settings": {
+    "do_sample": false,
+    "max_new_tokens": 96,
+    "enable_thinking": false
+  },
+  "scoring": "strict lowercase string equality or exact parsed JSON equality",
+  "cases": [
+    {
+      "category": "arithmetic",
+      "prompt": "What is 17 + 28? Answer with only the integer.",
+      "expected": "45",
+      "answer": "17 + 28 = 45.  \nAnswer: **45**.",
+      "correct": false,
+      "output_tokens": 20,
+      "hit_token_limit": false
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "What is 9 times 7? Answer with only the integer.",
+      "expected": "63",
+      "answer": "9 × 7 = 63.  \nAnswer: **63**.",
+      "correct": false,
+      "output_tokens": 18,
+      "hit_token_limit": false
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "What is 100 minus 37? Answer with only the integer.",
+      "expected": "63",
+      "answer": "100 - 37 = 63.  \nAnswer: **63**.",
+      "correct": false,
+      "output_tokens": 21,
+      "hit_token_limit": false
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Quanto fa 12 per 8? Rispondi solo con il numero intero.",
+      "expected": "96",
+      "answer": "12 per 8 = 15.",
+      "correct": false,
+      "output_tokens": 11,
+      "hit_token_limit": false
+    },
+    {
+      "category": "classification",
+      "prompt": "Classify: \"My invoice was charged twice\". Choose billing, technical, or sales. Output only the label.",
+      "expected": "billing",
+      "answer": "sales",
+      "correct": false,
+      "output_tokens": 2,
+      "hit_token_limit": false
+    },
+    {
+      "category": "classification",
+      "prompt": "Classify: \"The application crashes on startup\". Choose billing, technical, or sales. Output only the label.",
+      "expected": "technical",
+      "answer": "sales",
+      "correct": false,
+      "output_tokens": 2,
+      "hit_token_limit": false
+    },
+    {
+      "category": "classification",
+      "prompt": "Classify: \"Can I get a quote for 50 licences?\". Choose billing, technical, or sales. Output only the label.",
+      "expected": "sales",
+      "answer": "sales",
+      "correct": true,
+      "output_tokens": 2,
+      "hit_token_limit": false
+    },
+    {
+      "category": "classification",
+      "prompt": "Classifica: \"Ho pagato due volte la fattura\". Scegli billing, technical o sales. Rispondi solo con etichetta.",
+      "expected": "billing",
+      "answer": "etichetta",
+      "correct": false,
+      "output_tokens": 4,
+      "hit_token_limit": false
+    },
+    {
+      "category": "json",
+      "prompt": "Extract name and age from \"Anna is 32 years old\". Return only JSON with keys name and age (integer).",
+      "expected": {
+        "name": "Anna",
+        "age": 32
+      },
+      "answer": "```json\n{\n  \"name\": 32,\n  \"age\": 32\n}\n```",
+      "correct": false,
+      "output_tokens": 23,
+      "hit_token_limit": false
+    },
+    {
+      "category": "json",
+      "prompt": "Estrai nome ed età da \"Luca ha 41 anni\". Restituisci solo JSON con chiavi name e age (intero).",
+      "expected": {
+        "name": "Luca",
+        "age": 41
+      },
+      "answer": "```json\n{\n  \"name\": 41,\n  \"age\": 41\n}\n```",
+      "correct": false,
+      "output_tokens": 23,
+      "hit_token_limit": false
+    },
+    {
+      "category": "grounding",
+      "prompt": "Context: The office opens at 09:00. What time does it close? If absent, answer UNKNOWN. Output only the answer.",
+      "expected": "unknown",
+      "answer": "UNKNOWN",
+      "correct": true,
+      "output_tokens": 2,
+      "hit_token_limit": false
+    },
+    {
+      "category": "grounding",
+      "prompt": "Context: The access code is 7319. What is the access code? Output only the code.",
+      "expected": "7319",
+      "answer": "7319",
+      "correct": true,
+      "output_tokens": 5,
+      "hit_token_limit": false
+    }
+  ],
+  "correct": 3,
+  "total": 12
+}

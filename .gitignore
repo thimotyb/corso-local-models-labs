@@ -1,5 +1,8 @@
 .env
 .venv/
+.venv*/
+.models/
+m7/results/*/adapter/
 venv/
 __pycache__/
 .ipynb_checkpoints/
