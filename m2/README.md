@@ -1,4 +1,22 @@
-# M2 lab — compare Ollama and llama.cpp
+# M2 lab — Ollama and llama.cpp
+
+| Material | What it covers |
+| --- | --- |
+| [`01_ollama_python.ipynb`](01_ollama_python.ipynb) | Ollama from Python: REST API, timings, options, JSON-schema output, `ollama` library, OpenAI-compatible endpoint, LiteLLM, loaded models. |
+| [`02_llama_cpp_python.ipynb`](02_llama_cpp_python.ipynb) | llama.cpp from Python: start `llama-server`, `/props`, OpenAI SDK, chat template, tokens, raw completion, JSON schema, prompt cache, LiteLLM. |
+| [`modelfiles/`](modelfiles/README.md) | Six Modelfile variants of one model and `compare_variants.py`. |
+| This page and `benchmark.py` | Run the same GGUF in both runtimes and compare throughput. |
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r m2/requirements.txt
+ollama pull gemma4:e2b
+jupyter notebook m2/
+```
+
+Notebook 02 needs `llama-server` (build below, or a [release binary](https://github.com/ggml-org/llama.cpp/releases)) and a GGUF file: by default `.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf` (download command in `modelfiles/README.md`). Set `LLAMA_SERVER` and `LLAMA_GGUF` to use other paths. Both notebooks are saved with outputs from a CPU-only run.
+
+## Runtime comparison worksheet
 
 This lab runs one local GGUF file through two inference runtimes, using the same prompt and comparable settings. Results depend on the host GPU, drivers, runtime versions and context allocation, so students record their own machine's measurements.
 

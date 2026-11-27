@@ -1,0 +1,10 @@
+# Variant 2: reproducible output.
+# Temperature 0 and a fixed seed make repeated runs return the same text
+# (on the same machine, runtime version and model file).
+# Useful for tests, evaluation sets and extraction tasks.
+FROM gemma4:e2b
+
+PARAMETER temperature 0
+PARAMETER seed 42
+PARAMETER num_predict 256
+PARAMETER num_ctx 8192

@@ -1,0 +1,16 @@
+# Variant 6: import a GGUF file downloaded from Hugging Face.
+# FROM accepts a path to a .gguf file, relative to this Modelfile or absolute.
+# Download it first (see README):
+#   Qwen/Qwen3-0.6B-GGUF -> Qwen3-0.6B-Q8_0.gguf in .models/qwen3-0.6b/
+# Ollama copies the weights into its own store. Recent Ollama versions use
+# the chat template embedded in the GGUF metadata: check "template_source"
+# with the /api/show call shown in the README.
+FROM ../../../.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+
+SYSTEM """You are a helpful assistant. Answer briefly and accurately."""
+
+# Sampling values recommended on the Qwen3 model card for non-thinking mode.
+PARAMETER temperature 0.7
+PARAMETER top_p 0.8
+PARAMETER top_k 20
+PARAMETER num_ctx 8192

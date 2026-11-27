@@ -1,0 +1,7 @@
+# Variant 4: a larger context window.
+# num_ctx sets how many tokens the runtime allocates for prompt + answer.
+# A larger value lets the model read longer documents but reserves more
+# memory for the KV cache (see M3): check `ollama ps` after loading it.
+FROM gemma4:e2b
+
+PARAMETER num_ctx 32768

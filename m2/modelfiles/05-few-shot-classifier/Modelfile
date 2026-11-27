@@ -1,0 +1,22 @@
+# Variant 5: a few-shot classifier.
+# MESSAGE adds example turns to every conversation, before the user's input.
+# Together with a strict SYSTEM message and temperature 0, the model answers
+# with one label only.
+FROM gemma4:e2b
+
+SYSTEM """You classify IT support tickets.
+Answer with exactly one label among: hardware, software, network, access.
+Do not add any other word."""
+
+MESSAGE user "My laptop screen flickers and then turns black."
+MESSAGE assistant "hardware"
+MESSAGE user "I cannot log in: the system says my password has expired."
+MESSAGE assistant "access"
+MESSAGE user "The VPN disconnects every ten minutes."
+MESSAGE assistant "network"
+MESSAGE user "Excel crashes when I open the quarterly report."
+MESSAGE assistant "software"
+
+PARAMETER temperature 0
+PARAMETER num_predict 8
+PARAMETER num_ctx 4096

@@ -7,7 +7,7 @@ Hands-on notebooks and data for the course on local language models. This reposi
 | Folder | What it contains |
 | --- | --- |
 | `m1/` | Three M1 notebooks: focused BERT tokenization, extended text classification, and Hugging Face Hub model search with memory estimates. |
-| `m2/` | A hardware-specific worksheet to run the same GGUF model with Ollama and llama.cpp and compare throughput. |
+| `m2/` | Two notebooks calling Ollama and llama.cpp from Python, six Modelfile variants with a comparison script, and a worksheet to run the same GGUF in both runtimes and compare throughput. |
 | `m3/` | CUDA context-scaling benchmark: separate prefill/decode, allocator peaks and saved outputs. |
 | `m4/` | BF16/INT8/NF4 comparison with a fixed English/Italian diagnostic quality set. |
 | `m7/` | PEFT QLoRA ticket routing: saved splits, baseline, training, adapter reload and held-out evaluation. |

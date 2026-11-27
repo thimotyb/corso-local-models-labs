@@ -1,0 +1,12 @@
+# Variant 3: more varied output.
+# Higher temperature and a wider nucleus (top_p) give more diverse wording;
+# repeat_penalty discourages the model from repeating itself.
+FROM gemma4:e2b
+
+SYSTEM """You are a copywriter. Propose original, vivid wording and avoid clichés."""
+
+PARAMETER temperature 1.2
+PARAMETER top_p 0.95
+PARAMETER top_k 64
+PARAMETER repeat_penalty 1.15
+PARAMETER num_ctx 8192
