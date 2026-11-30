@@ -86,84 +86,129 @@ llama-cli --version
 
 The CUDA build directory is placed first in `PATH` by the last line added to `.bashrc`. For NVIDIA driver and toolkit installation, follow NVIDIA's [CUDA download instructions](https://developer.nvidia.com/cuda-downloads) for Ubuntu 22.04; the supported package and driver combination depends on the GPU and installed driver.
 
-## 1. Record the artifact and machine
+## Run the lab
 
-Record the exact GGUF path and file size, model/repository, quantization, CPU, GPU and available VRAM, operating system, Ollama version and llama.cpp build. Run `ollama --version`, `llama-cli --version`, and `ollama ps` after a model is loaded. Use the same GGUF file for both runtimes.
+Use the manual walkthrough to inspect both APIs, or jump to the
+[automated GPU run](#automated-gpu-run) for the timing comparison. Run
+**Ollama first**, collect its measurements, unload the model and stop Ollama.
+Then start **llama-server**. Running one at a time keeps GPU memory and compute
+available for the runtime being measured.
 
-## 2. Import that file into Ollama
+### 1. Prepare the shared GGUF
 
-Create a file named `Modelfile`, replacing the path with the absolute path to the GGUF:
-
-```text
-FROM /absolute/path/to/model.gguf
-PARAMETER num_ctx 8192
-```
-
-Create and run the Ollama model:
+Open a **client terminal** in the root of the labs repository. Set `GGUF` to
+the local file used by both runtimes. Change the example path if needed.
 
 ```bash
-ollama create m2-same-gguf -f Modelfile
-ollama run m2-same-gguf
+GGUF="$(realpath -e .models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf)"
+stat -c '%n (%s bytes)' "$GGUF"
+sha256sum "$GGUF"
+ollama --version
+llama-server --version
+export OLLAMA_HOST=127.0.0.1:11434
+M2_RUN="$(mktemp -d)"
+printf 'Results directory: %s\n' "$M2_RUN"
 ```
 
-Check placement with `ollama ps`. Record whether the processor field says GPU, CPU or a split. Quit the interactive session before proceeding.
+Record the model repository, quantization, CPU, GPU and available VRAM, and OS.
+Keep this terminal open for the rest of the lab.
 
-## 3. Run the same file through llama.cpp
+### 2. Start Ollama and collect its results
 
-Start the server with the same path and context. `--n-gpu-layers all` requests GPU offload; set it to `0` for a CPU-only run or a number for partial offload.
+In the client terminal, check `curl -fsS http://127.0.0.1:11434/api/version`.
+If it returns a version, use the running server. If the port is free, open a
+**server terminal** and leave `OLLAMA_HOST=127.0.0.1:11434 ollama serve` running.
+Check the API again before importing the model.
+
+Back in the client terminal, import the GGUF. If `ollama list` already shows
+`m2-same-gguf`, choose an unused alias and substitute it in the Ollama commands.
 
 ```bash
-llama-server \
-  -m /absolute/path/to/model.gguf \
-  -c 8192 \
-  --n-gpu-layers all \
-  --perf \
-  --host 127.0.0.1 \
-  --port 8080
+printf 'FROM %s\nPARAMETER num_ctx 8192\n' "$GGUF" > "$M2_RUN/Modelfile"
+ollama create m2-same-gguf -f "$M2_RUN/Modelfile"
+
+for run in 0 1 2 3; do
+  curl -fsS http://127.0.0.1:11434/api/chat \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "m2-same-gguf",
+      "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
+      "stream": false,
+      "keep_alive": "5m",
+      "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 128}
+    }' > "$M2_RUN/ollama-$run.json" || break
+  if [ "$run" = 0 ]; then ollama ps; fi
+done
 ```
 
-If the model does not fit, reduce GPU layers or context and record the change. Check the startup log for the selected backend and offloaded layers.
+Run 0 warms up the model. The `ollama ps` output after warm-up shows the active
+model name and CPU/GPU placement. Check that all four requests returned
+nonempty JSON files before moving on.
 
-## 4. Send matched requests
+### 3. Unload Ollama's model and stop the server
 
-Use the same user prompt, context length and output budget. For Ollama, save a non-streaming response:
+Run `ollama stop m2-same-gguf` in the client terminal, then check `ollama ps`
+to confirm the lab model is gone. If you started `ollama serve` in the server
+terminal, press **Ctrl+C** there. If you used the system service and nobody
+else is using it, run `sudo systemctl stop ollama`. Restore it with
+`sudo systemctl start ollama` after the lab if it was running beforehand.
+
+### 4. Start llama-server and collect its results
+
+In the client terminal, print the absolute path with `printf '%s\n' "$GGUF"`.
+Paste that path into the command below and run it in the **server terminal**.
 
 ```bash
-curl -s http://127.0.0.1:11434/api/chat \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "m2-same-gguf",
-    "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
-    "stream": false,
-    "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 128}
-  }' > ollama-result.json
+llama-server -m "/absolute/path/to/model.gguf" -c 8192 -np 1 -ngl all \
+  --alias m2-same-gguf --host 127.0.0.1 --port 8080
 ```
 
-For llama.cpp's OpenAI-compatible endpoint, send the same user text:
+`-ngl all` requests full GPU offload. Use `-ngl 0` for CPU or a layer count
+for partial offload. Record the actual backend and placement from the startup
+log when available. If you have to reduce the context, use the same value in
+both runtimes and repeat the Ollama measurements.
+
+In the **client terminal**, wait for the health check to succeed. Check that
+`model_path` matches the path in the Modelfile's `FROM` line. In an interactive
+`llama-cli` session, the startup banner shows the loaded file and quantization
+on builds that display `model` and `ftype`.
 
 ```bash
-curl -s http://127.0.0.1:8080/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "model.gguf",
-    "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
-    "temperature": 0,
-    "max_tokens": 128,
-    "stream": false
-  }' > llama-cpp-result.json
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/props |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["model_path"])'
+
+for run in 0 1 2 3; do
+  curl -fsS http://127.0.0.1:8080/v1/chat/completions \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "m2-same-gguf",
+      "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 128,
+      "stream": false
+    }' > "$M2_RUN/llama-cpp-$run.json" || break
+done
 ```
 
-The runtimes may format chat prompts differently even when they load the same GGUF. That can change token counts and output, so note any template warnings. Do not compare a cold model load in one runtime with a warm run in the other.
+Check that all four requests returned nonempty JSON files. Press **Ctrl+C**
+in the server terminal to stop `llama-server`.
 
-## 5. Measure and compare
+### 5. Compare warm runs
 
-For each runtime:
+Use runs 1–3 and report the median decode speed. Ollama reports
+`eval_count` and `eval_duration`. Compute
+`eval_count × 1,000,000,000 / eval_duration` because durations are in
+nanoseconds. For llama.cpp, read `timings.predicted_per_second` when present.
+If the chat response omits timings, use the automated run below for native
+timing. Record input/output token counts, prompt and decode times, placement
+and peak GPU memory where available.
 
-1. Run one warm-up request and do not include it in the comparison.
-2. Run the same request three times with the model already loaded.
-3. Record response text, input/output token counts, prompt-processing time and generation time. Ollama's JSON response includes `prompt_eval_count`, `prompt_eval_duration`, `eval_count` and `eval_duration`; durations are in nanoseconds. Compute generation tokens/s as `eval_count / eval_duration × 1,000,000,000`.
-4. Record peak GPU memory if available and confirm CPU/GPU placement.
-5. Report the median generation speed across the three runs. Keep context, generation limit, prompt, temperature and placement the same; if they differ, label the comparison as non-matched.
+Chat templates and caching can change input token counts even with the same
+user message. The automated run sends identical formatted prompt text to both
+runtimes. Record any differences in settings or placement when interpreting
+results.
 
 | Runtime | Model file / quant | Context | CPU/GPU placement | Prompt tokens | Output tokens | Prompt time | Generation time | Output tokens/s | Peak VRAM |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -178,10 +223,17 @@ The purpose is to learn how to make a controlled measurement on the target machi
 runtimes receive exactly the same formatted prompt. It requires an already
 downloaded Qwen3-0.6B Q8_0 GGUF and a CUDA llama-server build:
 
+From the repository root, set `GGUF` as in step 1. Make sure ports 11434
+and 8080 are free before starting. Stop any lab servers still running, using
+step 3 for Ollama. Choose a fresh output directory for each run.
+
 ```bash
-python m2/benchmark.py --gguf /absolute/path/Qwen3-0.6B-Q8_0.gguf \
-  --llama-server /absolute/path/llama-server --output m2/results/run-01
+python3 m2/benchmark.py --gguf "$GGUF" \
+  --llama-server "$(command -v llama-server)" --output m2/results/run-local-01
 ```
+
+Compare the `medians` values in `m2/results/run-local-01/results.json`. The
+same directory contains the server logs.
 
 It starts the servers sequentially on loopback, imports a temporary Ollama model
 alias, saves warm-up and three repetitions with native timing fields and complete
