@@ -134,6 +134,7 @@ for run in 0 1 2 3; do
       "model": "m2-same-gguf",
       "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
       "stream": false,
+      "think": false,
       "keep_alive": "5m",
       "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 128}
     }' > "$M2_RUN/ollama-$run.json" || break
@@ -187,13 +188,19 @@ for run in 0 1 2 3; do
       "temperature": 0,
       "seed": 42,
       "max_tokens": 128,
+      "chat_template_kwargs": {"enable_thinking": false},
       "stream": false
     }' > "$M2_RUN/llama-cpp-$run.json" || break
+  printf '\nRun %s\n' "$run"
+  python3 -c 'import json, sys; c = json.load(sys.stdin)["choices"][0]; print(c["message"].get("content") or "No answer text (finish_reason={})".format(c.get("finish_reason")))' \
+    < "$M2_RUN/llama-cpp-$run.json" || break
 done
 ```
 
-Check that all four requests returned nonempty JSON files. Press **Ctrl+C**
-in the server terminal to stop `llama-server`.
+Both chat requests disable Qwen3 thinking so the 128-token budget goes to
+the visible answer. The loop prints the answer text for each run and saves the full JSON in
+`$M2_RUN`. Check that all four runs completed. Press **Ctrl+C** in the server
+terminal to stop `llama-server`.
 
 ### 5. Compare warm runs
 
