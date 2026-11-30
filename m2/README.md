@@ -204,13 +204,44 @@ terminal to stop `llama-server`.
 
 ### 5. Compare warm runs
 
-Use runs 1–3 and report the median decode speed. Ollama reports
-`eval_count` and `eval_duration`. Compute
-`eval_count × 1,000,000,000 / eval_duration` because durations are in
-nanoseconds. For llama.cpp, read `timings.predicted_per_second` when present.
-If the chat response omits timings, use the automated run below for native
-timing. Record input/output token counts, prompt and decode times, placement
-and peak GPU memory where available.
+The results are in the directory printed as **Results directory** in step 1.
+From the same client terminal, run `ls -l "$M2_RUN"`. Use `ollama-1.json`
+through `ollama-3.json` and `llama-cpp-1.json` through `llama-cpp-3.json`.
+The `*-0.json` files are the warm-up runs.
+
+From the repository root, print the token counts, timings and median decode
+speed for both runtimes:
+
+```bash
+python3 m2/summarize_runs.py "$M2_RUN"
+```
+
+If you opened a new terminal, pass the results directory printed in step 1
+in place of `"$M2_RUN"`.
+
+If you have `jq`, inspect the decode fields for a single run directly:
+
+```bash
+jq '{eval_count, eval_duration}' "$M2_RUN/ollama-1.json"
+jq '.timings | {predicted_n, predicted_ms, predicted_per_second}' "$M2_RUN/llama-cpp-1.json"
+```
+
+| What you measure | Ollama | llama.cpp |
+| --- | --- | --- |
+| Tokens generated | `eval_count` | `predicted_n` |
+| Time spent generating those tokens | `eval_duration` in nanoseconds | `predicted_ms` in milliseconds |
+| Generation speed in tokens/s | `eval_count / (eval_duration / 1e9)` | `predicted_per_second` |
+
+For example, Ollama generated 128 tokens in 391,652,000 ns (0.391652 s),
+or about **326.8 tokens/s**. In the corresponding llama.cpp run, 128 tokens
+took 351.907 ms (0.351907 s), or about **360.9 tokens/s**.
+Higher tokens/s means faster generation after processing the prompt. Model
+loading and prompt processing have their own timings.
+
+Copy the median from `summarize_runs.py` for each runtime into **Output
+tokens/s** in the table below. The examples above show a single run.
+Get placement from the `ollama ps` output in step 2 and the llama.cpp startup
+log in step 4. Peak VRAM is available from the automated run's GPU samples.
 
 Chat templates and caching can change input token counts even with the same
 user message. The automated run sends identical formatted prompt text to both
