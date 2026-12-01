@@ -1,0 +1,89 @@
+{
+  "started_utc": "2026-12-01T23:00:18.748689+00:00",
+  "settings": {
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "precision": "nf4",
+    "contexts": [
+      512
+    ],
+    "tokens": 64,
+    "repeats": 3,
+    "local_files_only": true,
+    "output": "m4/results/run-2026-12-01/nf4-performance.json"
+  },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "accelerate": "1.13.0",
+    "bitsandbytes": "0.49.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "nvidia_smi": "Wed Dec  2 00:00:18 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5060 Ti     On  |   00000000:01:00.0  On |                  N/A |\n|  0%   37C    P3             12W /  180W |    3009MiB /  16311MiB |      1%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A             237      G   /Xwayland                             N/A      |\n|    0   N/A  N/A           26130      C   /llama-server                         N/A      |\n+-----------------------------------------------------------------------------------------+\n",
+  "runs": [
+    {
+      "context_tokens": 512,
+      "repeat": -1,
+      "warmup": true,
+      "prefill_seconds": 0.46838777299853973,
+      "decode_seconds": 2.7517620049911784,
+      "output_tokens": 64,
+      "decode_tokens_per_second": 22.89442178710581,
+      "peak_allocated_bytes": 762813952,
+      "peak_reserved_bytes": 1073741824,
+      "output": " key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights"
+    },
+    {
+      "context_tokens": 512,
+      "repeat": 0,
+      "warmup": false,
+      "prefill_seconds": 0.05584810100845061,
+      "decode_seconds": 2.6825715830054833,
+      "output_tokens": 64,
+      "decode_tokens_per_second": 23.48492782042239,
+      "peak_allocated_bytes": 762813952,
+      "peak_reserved_bytes": 1073741824,
+      "output": " key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights"
+    },
+    {
+      "context_tokens": 512,
+      "repeat": 1,
+      "warmup": false,
+      "prefill_seconds": 0.058508087997324765,
+      "decode_seconds": 2.73619915501331,
+      "output_tokens": 64,
+      "decode_tokens_per_second": 23.024639812701626,
+      "peak_allocated_bytes": 762813952,
+      "peak_reserved_bytes": 1073741824,
+      "output": " key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights"
+    },
+    {
+      "context_tokens": 512,
+      "repeat": 2,
+      "warmup": false,
+      "prefill_seconds": 0.059530026992433704,
+      "decode_seconds": 2.677805780011113,
+      "output_tokens": 64,
+      "decode_tokens_per_second": 23.526724929146486,
+      "peak_allocated_bytes": 762813952,
+      "peak_reserved_bytes": 1073741824,
+      "output": " key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights and key value caches in GPU memory. Local models keep weights"
+    }
+  ],
+  "status": "complete",
+  "load_seconds": 2.113564044004306,
+  "resolved_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "model_footprint_bytes": 531497216,
+  "device_map": {
+    "": "0"
+  },
+  "summary": [
+    {
+      "context_tokens": 512,
+      "median_prefill_ms": 58.508087997324765,
+      "median_decode_tokens_s": 23.48492782042239,
+      "peak_allocated_mib": 727.47607421875
+    }
+  ]
+}
