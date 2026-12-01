@@ -4,52 +4,55 @@ Compare BF16, bitsandbytes INT8 and NF4 on the same pinned Qwen3-0.6B revision.
 This implements the worksheet with Transformers rather than GGUF/llama.cpp;
 formats and kernels must be named when presenting the results.
 
-## Repeat the comparison with perplexity
+## Measure memory, speed and perplexity on the same text
 
-Run these commands from the root of the lab repository with the CUDA Python
-environment from [M3](../m3/README.md) active. Install PyArrow to read the
-WikiText dataset's Parquet file.
+Run from the lab repository root with the CUDA Python environment from
+[M3](../m3/README.md) active. Install PyArrow and cache the pinned checkpoint.
 
 ```bash
 python -m pip install pyarrow==19.0.1
+hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca
 RUN="$(mktemp -d)"
 printf 'Results directory: %s\n' "$RUN"
 
 for precision in bf16 int8 nf4; do
-  python m3/benchmark.py --contexts 512 --tokens 64 --repeats 3 \
-    --precision "$precision" --output "$RUN/$precision-performance.json" || break
-  python m4/quality.py --precision "$precision" \
-    --output "$RUN/$precision-quality.json" || break
-  python m4/perplexity.py --precision "$precision" \
-    --output "$RUN/$precision-perplexity.json" || break
+  python m4/perplexity.py --matched-decode --precision "$precision" \
+    --output "$RUN/$precision.json" || break
 done
 ```
 
-Each command runs in a separate process. The performance script downloads or
-reuses the pinned model snapshot, and the next two scripts use that cached
-snapshot. Read the three result files for each precision as follows.
+The script takes the first 576 tokens of the pinned raw WikiText-2 test split.
+It uses the first 512 as a prompt and scores the following 64. Prefill scores
+the first target. At each subsequent step, the model receives the preceding
+reference token and predicts the next one using the KV cache. This is called
+*teacher forcing*: all three precisions process the same sequence even if
+their predictions differ. [WikiText dataset](https://huggingface.co/datasets/Salesforce/wikitext)
 
-1. **Speed and memory** (`*-performance.json`). The script builds a synthetic
-   prompt of exactly 512 tokens and generates 64 tokens. It counts the first
-   output token in prefill and times the other 63 as decode. Ignore the warm-up
-   in `runs` and take `median_decode_tokens_s` and `peak_allocated_mib`
-   from the 512-token entry in `summary`.
-2. **Task quality** (`*-quality.json`). Read `correct` and `total`, then open
-   `cases` to see the prompt, expected value, answer and score for each example.
-3. **Perplexity** (`*-perplexity.json`). Use the first 8,192 tokens of
-   the raw WikiText-2 test split at a pinned revision. The script joins the
-   dataset rows with two newlines and tokenizes the text without special tokens.
-   It feeds overlapping windows of up to 512 tokens with a stride of 256.
-   Previously scored tokens provide context only, so each of the 8,191
-   target tokens contributes once. The model predicts each next token given
-   the preceding reference tokens. Perplexity is `exp(mean_negative_log_likelihood)`.
-   Compare `perplexity` across precisions and verify that
-   `token_sample_sha256` matches. Lower is better on this fixed text sample.
-   [WikiText dataset](https://huggingface.co/datasets/Salesforce/wikitext)
+Read these fields from each JSON file after one warm-up and three measured runs.
 
-The [saved rerun](results/run-2026-12-01/) contains all nine JSON files.
+| Field | What it measures |
+| --- | --- |
+| `peak_allocated_mib` | Highest PyTorch allocation across measured prefill and decode, including the resident weights, KV cache, and scoring. |
+| `median_decode_tokens_s` | Median speed of the 63 cached scoring steps after prefill. The timer includes computing the score for each step. |
+| `perplexity` | Median of `exp(mean negative log probability)` over the 64 reference tokens. Lower is better on this passage. |
+
+Check that `token_sample_sha256` matches in all three files. The reported rate
+is for teacher-forced scoring. The free-generation benchmark in M3 times
+generation with a different token-selection step. This single passage gives a
+controlled comparison, and broader quality evaluation needs more text and tasks.
+
+The [saved results](results/matched-decode/) contain the three JSON files.
+Run `m4/perplexity.py` without `--matched-decode` for the separate 8,191-token
+sliding-window perplexity measurement.
 
 ## How the task cases are scored
+
+To test application outputs separately, run this command. Repeat with INT8
+and NF4 and choose a different output filename for each.
+
+```bash
+python m4/quality.py --precision bf16 --output "$RUN/bf16-quality.json"
+```
 
 The quality set has 12 author-written diagnostic cases: arithmetic, ticket routing,
 JSON extraction and grounding, including Italian prompts. No external dataset or
