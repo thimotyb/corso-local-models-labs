@@ -1,4 +1,8 @@
-"""Complete the M3 sizing worksheet using model metadata, not downloaded weights."""
+"""Estimate the VRAM needed for model weights and a BF16 KV cache.
+
+Download model configurations and use them to count parameters without
+allocating the weights. Compare the estimate with current free GPU memory.
+"""
 import json
 from pathlib import Path
 
@@ -10,23 +14,34 @@ import torch
 
 if __name__ == '__main__':
     gpu = torch.cuda.get_device_properties(0)
+    # Free memory is a snapshot of available capacity with other workloads
+    # already accounted for. The worksheet assumes eight full contexts.
     free, total = torch.cuda.mem_get_info()
     report = dict(gpu=gpu.name, sm_count=gpu.multi_processor_count,
                   compute_capability=[gpu.major, gpu.minor], total_bytes=total,
                   free_bytes=free, users=8, tokens_per_user=8192, rows=[])
     for model in ['Qwen/Qwen3-0.6B', 'Qwen/Qwen3-8B']:
         info = HfApi().model_info(model)
+        # Pin the config to the revision that supplied the Hub metadata.
         config_path = hf_hub_download(model, 'config.json', revision=info.sha,
                                       local_dir=Path('.models/configs') / model.split('/')[-1])
         config = json.loads(Path(config_path).read_text())
-        # Hub storage metadata may count a separately saved but tied output head.
-        # Instantiate on meta and tie explicitly to count unique runtime parameters.
+        # Meta tensors retain shapes without allocating their data. Tie
+        # shared weights explicitly before counting unique parameters.
+        # Hub metadata can count a separately stored copy of a tied tensor.
         with init_empty_weights():
             empty = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(Path(config_path).parent))
         empty.tie_weights()
         params = sum(p.numel() for p in empty.parameters())
+        # KV bytes = keys and values (2) × layers × KV heads × head width
+        # × bytes per BF16 value (2) × users × cached tokens per user.
+        # Grouped-query attention shares KV heads across query heads, so use
+        # num_key_value_heads for the cache calculation.
         kv = (2 * config['num_hidden_layers'] * config['num_key_value_heads'] *
               config['head_dim'] * 2 * report['users'] * report['tokens_per_user'])
+        # Ideal 4-bit packing uses half a byte per weight. The KV cache
+        # stays BF16 in both estimates. Scales, runtime buffers and other
+        # overheads can raise the actual memory needed above this minimum.
         for precision, bytes_per_param in [('bf16', 2), ('ideal_4bit', 0.5)]:
             minimum = params * bytes_per_param + kv
             report['rows'].append(dict(model=model, revision=info.sha, parameters=params,

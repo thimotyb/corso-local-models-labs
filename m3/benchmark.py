@@ -1,4 +1,9 @@
-"""Measure actual CUDA inference; save every repeat and output (no external APIs)."""
+"""Measure model loading, prompt prefill and token decoding on CUDA.
+
+Run one request at a time at several prompt lengths and save both the raw
+runs and the warm-run summaries. Use the same model revision and settings
+when comparing BF16, INT8 and NF4.
+"""
 import argparse
 import importlib.metadata
 import json
@@ -45,12 +50,16 @@ def main():
     save()
     try:
         torch.manual_seed(42)
+        # Resolve the checkpoint before starting the timer so download and
+        # tokenizer setup are excluded from the model load measurement.
         snapshot = snapshot_download(args.model, revision=args.revision,
                                      local_files_only=args.local_files_only)
         tokenizer = AutoTokenizer.from_pretrained(snapshot)
         kwargs = dict(torch_dtype=torch.bfloat16,
                       device_map={'': 0}, attn_implementation='sdpa')
         if args.precision != 'bf16':
+            # Quantize the weights during loading. NF4 uses BF16 for compute
+            # and double quantization compresses the quantization constants.
             kwargs['quantization_config'] = BitsAndBytesConfig(
                 load_in_8bit=args.precision == 'int8', load_in_4bit=args.precision == 'nf4',
                 bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
@@ -62,16 +71,23 @@ def main():
         report['resolved_revision'] = Path(snapshot).name
         report['model_footprint_bytes'] = model.get_memory_footprint()
         report['device_map'] = {k: str(v) for k, v in model.hf_device_map.items()}
-        # Synthetic exact-length inputs isolate context scaling, not answer quality.
+        # Repeat and trim a tokenized phrase to control the input length
+        # exactly. The synthetic prompt is for timing and memory measurements.
         seed = tokenizer.encode('Local models keep weights and key value caches in GPU memory. ',
                                 add_special_tokens=False)
         with torch.inference_mode():
             for context in args.contexts:
                 ids = torch.tensor([(seed * (context // len(seed) + 1))[:context]], device='cuda')
                 for repeat in range(-1, args.repeats):
+                    # Repeat -1 warms up this prompt length. Reset tracked
+                    # peaks for the run while leaving model weights resident.
                     torch.cuda.reset_peak_memory_stats()
+                    # CUDA work can outlive the Python call. Synchronize at
+                    # timing boundaries so wall time includes GPU execution.
                     torch.cuda.synchronize()
                     start = time.perf_counter()
+                    # Prefill processes the entire prompt, builds its KV
+                    # cache and selects the first output token greedily.
                     result = model(input_ids=ids, use_cache=True)
                     token = result.logits[:, -1:].argmax(-1)
                     cache = result.past_key_values
@@ -80,6 +96,9 @@ def main():
                     prefill = time.perf_counter() - start
                     generated = [token.item()]
                     start = time.perf_counter()
+                    # Decode feeds one token at a time and reuses the cache.
+                    # This loop times only the remaining output tokens and
+                    # includes the Python loop and token readback overhead.
                     for _ in range(args.tokens - 1):
                         result = model(input_ids=token, past_key_values=cache, use_cache=True)
                         token = result.logits[:, -1:].argmax(-1)
@@ -92,15 +111,21 @@ def main():
                                prefill_seconds=prefill, decode_seconds=decode,
                                output_tokens=args.tokens,
                                decode_tokens_per_second=(args.tokens - 1) / decode,
+                               # Allocated tracks live tensors. Reserved also
+                               # includes unused memory held by the allocator.
                                peak_allocated_bytes=torch.cuda.max_memory_allocated(),
                                peak_reserved_bytes=torch.cuda.max_memory_reserved(),
                                output=tokenizer.decode(generated))
                     report['runs'].append(row)
                     del cache, token
+                    # Persist each result so completed repeats survive a
+                    # later failure such as running out of GPU memory.
                     save()
                     print(json.dumps({k: v for k, v in row.items() if k != 'output'}), flush=True)
         report['summary'] = []
         for context in args.contexts:
+            # Use warm medians for timing and the largest measured peak
+            # among those same runs for allocated GPU memory.
             rows = [r for r in report['runs'] if r['context_tokens'] == context and not r['warmup']]
             report['summary'].append(dict(context_tokens=context,
                 median_prefill_ms=statistics.median(r['prefill_seconds'] for r in rows) * 1000,
