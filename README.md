@@ -10,6 +10,7 @@ Hands-on notebooks and data for the course on local language models. This reposi
 | `m2/` | Two notebooks calling Ollama and llama.cpp from Python, six Modelfile variants with a comparison script, and a worksheet to run the same GGUF in both runtimes and compare throughput. |
 | `m3/` | CUDA context-scaling benchmark: separate prefill/decode, allocator peaks and saved outputs. |
 | `m4/` | BF16/INT8/NF4 comparison with a fixed English/Italian diagnostic quality set. |
+| [`m6/`](m6/README.md) | CPU notebook comparing supervised training with teacher–student distillation on a next-token task. |
 | `m7/` | PEFT QLoRA ticket routing: saved splits, baseline, training, adapter reload and held-out evaluation. |
 | `m10/` | vLLM startup capture, streamed latency, concurrency sweep and device monitoring. |
 | `m5/` | A weather tool built step by step (mock, FastAPI over OpenWeather, MCP) and a tool-calling loop for a local model. |
