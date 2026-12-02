@@ -29,6 +29,9 @@ setup, use `https://download.pytorch.org/whl/cpu` as the PyTorch index.
 4. Compare held-out loss, top-choice accuracy and agreement with the teacher.
    The bar chart compares the reference, teacher and two students on the same
    held-out ticket. Change temperature or the distillation weight and repeat.
+5. Compare model size, single-ticket CPU latency and wrong top-queue counts.
+   The final chart shows all three models. Use the supervised student as the
+   same-size baseline for measuring the effect of distillation.
 
 The output space is three routing tokens, so every teacher probability is
 visible. For a causal LLM, the same distribution-matching idea applies across
