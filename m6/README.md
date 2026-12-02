@@ -56,3 +56,28 @@ tokenizers assign the same IDs, and perform one student update using the
 teacher's full distribution. The before/after loss demonstrates the effect
 of one update on that example. The first notebook shows how to compare
 students on held-out data.
+
+## 3. Use distillation frameworks
+
+[Open the framework notebook](03_distillation_frameworks.ipynb). Run the
+two TRL examples in a separate environment so the earlier notebooks can
+keep their Transformers version:
+
+```bash
+python3 -m venv .venv-m6-trl
+source .venv-m6-trl/bin/activate
+python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install notebook 'trl==1.14.2' 'transformers==5.12.0' 'datasets==4.7.0' 'pyarrow==21.0.0'
+hf auth login
+python -m notebook m6/
+```
+
+The notebook reuses the Gemma checkpoints from the previous lab. Run all
+cells to train on teacher completions with `SFTTrainer` and compare
+next-token distributions with `DistillationTrainer`. Both examples run
+two optimizer steps and save their logs in the notebook.
+
+The optional Axolotl section provides an offline KD YAML example and the
+commands for dataset preprocessing and training. It uses a separate
+[Axolotl installation](https://docs.axolotl.ai/docs/installation.html) and
+a dataset of cached teacher log probabilities. The saved GPU execution covers TRL.
