@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "precision": "bf16",
+  "dataset": "Salesforce/wikitext",
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "dataset_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "token_sample_sha256": "52533c8120fce7df4f62df9acdddd7bf9758a4c36eefc47b62e59ba2088c36ab",
+  "sample_tokens": 576,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "prefix_tokens": 512,
+  "scored_tokens": 64,
+  "timed_decode_steps": 63,
+  "runs": [
+    {
+      "repeat": 0,
+      "warmup": true,
+      "decode_seconds": 2.4136371110216714,
+      "decode_tokens_per_second": 26.101686832836545,
+      "peak_allocated_bytes": 1600399360,
+      "mean_negative_log_likelihood": 2.498730182647705,
+      "perplexity": 12.167034236068563
+    },
+    {
+      "repeat": 1,
+      "warmup": false,
+      "decode_seconds": 2.1606918220059015,
+      "decode_tokens_per_second": 29.15732792542033,
+      "peak_allocated_bytes": 1600399360,
+      "mean_negative_log_likelihood": 2.498730182647705,
+      "perplexity": 12.167034236068563
+    },
+    {
+      "repeat": 2,
+      "warmup": false,
+      "decode_seconds": 2.0071824449987616,
+      "decode_tokens_per_second": 31.387281289239688,
+      "peak_allocated_bytes": 1600399360,
+      "mean_negative_log_likelihood": 2.498730182647705,
+      "perplexity": 12.167034236068563
+    },
+    {
+      "repeat": 3,
+      "warmup": false,
+      "decode_seconds": 1.8812589660228696,
+      "decode_tokens_per_second": 33.48821248846297,
+      "peak_allocated_bytes": 1600399360,
+      "mean_negative_log_likelihood": 2.498730182647705,
+      "perplexity": 12.167034236068563
+    }
+  ],
+  "median_decode_tokens_s": 31.387281289239688,
+  "peak_allocated_mib": 1526.259765625,
+  "perplexity": 12.167034236068563
+}

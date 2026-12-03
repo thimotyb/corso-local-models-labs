@@ -74,6 +74,10 @@ Accuracy alone hides the failure that matters in a routed system: a judge that i
 4. Rewrite a question in `run_bench.py` (for example make "urgent" compound) and measure the change.
 5. Replace the tickets with 100 examples of your own domain and repeat. Keep the answers you stored, they are your evaluation set.
 
+For a complete review and monitoring policy, continue with the separate M16
+course module on human review and sampling. It distinguishes the low-confidence review queue from random audits of
+high-confidence automatic decisions and shows how to report quality by segment.
+
 ## Notes
 
 - Calibration is a property of a model *on a task*: re-measure when the model, the quantization or the wording of a question changes.

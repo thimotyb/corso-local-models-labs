@@ -16,15 +16,16 @@ from pathlib import Path
 
 import torch
 from huggingface_hub import snapshot_download
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import AutoTokenizer, BitsAndBytesConfig, Qwen3_5ForCausalLM
+
+MODEL = 'Qwen/Qwen3.5-0.8B'
+REVISION = '2fc06364715b967f1860aea9cf38778875588b17'
 
 
 def main():
-    # Pin a checkpoint and select the load precision. Contexts are prompt lengths
-    # in tokens. The output token budget and repeat count are the same at each length.
+    # This lab pins Qwen3.5-0.8B and varies only prompt length. Contexts are
+    # token counts; output budget and repeat count stay fixed across lengths.
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', default='Qwen/Qwen3-0.6B')
-    parser.add_argument('--revision', default='c1899de289a04d12100db370d81485cdf75e47ca')
     parser.add_argument('--precision', choices=['bf16', 'int8', 'nf4'], default='bf16')
     parser.add_argument('--contexts', type=int, nargs='+', default=[128, 512, 2048])
     parser.add_argument('--tokens', type=int, default=64)
@@ -40,7 +41,8 @@ def main():
         raise RuntimeError('CUDA required; CPU fallback would invalidate this lab')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     # Keep the hardware, library versions and settings with every timing series.
-    report = {'started_utc': datetime.now(timezone.utc).isoformat(),
+    report = {'model': MODEL, 'revision': REVISION,
+              'started_utc': datetime.now(timezone.utc).isoformat(),
               'settings': {**vars(args), 'output': str(args.output)},
               'platform': platform.platform(),
               'versions': {p: importlib.metadata.version(p) for p in
@@ -57,13 +59,16 @@ def main():
         torch.manual_seed(42)
         # Resolve the checkpoint before starting the timer so download and
         # tokenizer setup are excluded from the model load measurement.
-        snapshot = snapshot_download(args.model, revision=args.revision,
+        snapshot = snapshot_download(MODEL, revision=REVISION,
                                      local_files_only=args.local_files_only)
         tokenizer = AutoTokenizer.from_pretrained(snapshot)
         # Place the entire model on GPU 0. Use PyTorch's scaled dot-product
         # attention (SDPA) and a BF16 default dtype across all load paths.
         kwargs = dict(torch_dtype=torch.bfloat16,
-                      device_map={'': 0}, attn_implementation='sdpa')
+                      device_map={'': 0}, attn_implementation='sdpa',
+                      # Use Transformers' reference PyTorch path consistently.
+                      # Optional Hub kernels are a separate deployment choice.
+                      use_kernels=False)
         if args.precision != 'bf16':
             # Quantize the weights during loading. NF4 uses BF16 for compute
             # and double quantization compresses the quantization constants.
@@ -74,14 +79,19 @@ def main():
         # Start with the checkpoint already resolved. Synchronizing CUDA before
         # reading the elapsed time includes the device work during model loading.
         start = time.perf_counter()
-        model = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs).eval()
+        # Use the text-only decoder from Qwen3.5's multimodal checkpoint.
+        # The synthetic prompt has no image/video inputs, matching the M15 task.
+        model = Qwen3_5ForCausalLM.from_pretrained(snapshot, **kwargs).eval()
         torch.cuda.synchronize()
         report['load_seconds'] = time.perf_counter() - start
         report['resolved_revision'] = Path(snapshot).name
         # This model footprint describes stored parameters and buffers.
         # The per-run peak below also captures inference-time allocations.
         report['model_footprint_bytes'] = model.get_memory_footprint()
-        report['device_map'] = {k: str(v) for k, v in model.hf_device_map.items()}
+        # Qwen3.5's text-only class in this Transformers version does not expose
+        # `hf_device_map`. Read the parameter device directly, which also works
+        # for ordinary single-device models and records the actual placement.
+        report['device_map'] = {'': str(next(model.parameters()).device)}
         # Repeat and trim a tokenized phrase to control the input length
         # exactly. The synthetic prompt is for timing and memory measurements.
         seed = tokenizer.encode('Local models keep weights and key value caches in GPU memory. ',
@@ -99,8 +109,9 @@ def main():
                     # timing boundaries so wall time includes GPU execution.
                     torch.cuda.synchronize()
                     start = time.perf_counter()
-                    # Prefill processes the entire prompt, builds its KV
-                    # cache and selects the first output token greedily.
+                    # Prefill processes the prompt, builds the model's
+                    # attention/recurrent inference state and selects the
+                    # first output token greedily. Qwen3.5 uses hybrid layers.
                     # The last prompt position predicts the token after the prompt.
                     result = model(input_ids=ids, use_cache=True)
                     token = result.logits[:, -1:].argmax(-1)

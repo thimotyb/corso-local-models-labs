@@ -16,17 +16,28 @@ from checkpoint import MODEL, REVISION, load_model
 
 DATASET = Path('m15/data/tickets.jsonl')
 LABELS = {'billing', 'engineering', 'sales'}
-INSTRUCTION = (
-    'Choose billing, engineering, or sales. Output only the label.'
+INSTRUCTIONS = (
+    'Route customer support tickets. Return exactly one lowercase label and nothing else. '
+    'Use billing for invoices, charges or refunds; engineering for bugs, outages or login '
+    'problems; sales for demos, quotes or buying licenses. '
+    'Classify by what the customer needs help with. Apply the same rules in English and Italian.'
 )
+EXAMPLES = [
+    ('Where can I download the invoice for my subscription?', 'billing'),
+    ('Vorrei prenotare una demo del prodotto.', 'sales'),
+]
 MAX_NEW_TOKENS = 16
 
 
 def format_ticket(tokenizer, ticket):
-    """Render the chat prompt shared by the Transformers and GGUF runs."""
-    # Put the request and customer text together in one user message. Quoting
-    # the ticket separates the customer's words from the classifier instruction.
-    messages = [{'role': 'user', 'content': f'Classify: "{ticket["text"]}"\n{INSTRUCTION}'}]
+    """Render the fixed M2 few-shot prompt for Transformers and GGUF runs."""
+    # Use the same instructions, examples and ticket order as M2's full-dataset
+    # comparison so the Qwen3.5 Q8_0 row is a meaningful quality reference.
+    messages = [{'role': 'system', 'content': INSTRUCTIONS}]
+    for example, label in EXAMPLES:
+        messages.extend([{'role': 'user', 'content': example},
+                         {'role': 'assistant', 'content': label}])
+    messages.append({'role': 'user', 'content': ticket['text']})
     return tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
     )
@@ -63,7 +74,6 @@ def generate_label(model, tokenizer, prompt, generation):
     # Keep the explicit greedy settings even when the checkpoint recommends sampling.
     output = model.generate(
         input_ids=prompt, attention_mask=torch.ones_like(prompt), generation_config=generation,
-        use_model_defaults=False,
     )
     torch.cuda.synchronize()
     elapsed_ms = (time.perf_counter() - start) * 1000
@@ -168,7 +178,7 @@ def main():
         'revision': REVISION,
         'precision': args.precision,
         'gpu': torch.cuda.get_device_name(0),
-        'instruction': INSTRUCTION,
+        'instruction': INSTRUCTIONS,
         'generation': {'do_sample': False, 'enable_thinking': False,
                        'max_new_tokens': MAX_NEW_TOKENS},
         'overall': summarize(cases),

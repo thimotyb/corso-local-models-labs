@@ -1,0 +1,66 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "sm_count": 36,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "total_bytes": 17102864384,
+  "free_bytes": 15894315008,
+  "users": 8,
+  "tokens_per_user": 8192,
+  "rows": [
+    {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "parameters": 752393024,
+      "precision": "bf16",
+      "ideal_weight_bytes": 1504786048,
+      "full_attention_layers": 6,
+      "linear_attention_layers": 18,
+      "attention_kv_bytes": 805306368,
+      "cache_estimate": "attention KV only; recurrent state and runtime overhead excluded",
+      "minimum_bytes": 2310092416,
+      "conclusion": "lower bound fits; runtime overhead and throughput still need measurement"
+    },
+    {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "parameters": 752393024,
+      "precision": "ideal_4bit",
+      "ideal_weight_bytes": 376196512.0,
+      "full_attention_layers": 6,
+      "linear_attention_layers": 18,
+      "attention_kv_bytes": 805306368,
+      "cache_estimate": "attention KV only; recurrent state and runtime overhead excluded",
+      "minimum_bytes": 1181502880.0,
+      "conclusion": "lower bound fits; runtime overhead and throughput still need measurement"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "parameters": 8190735360,
+      "precision": "bf16",
+      "ideal_weight_bytes": 16381470720,
+      "full_attention_layers": 36,
+      "linear_attention_layers": 0,
+      "attention_kv_bytes": 9663676416,
+      "cache_estimate": "full attention KV only; runtime overhead excluded",
+      "minimum_bytes": 26045147136,
+      "conclusion": "capacity failure even before overhead"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "parameters": 8190735360,
+      "precision": "ideal_4bit",
+      "ideal_weight_bytes": 4095367680.0,
+      "full_attention_layers": 36,
+      "linear_attention_layers": 0,
+      "attention_kv_bytes": 9663676416,
+      "cache_estimate": "full attention KV only; runtime overhead excluded",
+      "minimum_bytes": 13759044096.0,
+      "conclusion": "lower bound fits; runtime overhead and throughput still need measurement"
+    }
+  ]
+}

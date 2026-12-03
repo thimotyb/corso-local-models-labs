@@ -1,19 +1,16 @@
 """Measure routing correctness, device VRAM and latency per configuration."""
 
 import argparse
-from contextlib import contextmanager
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import statistics
 import subprocess
-from tempfile import TemporaryDirectory, TemporaryFile
+from tempfile import TemporaryFile
 import time
 from urllib.request import Request, urlopen
 from urllib.error import URLError
-from uuid import uuid4
 
 import torch
 from huggingface_hub import snapshot_download
@@ -35,35 +32,6 @@ def api(url, path, payload=None):
     headers = {'Content-Type': 'application/json'}
     with urlopen(Request(url + path, data=body, headers=headers), timeout=120) as response:
         return json.load(response)
-
-
-@contextmanager
-def ollama_model(host, gguf):
-    # Import the selected Qwen3 GGUF through a temporary Modelfile. This
-    # works for both the M2 Q8_0 artifact and the BF16 reference conversion.
-    # Require an unloaded server so another model does not affect the baseline.
-    url = f'http://{host}'
-    if api(url, '/api/ps')['models']:
-        raise RuntimeError('Use an Ollama server with no loaded models')
-    alias = f'm4-routing-{uuid4().hex[:8]}'
-    env = dict(os.environ, OLLAMA_HOST=host)
-
-    def cli(*args):
-        subprocess.run(['ollama', *args], env=env, check=True, capture_output=True, timeout=180)
-
-    with TemporaryDirectory(prefix='m4-routing-') as folder:
-        modelfile = Path(folder) / 'Modelfile'
-        modelfile.write_text(f'FROM "{gguf}"\nPARAMETER num_ctx {CONTEXT_TOKENS}\n',
-                             encoding='utf-8')
-        cli('create', alias, '-f', str(modelfile))
-        try:
-            yield url, alias
-        finally:
-            # Release VRAM and delete the lab alias after sampling its requests.
-            try:
-                cli('stop', alias)
-            finally:
-                cli('rm', alias)
 
 
 def run_tickets(tickets, tokenizer, answer, after_warmup=None):
@@ -90,38 +58,8 @@ def run_tickets(tickets, tokenizer, answer, after_warmup=None):
     return rows, prompt_sha256
 
 
-def run_ollama(host, gguf, tickets):
-    with ollama_model(host, gguf) as (url, alias):
-        # The Modelfile supplies the weights. raw=True preserves our shared
-        # prompt without applying Ollama's template a second time.
-        snapshot = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
-        tokenizer = AutoTokenizer.from_pretrained(snapshot)
-
-        def answer(prompt):
-            response = api(url, '/api/generate', {
-                'model': alias, 'prompt': prompt, 'raw': True, 'stream': False,
-                'keep_alive': '5m',
-                'options': {'temperature': 0, 'seed': 42, 'num_ctx': CONTEXT_TOKENS,
-                            'num_predict': MAX_NEW_TOKENS, 'num_gpu': 99},
-            })
-            return response['response']
-
-        def check_placement():
-            # Check GPU placement after the warm-up has loaded the model.
-            models = api(url, '/api/ps')['models']
-            item = next(model for model in models if model['name'].split(':')[0] == alias)
-            if item['size_vram'] != item['size']:
-                raise RuntimeError('Expected full GPU placement for the GGUF model')
-
-        rows, prompt_sha256 = run_tickets(tickets, tokenizer, answer, check_placement)
-        version = api(url, '/api/version')['version']
-    with gguf.open('rb') as file:
-        gguf_sha256 = hashlib.file_digest(file, 'sha256').hexdigest()
-    return rows, prompt_sha256, dict(ollama_version=version, gguf_sha256=gguf_sha256)
-
-
 def run_llama(executable, port, gguf, tickets):
-    # Render the same prompts used by Ollama. Start a dedicated, one-slot
+    # Render the fixed ticket prompts. Start a dedicated, one-slot
     # server with the BF16 GGUF and keep its logs for startup validation.
     snapshot = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
     tokenizer = AutoTokenizer.from_pretrained(snapshot)
@@ -190,7 +128,7 @@ def run_transformers(precision, tickets):
         ids = tokenizer.encode(prompt, add_special_tokens=False)
         inputs = torch.tensor([ids], device='cuda')
         result = model.generate(input_ids=inputs, attention_mask=torch.ones_like(inputs),
-                                generation_config=generation, use_model_defaults=False)
+                                generation_config=generation)
         return tokenizer.decode(result[0, len(ids):], skip_special_tokens=True)
 
     with torch.inference_mode():
@@ -201,19 +139,15 @@ def run_transformers(precision, tickets):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--setup', choices=['bf16', 'int8', 'nf4', 'ollama-bf16', 'ollama-q8', 'llama-bf16'],
-                        required=True)
+    parser.add_argument('--setup', choices=['bf16', 'int8', 'nf4', 'llama-bf16'], required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--gguf', type=Path)
-    parser.add_argument('--ollama-host', default='127.0.0.1:11434',
-                        help='host:port of the local Ollama server')
     parser.add_argument('--llama-server', type=Path, help='path to the CUDA llama-server executable')
     parser.add_argument('--llama-port', type=int, default=18083)
     args = parser.parse_args()
-    use_ollama = args.setup.startswith('ollama-')
     use_llama = args.setup == 'llama-bf16'
-    if (use_ollama or use_llama) and (not args.gguf or not args.gguf.is_file()):
-        parser.error('--gguf must point to the file for the selected precision')
+    if use_llama and (not args.gguf or not args.gguf.is_file()):
+        parser.error('--gguf must point to the BF16 file for llama.cpp')
     if use_llama and (not args.llama_server or not args.llama_server.is_file()):
         parser.error('--llama-server must point to the server executable')
 
@@ -231,9 +165,7 @@ def main():
     with TemporaryFile(mode='w+') as log:
         sampler = subprocess.Popen([*GPU_MEMORY, f'--loop-ms={SAMPLE_MS}'], stdout=log)
         try:
-            if use_ollama:
-                rows, prompt_sha256, extra = run_ollama(args.ollama_host, args.gguf.resolve(), tickets)
-            elif use_llama:
+            if use_llama:
                 rows, prompt_sha256, extra = run_llama(args.llama_server.resolve(), args.llama_port,
                                                       args.gguf.resolve(), tickets)
             else:

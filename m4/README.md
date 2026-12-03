@@ -1,7 +1,9 @@
 # M4 — Quantization on the same checkpoint
 
-Compare BF16, bitsandbytes INT8 and NF4 on the same pinned Qwen3-0.6B
-checkpoint with Transformers.
+Compare BF16, bitsandbytes INT8 and NF4 on the pinned Qwen3.5-0.8B text
+model with Transformers. The model revision is
+`2fc06364715b967f1860aea9cf38778875588b17`; the M3 BF16 GGUF and this
+Transformers checkpoint come from that same revision.
 
 ## Main lab · Route the case-study tickets
 
@@ -9,13 +11,13 @@ Use the CUDA Python environment from [M3](../m3/README.md). From the repository
 root, cache the checkpoint and run one precision at a time.
 
 ```bash
-hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca
-RUN="$(mktemp -d)"
-printf 'Results directory: %s\n' "$RUN"
+hf download Qwen/Qwen3.5-0.8B --revision 2fc06364715b967f1860aea9cf38778875588b17
+RESULTS="m4/results/qwen3.5-0.8b/ticket-routing"
+mkdir -p "$RESULTS"
 
 for precision in bf16 int8 nf4; do
   python m4/ticket_routing.py --precision "$precision" \
-    --output "$RUN/tickets-$precision.json" || break
+    --output "$RESULTS/$precision.json" || break
 done
 ```
 
@@ -24,11 +26,13 @@ It uses the original team labels, `billing`, `engineering` and `sales`.
 The dataset contains 100 templated tickets and 20 hand-written hard tickets.
 The same ticket IDs, instructions, checkpoint and tokenizer are used for each precision.
 
-1. **Generate the label.** Send the routing instructions and the ticket text.
+1. **Generate the label.** Send the routing instructions, two fixed examples
+   and the ticket text, matching M2's full-dataset prompt.
    With greedy decoding and thinking disabled, compare the generated reply
    with the reference team. Trim surrounding whitespace, then require an
    exact match. An allowed but wrong label and an invalid reply both count
-   as errors. This prompt contains only the instructions and the ticket text.
+   as errors. Keep the model revision, examples and ticket text fixed across
+   the three precision runs.
 2. **Score the reference label.** Use the same prompt and score the tokens
    of the correct team name. For ticket 102, score `engineering` even if
    the model generated `sales`. If a label has multiple tokens, supply each
@@ -36,7 +40,8 @@ The same ticket IDs, instructions, checkpoint and tokenizer are used for each pr
    probabilities across all target tokens, divide by the number of target
    tokens, then exponentiate once.
 3. **Compare the results.** Read the overall row and the templated and hard
-   subsets. Inspect individual ticket IDs in the [saved JSON results](results/ticket-routing/).
+   subsets. Inspect individual ticket IDs in the saved JSON files under
+   `m4/results/qwen3.5-0.8b/ticket-routing/`.
    Check that the dataset fingerprint, model revision and prompt settings
    match across precisions.
 
@@ -53,52 +58,53 @@ the probability assigned to the reference even when that decision is wrong.
 It scores the answer tokens only. Compare its values across precisions using
 the same prompts and labels.
 
-### Compare device VRAM and correctness across M2 to M4
+To turn model uncertainty into a human-review policy, use the separate M16
+course module on human review and sampling. It builds on the per-ticket
+probabilities and cascade replay in M15: confidence
+must be checked against labeled examples, low-confidence or high-impact tickets
+can be escalated, and a stratified random audit must still include some
+high-confidence automatic decisions.
 
-The [M2 Q8_0 GGUF](../m2/modelfiles/README.md) runs in Ollama. The
-[M3 Lab 2](../m3/README.md#lab-2--run-the-original-bf16-model-locally)
-provides original BF16 GGUF measurements for Ollama and llama.cpp.
-The Transformers rows compare the original BF16 checkpoint with INT8
-and NF4, using bitsandbytes for the quantized weights. All six runs
-receive the same formatted prompts for all 120 tickets. Run them
-sequentially on GPU 0 with no other active GPU workload.
+### Compare precision, memory and correctness under one setup
+
+This experiment holds the checkpoint, Hugging Face Transformers runtime,
+formatted prompts and all 120 tickets fixed. It compares only BF16, INT8 and
+NF4 weight formats, using bitsandbytes for the quantized weights. M3's
+llama.cpp result is a separate original-precision serving baseline; its
+latency is not compared with these Transformers timings. Run the three
+precision variants sequentially on GPU 0 with no other active GPU workload.
 
 ```bash
-RUN="$(mktemp -d)"
-GGUF=".models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf"
-OLLAMA_HOST="127.0.0.1:11434"
-for setup in ollama-q8 bf16 int8 nf4; do
-  python m4/routing_memory.py --setup "$setup" --gguf "$GGUF" \
-    --ollama-host "$OLLAMA_HOST" --output "$RUN/$setup.json" || break
+for setup in bf16 int8 nf4; do
+  python m4/routing_memory.py --setup "$setup" \
+    --output "m4/results/qwen3.5-0.8b/routing-memory/$setup.json" || break
 done
 ```
 
-In the Ollama runs, the Modelfile imports the weights and sets the context
-limit. The API receives the preformatted prompt in raw mode so it uses
-the same routing instructions and chat markers as the Transformers runs.
-Check the matching `prompt_sha256` in the [saved reports](results/routing-memory/).
-Compare Q8_0 against BF16 within Ollama and INT8 or NF4 against BF16
-within Transformers. The two BF16 GGUF rows also show the effect of
-switching serving runtimes with the same model file.
+Check that `prompt_sha256`, `dataset_sha256`, model revision, GPU and
+sampling interval match in the saved BF16, INT8 and NF4 reports under
+`m4/results/qwen3.5-0.8b/routing-memory/`. Compare INT8 or NF4 against BF16
+within this fixed Transformers setup.
 
 The comparison uses **additional peak device VRAM**. It subtracts the
 median of five pre-run readings from the highest `nvidia-smi` reading
 during model loading and routing, with samples every 50 ms. This includes
-runtime allocations and the cache. To compare quantizations within
-Transformers, use BF16 as the baseline and find the smallest peak among
-the configurations with at least as many correct replies.
+runtime allocations and the cache. Use BF16 as the baseline and find the
+smallest peak among the quantized configurations with at least as many
+correct replies.
 
 The scatter plot also sizes points by the inverse of **median label
 latency**. The timer starts with the formatted prompt ready and stops when
 the complete answer is available to the caller. It includes prefill,
-decode and client overhead (HTTP in Ollama). The first request warms up
-each configuration and the median uses the next 120 sequential requests.
+decode and Python inference overhead. The first request warms up each
+configuration and the median uses the next 120 sequential requests.
 Visible output tokens per second divides the total visible output token
 count by the total time spent in those measured requests.
 
 ## Optional lab · Perplexity on WikiText
 
-Use [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) to see how
+Use [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) with the same
+Qwen3.5-0.8B checkpoint to see how
 perplexity works on a natural-language continuation with many different
 target tokens. With the same CUDA environment and checkpoint as above, install
 PyArrow and choose a new output directory.
@@ -110,7 +116,7 @@ printf 'Results directory: %s\n' "$RUN"
 
 for precision in bf16 int8 nf4; do
   python m4/perplexity.py --matched-decode --precision "$precision" \
-    --output "$RUN/wikitext-$precision.json" || break
+    --output "m4/results/qwen3.5-0.8b/wikitext-$precision.json" || break
 done
 ```
 
@@ -126,8 +132,8 @@ token and predicts the next one using the KV cache. This is called
 | `median_decode_tokens_s` | Median rate of the 63 cached scoring steps after prefill, including the loss calculation. |
 | `perplexity` | Median of `exp(mean negative log probability)` over the 64 reference tokens. Lower is better on this passage. |
 
-Check that `token_sample_sha256` matches in all three files. The
-[saved results](results/matched-decode/) contain the one warm-up and three
+Check that `token_sample_sha256` matches in all three files. The saved results in
+`m4/results/qwen3.5-0.8b/` contain the one warm-up and three
 measured runs per precision. Run `m4/perplexity.py` without `--matched-decode`
 to score 8,191 target tokens using overlapping windows. Use WikiText to
 compare general text prediction on a common sample and the ticket lab
