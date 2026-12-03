@@ -22,15 +22,19 @@ INSTRUCTION = (
 MAX_NEW_TOKENS = 16
 
 
-def encode_ticket(tokenizer, ticket):
-    """Return one prompt and the tokens of its reference answer."""
+def format_ticket(tokenizer, ticket):
+    """Render the chat prompt shared by the Transformers and GGUF runs."""
     # Put the request and customer text together in one user message. Quoting
     # the ticket separates the customer's words from the classifier instruction.
-    # Reading the team field here is reserved for building the scoring target.
     messages = [{'role': 'user', 'content': f'Classify: "{ticket["text"]}"\n{INSTRUCTION}'}]
-    prompt = tokenizer.apply_chat_template(
+    return tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
     )
+
+
+def encode_ticket(tokenizer, ticket):
+    """Return one prompt and the tokens of its reference answer."""
+    prompt = format_ticket(tokenizer, ticket)
     prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
     full_ids = tokenizer.encode(prompt + ticket['team'], add_special_tokens=False)
     # Encode the answer in context. Verify that joining it to the prompt did
@@ -38,6 +42,15 @@ def encode_ticket(tokenizer, ticket):
     if full_ids[:len(prompt_ids)] != prompt_ids or len(full_ids) == len(prompt_ids):
         raise ValueError(f'Ticket {ticket["id"]} has an ambiguous token boundary')
     return prompt_ids, full_ids[len(prompt_ids):]
+
+
+def label_generation(model, tokenizer):
+    # Keep the checkpoint's EOS configuration, using greedy decoding and the
+    # same short limit in each precision. Leave replies unconstrained for scoring.
+    return GenerationConfig(
+        do_sample=False, max_new_tokens=MAX_NEW_TOKENS,
+        eos_token_id=model.generation_config.eos_token_id, pad_token_id=tokenizer.eos_token_id,
+    )
 
 
 def generate_label(model, tokenizer, prompt, generation):
@@ -114,13 +127,7 @@ def main():
         raise ValueError(f'Expected labelled routing tickets in {DATASET}')
     tokenizer, model = load_model(args.precision)
 
-    # Copy the checkpoint's EOS configuration, keeping only the options needed
-    # for greedy generation of a short answer. There is no label constraint:
-    # extra prose and unexpected labels must remain visible as errors.
-    generation = GenerationConfig(
-        do_sample=False, max_new_tokens=MAX_NEW_TOKENS,
-        eos_token_id=model.generation_config.eos_token_id, pad_token_id=tokenizer.eos_token_id,
-    )
+    generation = label_generation(model, tokenizer)
     cases = []
     with torch.inference_mode():
         # Warm up both paths on the first input. Discard these results so

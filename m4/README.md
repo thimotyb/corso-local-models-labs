@@ -53,6 +53,49 @@ the probability assigned to the reference even when that decision is wrong.
 It scores the answer tokens only. Compare its values across precisions using
 the same prompts and labels.
 
+### Compare device VRAM and correctness across M2 to M4
+
+The [M2 Q8_0 GGUF](../m2/modelfiles/README.md) runs in Ollama. The
+[M3 Lab 2](../m3/README.md#lab-2--run-the-original-bf16-model-locally)
+provides original BF16 GGUF measurements for Ollama and llama.cpp.
+The Transformers rows compare the original BF16 checkpoint with INT8
+and NF4, using bitsandbytes for the quantized weights. All six runs
+receive the same formatted prompts for all 120 tickets. Run them
+sequentially on GPU 0 with no other active GPU workload.
+
+```bash
+RUN="$(mktemp -d)"
+GGUF=".models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf"
+OLLAMA_HOST="127.0.0.1:11434"
+for setup in ollama-q8 bf16 int8 nf4; do
+  python m4/routing_memory.py --setup "$setup" --gguf "$GGUF" \
+    --ollama-host "$OLLAMA_HOST" --output "$RUN/$setup.json" || break
+done
+```
+
+In the Ollama runs, the Modelfile imports the weights and sets the context
+limit. The API receives the preformatted prompt in raw mode so it uses
+the same routing instructions and chat markers as the Transformers runs.
+Check the matching `prompt_sha256` in the [saved reports](results/routing-memory/).
+Compare Q8_0 against BF16 within Ollama and INT8 or NF4 against BF16
+within Transformers. The two BF16 GGUF rows also show the effect of
+switching serving runtimes with the same model file.
+
+The comparison uses **additional peak device VRAM**. It subtracts the
+median of five pre-run readings from the highest `nvidia-smi` reading
+during model loading and routing, with samples every 50 ms. This includes
+runtime allocations and the cache. To compare quantizations within
+Transformers, use BF16 as the baseline and find the smallest peak among
+the configurations with at least as many correct replies.
+
+The scatter plot also sizes points by the inverse of **median label
+latency**. The timer starts with the formatted prompt ready and stops when
+the complete answer is available to the caller. It includes prefill,
+decode and client overhead (HTTP in Ollama). The first request warms up
+each configuration and the median uses the next 120 sequential requests.
+Visible output tokens per second divides the total visible output token
+count by the total time spent in those measured requests.
+
 ## Optional lab · Perplexity on WikiText
 
 Use [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) to see how
