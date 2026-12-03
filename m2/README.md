@@ -4,6 +4,7 @@
 | --- | --- |
 | [`01_ollama_python.ipynb`](01_ollama_python.ipynb) | Ollama from Python: REST API, timings, options, JSON-schema output, `ollama` library, OpenAI-compatible endpoint, LiteLLM, loaded models. |
 | [`02_llama_cpp_python.ipynb`](02_llama_cpp_python.ipynb) | llama.cpp from Python: start `llama-server`, `/props`, OpenAI SDK, chat template, tokens, raw completion, JSON schema, prompt cache, LiteLLM. |
+| [`03_ticket_routing.ipynb`](03_ticket_routing.ipynb) | Route the same English and Italian tickets with Ollama's API, a Modelfile and llama.cpp. Print and score every reply. |
 | [`modelfiles/`](modelfiles/README.md) | Six Modelfile variants of one model and `compare_variants.py`. |
 | This page and `benchmark.py` | Run the same GGUF in both runtimes and compare throughput. |
 
@@ -14,7 +15,9 @@ ollama pull gemma4:e2b
 jupyter notebook m2/
 ```
 
-Notebook 02 needs `llama-server` (build below, or a [release binary](https://github.com/ggml-org/llama.cpp/releases)) and a GGUF file: by default `.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf` (download command in `modelfiles/README.md`). Set `LLAMA_SERVER` and `LLAMA_GGUF` to use other paths. Both notebooks are saved with outputs from a CPU-only run.
+Notebooks 02 and 03 need `llama-server` (build below, or a [release binary](https://github.com/ggml-org/llama.cpp/releases)) and a GGUF file. The default is `.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf` (download command in [the Modelfile guide](modelfiles/README.md)). Set `LLAMA_SERVER` and `LLAMA_GGUF` to use other paths. Notebooks 01 and 02 include saved outputs from a CPU-only run.
+
+For notebook 03, start Ollama and open `03_ticket_routing.ipynb` in Jupyter. Its setup cell checks for both local runtimes and the shared GGUF. The notebook starts its own llama.cpp server and displays the saved labels and scores at the end.
 
 ## Runtime comparison worksheet
 
