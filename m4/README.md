@@ -1,67 +1,91 @@
 # M4 — Quantization on the same checkpoint
 
-Compare BF16, bitsandbytes INT8 and NF4 on the same pinned Qwen3-0.6B revision.
-This implements the worksheet with Transformers rather than GGUF/llama.cpp;
-formats and kernels must be named when presenting the results.
+Compare BF16, bitsandbytes INT8 and NF4 on the same pinned Qwen3-0.6B
+checkpoint with Transformers.
 
-## Measure memory, speed and perplexity on the same text
+## Main lab · Route the case-study tickets
 
-Run from the lab repository root with the CUDA Python environment from
-[M3](../m3/README.md) active. Install PyArrow and cache the pinned checkpoint.
+Use the CUDA Python environment from [M3](../m3/README.md). From the repository
+root, cache the checkpoint and run one precision at a time.
 
 ```bash
-python -m pip install pyarrow==19.0.1
 hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca
 RUN="$(mktemp -d)"
 printf 'Results directory: %s\n' "$RUN"
 
 for precision in bf16 int8 nf4; do
-  python m4/perplexity.py --matched-decode --precision "$precision" \
-    --output "$RUN/$precision.json" || break
+  python m4/ticket_routing.py --precision "$precision" \
+    --output "$RUN/tickets-$precision.json" || break
 done
 ```
 
-The script takes the first 576 tokens of the pinned raw WikiText-2 test split.
-It uses the first 512 as a prompt and scores the following 64. Prefill scores
-the first target. At each subsequent step, the model receives the preceding
-reference token and predicts the next one using the KV cache. This is called
-*teacher forcing*: all three precisions process the same sequence even if
-their predictions differ. [WikiText dataset](https://huggingface.co/datasets/Salesforce/wikitext)
+The script reads all 120 English tickets in the [original case-study dataset](../m15/data/tickets.jsonl).
+It uses the original team labels, `billing`, `engineering` and `sales`.
+The dataset contains 100 templated tickets and 20 hand-written hard tickets.
+The same ticket IDs, instructions, checkpoint and tokenizer are used for each precision.
 
-Read these fields from each JSON file after one warm-up and three measured runs.
+1. **Generate the label.** Send the routing instructions and the ticket text.
+   With greedy decoding and thinking disabled, compare the generated reply
+   with the reference team. Trim surrounding whitespace, then require an
+   exact match. An allowed but wrong label and an invalid reply both count
+   as errors. This prompt contains only the instructions and the ticket text.
+2. **Score the reference label.** Use the same prompt and score the tokens
+   of the correct team name. For ticket 102, score `engineering` even if
+   the model generated `sales`. If a label has multiple tokens, supply each
+   reference token as context when scoring the next. Sum negative log
+   probabilities across all target tokens, divide by the number of target
+   tokens, then exponentiate once.
+3. **Compare the results.** Read the overall row and the templated and hard
+   subsets. Inspect individual ticket IDs in the [saved JSON results](results/ticket-routing/).
+   Check that the dataset fingerprint, model revision and prompt settings
+   match across precisions.
+
+| Field in `overall` | How to read it |
+| --- | --- |
+| `correct` and `accuracy` | Exact team matches and their share of all tickets. |
+| `wrong_label` and `invalid_output` | Valid labels for the wrong team and replies that break the output format. |
+| `label_perplexity` | How much probability the model gives the correct label tokens under the same instruction. Lower means higher probability on the reference tokens on average. |
+| `median_label_latency_ms` | Median model-side time per warm request, from prefill to the final generated token. |
+| `peak_allocated_mib` | Highest PyTorch allocation during a classification request, including resident weights. |
+
+Accuracy measures the decision a caller receives. Label perplexity measures
+the probability assigned to the reference even when that decision is wrong.
+It scores the answer tokens only. Compare its values across precisions using
+the same prompts and labels.
+
+## Optional lab · Perplexity on WikiText
+
+Use [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext) to see how
+perplexity works on a natural-language continuation with many different
+target tokens. With the same CUDA environment and checkpoint as above, install
+PyArrow and choose a new output directory.
+
+```bash
+python -m pip install pyarrow==19.0.1
+RUN="$(mktemp -d)"
+printf 'Results directory: %s\n' "$RUN"
+
+for precision in bf16 int8 nf4; do
+  python m4/perplexity.py --matched-decode --precision "$precision" \
+    --output "$RUN/wikitext-$precision.json" || break
+done
+```
+
+The script takes the first 576 tokens of the pinned raw test split. It uses
+512 as the prompt and scores the following 64. Prefill scores the first
+target. At each subsequent step, the model receives the preceding reference
+token and predicts the next one using the KV cache. This is called
+*teacher forcing*. All three precisions process the same continuation.
 
 | Field | What it measures |
 | --- | --- |
-| `peak_allocated_mib` | Highest PyTorch allocation across measured prefill and decode, including the resident weights, KV cache, and scoring. |
-| `median_decode_tokens_s` | Median speed of the 63 cached scoring steps after prefill. The timer includes computing the score for each step. |
+| `peak_allocated_mib` | Highest PyTorch allocation across measured prefill and decode, including the resident weights, KV cache and scoring. |
+| `median_decode_tokens_s` | Median rate of the 63 cached scoring steps after prefill, including the loss calculation. |
 | `perplexity` | Median of `exp(mean negative log probability)` over the 64 reference tokens. Lower is better on this passage. |
 
-Check that `token_sample_sha256` matches in all three files. The reported rate
-is for teacher-forced scoring. The free-generation benchmark in M3 times
-generation with a different token-selection step. This single passage gives a
-controlled comparison, and broader quality evaluation needs more text and tasks.
-
-The [saved results](results/matched-decode/) contain the three JSON files.
-Run `m4/perplexity.py` without `--matched-decode` for the separate 8,191-token
-sliding-window perplexity measurement.
-
-## How the task cases are scored
-
-To test application outputs separately, run this command. Repeat with INT8
-and NF4 and choose a different output filename for each.
-
-```bash
-python m4/quality.py --precision bf16 --output "$RUN/bf16-quality.json"
-```
-
-The quality set has 12 author-written diagnostic cases: arithmetic, ticket routing,
-JSON extraction and grounding, including Italian prompts. No external dataset or
-API is used. Greedy decoding disables Qwen3 thinking. Scoring is deliberately strict:
-extra prose or Markdown fails the requested format. Save every answer and review
-failures; this tiny set cannot establish general accuracy or statistical equivalence.
-Do not infer quality from the synthetic context-scaling prompts in M3.
-
-Select the smallest representation meeting a **predeclared** task threshold. For
-this demonstration, require at least 10/12 and no more than one additional failure
-versus BF16; otherwise report that none meets the target. This is a teaching target,
-not a production acceptance criterion.
+Check that `token_sample_sha256` matches in all three files. The
+[saved results](results/matched-decode/) contain the one warm-up and three
+measured runs per precision. Run `m4/perplexity.py` without `--matched-decode`
+to score 8,191 target tokens using overlapping windows. Use WikiText to
+compare general text prediction on a common sample and the ticket lab
+to compare routing behaviour.

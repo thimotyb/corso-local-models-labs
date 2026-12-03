@@ -1,6 +1,6 @@
 """Compare how well BF16, INT8 and NF4 predict the same reference text.
 
-Use --matched-decode for the M4 chart. It measures perplexity, decode speed
+Use --matched-decode for the optional WikiText chart in M4. It measures perplexity, decode speed
 and peak GPU allocation during one fixed continuation. Without that flag,
 the script measures perplexity over a longer sample using sliding windows.
 
@@ -19,10 +19,9 @@ from pathlib import Path
 import pyarrow.parquet as parquet
 import torch
 import torch.nn.functional as F
-from huggingface_hub import hf_hub_download, snapshot_download
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from huggingface_hub import hf_hub_download
 
-from quality import MODEL, REVISION
+from quality import MODEL, REVISION, load_model
 
 DATASET = 'Salesforce/wikitext'
 DATASET_REVISION = 'b08601e04326c79dfdd32d625aee71d232d685c3'
@@ -32,7 +31,7 @@ DATASET_FILE = 'wikitext-2-raw-v1/test-00000-of-00001.parquet'
 SAMPLE_TOKENS = 8192
 WINDOW = 512
 STRIDE = 256
-# Settings for the M4 comparison. Take these 576 tokens from the same
+# Settings for the matched WikiText comparison. Take these 576 tokens from the same
 # beginning of the dataset and split them into a prompt and a continuation.
 PREFIX = 512
 CONTINUATION = 64
@@ -108,14 +107,9 @@ def main():
                         help='measure speed, memory and perplexity on one fixed continuation')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    if not torch.cuda.is_available():
-        raise RuntimeError('CUDA required')
-
-    # Reuse the pinned checkpoint from the Hugging Face cache. Both modes
-    # use its tokenizer. Only the dataset download may require a network
-    # request if the data is missing from the cache.
-    snapshot = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
-    tokenizer = AutoTokenizer.from_pretrained(snapshot)
+    # Both WikiText modes use the same pinned checkpoint as the ticket lab.
+    # The dataset download may require a network request on the first run.
+    tokenizer, model = load_model(args.precision)
     dataset_path = hf_hub_download(DATASET, DATASET_FILE, repo_type='dataset',
                                    revision=DATASET_REVISION)
     texts = parquet.read_table(dataset_path, columns=['text'])['text'].to_pylist()
@@ -131,20 +125,6 @@ def main():
     # Add a batch dimension of size 1. Slices such as tokens[:, :PREFIX]
     # keep the two dimensions expected by the model: batch and position.
     tokens = torch.tensor([token_ids], device='cuda')
-
-    # Match the model placement, attention implementation and weight settings
-    # used by the companion performance and task-quality runs.
-    kwargs = dict(torch_dtype=torch.bfloat16, device_map={'': 0},
-                  local_files_only=True, attn_implementation='sdpa')
-    if args.precision != 'bf16':
-        # Quantize the pinned checkpoint at load time. In the NF4 case,
-        # weights use the 4-bit format, the matmul compute dtype is BF16,
-        # and double quantization compresses the quantization constants.
-        kwargs['quantization_config'] = BitsAndBytesConfig(
-            load_in_8bit=args.precision == 'int8', load_in_4bit=args.precision == 'nf4',
-            bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
-            bnb_4bit_use_double_quant=True)
-    model = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs).eval()
 
     # Hash the actual token IDs used. A matching hash across result files
     # lets readers check that each precision was evaluated on the same input.

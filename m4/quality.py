@@ -45,26 +45,33 @@ def score(text, expected):
     return text.strip().lower() == expected
 
 
+def load_model(precision):
+    """Load the tokenizer and one precision of the pinned M4 checkpoint."""
+    if not torch.cuda.is_available():
+        raise RuntimeError('CUDA required')
+    # Resolve the cached snapshot once. Every M4 lab uses the same tokenizer,
+    # attention implementation and placement to make precision changes visible.
+    snapshot = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(snapshot)
+    kwargs = dict(torch_dtype=torch.bfloat16, device_map={'': 0},
+                  local_files_only=True, attn_implementation='sdpa')
+    if precision != 'bf16':
+        # Transformers applies the selected bitsandbytes scheme while loading
+        # the same checkpoint. NF4 stores quantized weights and computes in BF16.
+        kwargs['quantization_config'] = BitsAndBytesConfig(
+            load_in_8bit=precision == 'int8', load_in_4bit=precision == 'nf4',
+            bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_use_double_quant=True)
+    model = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs).eval()
+    return tokenizer, model
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--precision', choices=['bf16', 'int8', 'nf4'], default='bf16')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    if not torch.cuda.is_available():
-        raise RuntimeError('CUDA required')
-    # Use the pinned snapshot already downloaded by the performance benchmark.
-    snapshot = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
-    tokenizer = AutoTokenizer.from_pretrained(snapshot)
-    kwargs = dict(torch_dtype=torch.bfloat16, device_map={'': 0},
-                  local_files_only=True, attn_implementation='sdpa')
-    if args.precision != 'bf16':
-        # Transformers applies the selected bitsandbytes scheme while loading
-        # the same checkpoint. NF4 stores quantized weights and computes in BF16.
-        kwargs['quantization_config'] = BitsAndBytesConfig(
-            load_in_8bit=args.precision == 'int8', load_in_4bit=args.precision == 'nf4',
-            bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
-            bnb_4bit_use_double_quant=True)
-    model = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs).eval()
+    tokenizer, model = load_model(args.precision)
     report = dict(model=MODEL, revision=REVISION, precision=args.precision,
                   settings=dict(do_sample=False, max_new_tokens=96, enable_thinking=False),
                   scoring='strict lowercase string equality or exact parsed JSON equality', cases=[])
