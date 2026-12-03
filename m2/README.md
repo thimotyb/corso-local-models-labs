@@ -97,6 +97,11 @@ Use the manual walkthrough to inspect both APIs, or jump to the
 Then start **llama-server**. Running one at a time keeps GPU memory and compute
 available for the runtime being measured.
 
+The two manual chat requests use the same billing ticket. Look for
+`billing` at the start of each answer. The follow-up gives the runtimes
+more tokens to generate for the decode comparison. Record the actual
+output length for each run because 128 tokens is the upper limit.
+
 ### 1. Prepare the shared GGUF
 
 Open a **client terminal** in the root of the labs repository. Set `GGUF` to
@@ -135,7 +140,7 @@ for run in 0 1 2 3; do
     -H 'Content-Type: application/json' \
     -d '{
       "model": "m2-same-gguf",
-      "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
+      "messages": [{"role": "user", "content": "Route this support ticket to billing, technical, or sales. Ticket: My invoice was charged twice. Start with the queue label. Then write a reply of about 60 words explaining what support should verify and what the customer can expect next."}],
       "stream": false,
       "think": false,
       "keep_alive": "5m",
@@ -187,7 +192,7 @@ for run in 0 1 2 3; do
     -H 'Content-Type: application/json' \
     -d '{
       "model": "m2-same-gguf",
-      "messages": [{"role": "user", "content": "Explain why a local inference runtime needs model weights in memory."}],
+      "messages": [{"role": "user", "content": "Route this support ticket to billing, technical, or sales. Ticket: My invoice was charged twice. Start with the queue label. Then write a reply of about 60 words explaining what support should verify and what the customer can expect next."}],
       "temperature": 0,
       "seed": 42,
       "max_tokens": 128,
