@@ -84,3 +84,49 @@ The optional Axolotl section provides an offline KD YAML example and the
 commands for dataset preprocessing and training. It uses a separate
 [Axolotl installation](https://docs.axolotl.ai/docs/installation.html) and
 a dataset of cached teacher log probabilities. The saved GPU execution covers TRL.
+
+## Benchmark · Distil Qwen3.5-0.8B for ticket routing
+
+From the repository root, use the CUDA environment from M3. Install PEFT
+and cache the pinned models before running the standalone script.
+
+```bash
+python -m pip install peft==0.22.0
+hf download Qwen/Qwen3.5-0.8B --revision 2fc06364715b967f1860aea9cf38778875588b17
+hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca
+hf download google/gemma-4-E2B-it --revision 4742fe843cc01b9aed62122f6e0ddd13ea48b3d3
+
+for setup in student-base qwen-hard qwen-soft gemma-soft; do
+  python m6/benchmark_distiller.py --setup "$setup" \
+    --output "m6/results/distillation/$setup.json" || break
+done
+```
+
+- **Training inputs.** Both teachers score the 135 inputs in
+  [distillation_transfer.json](distillation_transfer.json), built from 45
+  independent messages and three surrounding message frames.
+- **Hard targets.** Use the Qwen3.5 teacher's highest scoring allowed label
+  and teach the Qwen3 student to emit that label followed by the stop token.
+- **Soft targets.** Use the same loss plus KL divergence between the teacher
+  and student distributions over the three allowed labels. Each teacher
+  calculates its label scores from its own next-token logits. For a label
+  with several tokens, sum their conditional log probabilities. Temperature
+  2 softens the resulting class distribution. A hard-target weight of 0.5
+  leaves the other half for the temperature-scaled KL term. The stop-token
+  loss stays active in every training run.
+- **Evaluation.** Keep all 120 original M15 tickets out of training. Merge the
+  LoRA updates into the BF16 student. As in M4.3, time the warm, sequential
+  requests from the formatted prompt to the decoded reply, then score exact
+  label matches. Reload the merged student in a fresh process and sample additional device
+  VRAM during model loading and warm inference, excluding the training peak.
+- **Reading the output.** Compare `correct / tickets`, `hard_correct / 20`,
+  `additional_peak_mib` and `median_label_latency_ms`. Check the prompt and
+  dataset hashes against M4.3. Student precision and parameter count stay
+  fixed across all three training runs.
+
+For a short view of the Qwen soft-target result:
+
+```bash
+jq '{model, precision, correct, tickets, hard_correct, additional_peak_mib, median_label_latency_ms}' \
+  m6/results/distillation/qwen-soft.json
+```

@@ -1,0 +1,1688 @@
+{
+  "prompt_sha256": "a9441eb069a0b9ffc682d050c7afa5b653a963ebdfa7bbb2b7a3ccdc340c4373",
+  "tickets": 120,
+  "additional_peak_mib": 1322,
+  "peak_device_mib": 4593,
+  "sampled_points": 173,
+  "median_label_latency_ms": 58.54913449729793,
+  "correct": 79,
+  "hard_correct": 16,
+  "invalid": 0,
+  "cases": [
+    {
+      "id": 0,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 75.11836697813123,
+      "output_tokens": 1
+    },
+    {
+      "id": 1,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 56.979643006343395,
+      "output_tokens": 1
+    },
+    {
+      "id": 2,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.15977197885513,
+      "output_tokens": 1
+    },
+    {
+      "id": 3,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.74137000460178,
+      "output_tokens": 1
+    },
+    {
+      "id": 4,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 62.91797198355198,
+      "output_tokens": 1
+    },
+    {
+      "id": 5,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 60.619616007898,
+      "output_tokens": 1
+    },
+    {
+      "id": 6,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.021596966777,
+      "output_tokens": 1
+    },
+    {
+      "id": 7,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 53.46196400932968,
+      "output_tokens": 1
+    },
+    {
+      "id": 8,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 52.77005699463189,
+      "output_tokens": 1
+    },
+    {
+      "id": 9,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 55.65622402355075,
+      "output_tokens": 1
+    },
+    {
+      "id": 10,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 64.62075404124334,
+      "output_tokens": 1
+    },
+    {
+      "id": 11,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 55.59235601685941,
+      "output_tokens": 1
+    },
+    {
+      "id": 12,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 65.31184504274279,
+      "output_tokens": 1
+    },
+    {
+      "id": 13,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 60.16436102800071,
+      "output_tokens": 1
+    },
+    {
+      "id": 14,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 63.3035899954848,
+      "output_tokens": 1
+    },
+    {
+      "id": 15,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 58.42513602692634,
+      "output_tokens": 1
+    },
+    {
+      "id": 16,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 51.79727001814172,
+      "output_tokens": 1
+    },
+    {
+      "id": 17,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 53.95444197347388,
+      "output_tokens": 1
+    },
+    {
+      "id": 18,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 52.36050597159192,
+      "output_tokens": 1
+    },
+    {
+      "id": 19,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.42129800980911,
+      "output_tokens": 1
+    },
+    {
+      "id": 20,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 59.2034769942984,
+      "output_tokens": 1
+    },
+    {
+      "id": 21,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 72.38211302319542,
+      "output_tokens": 1
+    },
+    {
+      "id": 22,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.216940014157444,
+      "output_tokens": 1
+    },
+    {
+      "id": 23,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.58303800737485,
+      "output_tokens": 1
+    },
+    {
+      "id": 24,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 60.4219040251337,
+      "output_tokens": 1
+    },
+    {
+      "id": 25,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 65.23328903131187,
+      "output_tokens": 1
+    },
+    {
+      "id": 26,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 53.730465995613486,
+      "output_tokens": 1
+    },
+    {
+      "id": 27,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 57.09053500322625,
+      "output_tokens": 1
+    },
+    {
+      "id": 28,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.09680202137679,
+      "output_tokens": 1
+    },
+    {
+      "id": 29,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 54.61898597422987,
+      "output_tokens": 1
+    },
+    {
+      "id": 30,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.347119003068656,
+      "output_tokens": 1
+    },
+    {
+      "id": 31,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 56.64290703134611,
+      "output_tokens": 1
+    },
+    {
+      "id": 32,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 52.96308104880154,
+      "output_tokens": 1
+    },
+    {
+      "id": 33,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 52.25770303513855,
+      "output_tokens": 1
+    },
+    {
+      "id": 34,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 57.4607570306398,
+      "output_tokens": 1
+    },
+    {
+      "id": 35,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 56.4488010131754,
+      "output_tokens": 1
+    },
+    {
+      "id": 36,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 71.07738096965477,
+      "output_tokens": 1
+    },
+    {
+      "id": 37,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 58.87447902932763,
+      "output_tokens": 1
+    },
+    {
+      "id": 38,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 63.091243035160005,
+      "output_tokens": 1
+    },
+    {
+      "id": 39,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 59.780868992675096,
+      "output_tokens": 1
+    },
+    {
+      "id": 40,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 55.94102101167664,
+      "output_tokens": 1
+    },
+    {
+      "id": 41,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 62.21439299406484,
+      "output_tokens": 1
+    },
+    {
+      "id": 42,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 53.25236701173708,
+      "output_tokens": 1
+    },
+    {
+      "id": 43,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 65.09455799823627,
+      "output_tokens": 1
+    },
+    {
+      "id": 44,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 82.05595298204571,
+      "output_tokens": 1
+    },
+    {
+      "id": 45,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 61.553712002933025,
+      "output_tokens": 1
+    },
+    {
+      "id": 46,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 85.10815701447427,
+      "output_tokens": 1
+    },
+    {
+      "id": 47,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 61.14534696098417,
+      "output_tokens": 1
+    },
+    {
+      "id": 48,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 60.63416297547519,
+      "output_tokens": 1
+    },
+    {
+      "id": 49,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 91.43889200640842,
+      "output_tokens": 1
+    },
+    {
+      "id": 50,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 68.7950539868325,
+      "output_tokens": 1
+    },
+    {
+      "id": 51,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 64.75351395783946,
+      "output_tokens": 1
+    },
+    {
+      "id": 52,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 65.07599796168506,
+      "output_tokens": 1
+    },
+    {
+      "id": 53,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 95.48879700014368,
+      "output_tokens": 1
+    },
+    {
+      "id": 54,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 74.08177596516907,
+      "output_tokens": 1
+    },
+    {
+      "id": 55,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 102.53099695546553,
+      "output_tokens": 1
+    },
+    {
+      "id": 56,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 75.87210304336622,
+      "output_tokens": 1
+    },
+    {
+      "id": 57,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 75.12860599672422,
+      "output_tokens": 1
+    },
+    {
+      "id": 58,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 68.23978299507871,
+      "output_tokens": 1
+    },
+    {
+      "id": 59,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 61.88033299986273,
+      "output_tokens": 1
+    },
+    {
+      "id": 60,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.65586097165942,
+      "output_tokens": 1
+    },
+    {
+      "id": 61,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 60.74498500674963,
+      "output_tokens": 1
+    },
+    {
+      "id": 62,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 67.93723802547902,
+      "output_tokens": 1
+    },
+    {
+      "id": 63,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 58.65743104368448,
+      "output_tokens": 1
+    },
+    {
+      "id": 64,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 62.707854027394205,
+      "output_tokens": 1
+    },
+    {
+      "id": 65,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 59.40810398897156,
+      "output_tokens": 1
+    },
+    {
+      "id": 66,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 55.74412702117115,
+      "output_tokens": 1
+    },
+    {
+      "id": 67,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 59.893101977650076,
+      "output_tokens": 1
+    },
+    {
+      "id": 68,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 54.78417396079749,
+      "output_tokens": 1
+    },
+    {
+      "id": 69,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 58.66306595271453,
+      "output_tokens": 1
+    },
+    {
+      "id": 70,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.8931029625237,
+      "output_tokens": 1
+    },
+    {
+      "id": 71,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 54.09354198491201,
+      "output_tokens": 1
+    },
+    {
+      "id": 72,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 55.02566497307271,
+      "output_tokens": 1
+    },
+    {
+      "id": 73,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 62.73263302864507,
+      "output_tokens": 1
+    },
+    {
+      "id": 74,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.31315000168979,
+      "output_tokens": 1
+    },
+    {
+      "id": 75,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 53.49691800074652,
+      "output_tokens": 1
+    },
+    {
+      "id": 76,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 53.32028499105945,
+      "output_tokens": 1
+    },
+    {
+      "id": 77,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 61.90522602992132,
+      "output_tokens": 1
+    },
+    {
+      "id": 78,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 57.244172028731555,
+      "output_tokens": 1
+    },
+    {
+      "id": 79,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 51.07764696003869,
+      "output_tokens": 1
+    },
+    {
+      "id": 80,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 51.39361397596076,
+      "output_tokens": 1
+    },
+    {
+      "id": 81,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 70.73732401477173,
+      "output_tokens": 1
+    },
+    {
+      "id": 82,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.992670950014144,
+      "output_tokens": 1
+    },
+    {
+      "id": 83,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 66.8273990158923,
+      "output_tokens": 1
+    },
+    {
+      "id": 84,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 67.69731699023396,
+      "output_tokens": 1
+    },
+    {
+      "id": 85,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 68.47250601276755,
+      "output_tokens": 1
+    },
+    {
+      "id": 86,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 60.0312189781107,
+      "output_tokens": 1
+    },
+    {
+      "id": 87,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 60.859568999148905,
+      "output_tokens": 1
+    },
+    {
+      "id": 88,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 59.58536500111222,
+      "output_tokens": 1
+    },
+    {
+      "id": 89,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 61.35621800785884,
+      "output_tokens": 1
+    },
+    {
+      "id": 90,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 58.20873600896448,
+      "output_tokens": 1
+    },
+    {
+      "id": 91,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 65.02517900662497,
+      "output_tokens": 1
+    },
+    {
+      "id": 92,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 58.5094399866648,
+      "output_tokens": 1
+    },
+    {
+      "id": 93,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.7189110442996,
+      "output_tokens": 1
+    },
+    {
+      "id": 94,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 55.935403041075915,
+      "output_tokens": 1
+    },
+    {
+      "id": 95,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 53.73127496568486,
+      "output_tokens": 1
+    },
+    {
+      "id": 96,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.717769999522716,
+      "output_tokens": 1
+    },
+    {
+      "id": 97,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 61.07593298656866,
+      "output_tokens": 1
+    },
+    {
+      "id": 98,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 56.3113049720414,
+      "output_tokens": 1
+    },
+    {
+      "id": 99,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 54.200685990508646,
+      "output_tokens": 1
+    },
+    {
+      "id": 100,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 54.70770300598815,
+      "output_tokens": 1
+    },
+    {
+      "id": 101,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 59.56509901443496,
+      "output_tokens": 1
+    },
+    {
+      "id": 102,
+      "team": "engineering",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 57.969251996837556,
+      "output_tokens": 1
+    },
+    {
+      "id": 103,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 61.07622804120183,
+      "output_tokens": 1
+    },
+    {
+      "id": 104,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 59.60286798654124,
+      "output_tokens": 1
+    },
+    {
+      "id": 105,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 68.22910299524665,
+      "output_tokens": 1
+    },
+    {
+      "id": 106,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 52.92161199031398,
+      "output_tokens": 1
+    },
+    {
+      "id": 107,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 54.48508501285687,
+      "output_tokens": 1
+    },
+    {
+      "id": 108,
+      "team": "engineering",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 58.588829007931054,
+      "output_tokens": 1
+    },
+    {
+      "id": 109,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 54.12846099352464,
+      "output_tokens": 1
+    },
+    {
+      "id": 110,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 52.47550195781514,
+      "output_tokens": 1
+    },
+    {
+      "id": 111,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 62.39180697593838,
+      "output_tokens": 1
+    },
+    {
+      "id": 112,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 60.38179900497198,
+      "output_tokens": 1
+    },
+    {
+      "id": 113,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 57.16541799483821,
+      "output_tokens": 1
+    },
+    {
+      "id": 114,
+      "team": "engineering",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 52.8857100289315,
+      "output_tokens": 1
+    },
+    {
+      "id": 115,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 58.36842203279957,
+      "output_tokens": 1
+    },
+    {
+      "id": 116,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 60.48055901192129,
+      "output_tokens": 1
+    },
+    {
+      "id": 117,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 56.42291100230068,
+      "output_tokens": 1
+    },
+    {
+      "id": 118,
+      "team": "sales",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 58.50543797714636,
+      "output_tokens": 1
+    },
+    {
+      "id": 119,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 56.42891995375976,
+      "output_tokens": 1
+    }
+  ],
+  "idle_samples_mib": [
+    3272,
+    3271,
+    3271,
+    3270,
+    3266
+  ],
+  "setup": "qwen-hard",
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "precision": "BF16",
+  "parameters": 596049920,
+  "trainable_parameters": 1146880,
+  "dataset": "m15/data/tickets.jsonl",
+  "dataset_sha256": "008074cd1e6ddc506c3ec594a20e686422ebdd1988ab7addc3d28e6a30379340",
+  "transfer_sha256": "bb08d71e29aec2955ec3d8e7fee15d1bbb3eadd067e77fef7092210edca841ba",
+  "transfer_count": 135,
+  "teacher": {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "precision": "BF16",
+    "parameters": 752393024,
+    "class_order": [
+      "billing",
+      "engineering",
+      "sales"
+    ],
+    "transfer_scores": [
+      [
+        -0.050356775522232056,
+        -5.300356864929199,
+        -4.300356864929199
+      ],
+      [
+        -0.07086018472909927,
+        -4.070860385894775,
+        -4.945860385894775
+      ],
+      [
+        -0.11152231693267822,
+        -3.1115221977233887,
+        -4.736522197723389
+      ],
+      [
+        -0.1997254192829132,
+        -2.699725389480591,
+        -3.074725389480591
+      ],
+      [
+        -0.14147178828716278,
+        -3.6414718627929688,
+        -6.141471862792969
+      ],
+      [
+        -0.06131204217672348,
+        -4.061312198638916,
+        -4.936312198638916
+      ],
+      [
+        -0.06114855781197548,
+        -4.561148643493652,
+        -5.311148643493652
+      ],
+      [
+        -0.05837535113096237,
+        -4.308375358581543,
+        -6.058375358581543
+      ],
+      [
+        -0.08947939425706863,
+        -5.214479446411133,
+        -3.339479446411133
+      ],
+      [
+        -0.0848408117890358,
+        -4.459840774536133,
+        -3.584840774536133
+      ],
+      [
+        -0.2686736583709717,
+        -2.8936736583709717,
+        -7.768673896789551
+      ],
+      [
+        -0.41492360830307007,
+        -1.2899236679077148,
+        -5.914923667907715
+      ],
+      [
+        -0.11547693610191345,
+        -4.740477085113525,
+        -3.1154768466949463
+      ],
+      [
+        -0.34129205346107483,
+        -5.091291904449463,
+        -2.966292142868042
+      ],
+      [
+        -0.05422342196106911,
+        -5.304223537445068,
+        -5.179223537445068
+      ],
+      [
+        -2.5007691383361816,
+        -0.12576924264431,
+        -5.375769138336182
+      ],
+      [
+        -1.5768996477127075,
+        -0.3268996775150299,
+        -3.951899766921997
+      ],
+      [
+        -2.4184515476226807,
+        -0.16845162212848663,
+        -5.41845178604126
+      ],
+      [
+        -2.0340144634246826,
+        -0.28401443362236023,
+        -2.5340144634246826
+      ],
+      [
+        -4.033205986022949,
+        -0.03320593759417534,
+        -9.03320598602295
+      ],
+      [
+        -6.631838798522949,
+        -0.006838962901383638,
+        -10.00683879852295
+      ],
+      [
+        -3.8011386394500732,
+        -0.051138732582330704,
+        -6.301138877868652
+      ],
+      [
+        -1.0805243253707886,
+        -0.7055243253707886,
+        -2.455524444580078
+      ],
+      [
+        -1.9732935428619385,
+        -0.4732935428619385,
+        -1.8482935428619385
+      ],
+      [
+        -1.195904016494751,
+        -0.695904016494751,
+        -2.445904016494751
+      ],
+      [
+        -5.263815402984619,
+        -0.013815256766974926,
+        -9.513814926147461
+      ],
+      [
+        -7.756021976470947,
+        -0.006022165063768625,
+        -11.443522453308105
+      ],
+      [
+        -2.5133724212646484,
+        -0.13837242126464844,
+        -5.263372421264648
+      ],
+      [
+        -1.8550605773925781,
+        -0.23006051778793335,
+        -3.980060577392578
+      ],
+      [
+        -1.3835129737854004,
+        -0.3835129737854004,
+        -3.5085129737854004
+      ],
+      [
+        -2.7890071868896484,
+        -5.039007186889648,
+        -1.164007306098938
+      ],
+      [
+        -3.6768622398376465,
+        -4.4268622398376465,
+        -0.05186213180422783
+      ],
+      [
+        -2.839211940765381,
+        -3.089211940765381,
+        -0.5892118215560913
+      ],
+      [
+        -1.6453756093978882,
+        -4.270375728607178,
+        -0.27037563920021057
+      ],
+      [
+        -2.9890499114990234,
+        -7.114049911499023,
+        -0.7390499711036682
+      ],
+      [
+        -3.317166328430176,
+        -4.067166328430176,
+        -0.06716636568307877
+      ],
+      [
+        -1.5747677087783813,
+        -3.199767589569092,
+        -1.0747677087783813
+      ],
+      [
+        -0.9880414605140686,
+        -5.613041400909424,
+        -0.4880414605140686
+      ],
+      [
+        -2.8312482833862305,
+        -4.7062482833862305,
+        -0.08124838024377823
+      ],
+      [
+        -2.8425962924957275,
+        -7.092596530914307,
+        -0.21759630739688873
+      ],
+      [
+        -1.7501099109649658,
+        -3.500109910964966,
+        -0.2501099407672882
+      ],
+      [
+        -2.263692855834961,
+        -4.513692855834961,
+        -0.13869282603263855
+      ],
+      [
+        -3.5358340740203857,
+        -5.535834312438965,
+        -0.41083407402038574
+      ],
+      [
+        -2.960843563079834,
+        -4.960843563079834,
+        -0.08584355562925339
+      ],
+      [
+        -1.0288280248641968,
+        -3.1538281440734863,
+        -1.0288280248641968
+      ],
+      [
+        -0.05670543015003204,
+        -4.931705474853516,
+        -3.4317054748535156
+      ],
+      [
+        -0.14053016901016235,
+        -2.5155301094055176,
+        -4.265530109405518
+      ],
+      [
+        -0.18103688955307007,
+        -2.431036949157715,
+        -3.056036949157715
+      ],
+      [
+        -0.29135140776634216,
+        -2.041351318359375,
+        -2.666351318359375
+      ],
+      [
+        -0.11905337125062943,
+        -2.994053363800049,
+        -5.744053363800049
+      ],
+      [
+        -0.0605376660823822,
+        -3.810537576675415,
+        -4.435537815093994
+      ],
+      [
+        -0.037244319915771484,
+        -4.2872443199157715,
+        -5.9122443199157715
+      ],
+      [
+        -0.086125448346138,
+        -3.211125373840332,
+        -4.336125373840332
+      ],
+      [
+        -0.12798567116260529,
+        -4.00298547744751,
+        -2.627985715866089
+      ],
+      [
+        -0.08652818202972412,
+        -3.7115283012390137,
+        -3.9615283012390137
+      ],
+      [
+        -0.22642765939235687,
+        -2.3514275550842285,
+        -7.4764275550842285
+      ],
+      [
+        -0.34634655714035034,
+        -1.3463466167449951,
+        -5.471346378326416
+      ],
+      [
+        -0.12402849644422531,
+        -3.624028444290161,
+        -2.749028444290161
+      ],
+      [
+        -0.2597378194332123,
+        -3.384737730026245,
+        -1.8847378492355347
+      ],
+      [
+        -0.044323887676000595,
+        -4.419323921203613,
+        -4.669323921203613
+      ],
+      [
+        -2.962041139602661,
+        -0.08704113215208054,
+        -4.712040901184082
+      ],
+      [
+        -2.1132564544677734,
+        -0.23825637996196747,
+        -3.4882564544677734
+      ],
+      [
+        -2.659114360809326,
+        -0.15911434590816498,
+        -3.659114360809326
+      ],
+      [
+        -2.1134541034698486,
+        -0.6134541034698486,
+        -1.2384541034698486
+      ],
+      [
+        -3.7881269454956055,
+        -0.03812702000141144,
+        -8.038126945495605
+      ],
+      [
+        -7.005648612976074,
+        -0.005648840684443712,
+        -10.255648612976074
+      ],
+      [
+        -3.6837875843048096,
+        -0.0587875060737133,
+        -5.1837873458862305
+      ],
+      [
+        -2.868530750274658,
+        -0.1185307577252388,
+        -3.868530750274658
+      ],
+      [
+        -2.6218955516815186,
+        -0.2468954473733902,
+        -2.4968955516815186
+      ],
+      [
+        -2.337445020675659,
+        -0.21244505047798157,
+        -3.587445020675659
+      ],
+      [
+        -4.03345251083374,
+        -0.033452339470386505,
+        -7.78345251083374
+      ],
+      [
+        -8.379066467285156,
+        -0.004066176246851683,
+        -11.441566467285156
+      ],
+      [
+        -2.8470261096954346,
+        -0.09702620655298233,
+        -5.472026348114014
+      ],
+      [
+        -1.8922804594039917,
+        -0.2672804296016693,
+        -3.017280340194702
+      ],
+      [
+        -2.182309150695801,
+        -0.1823090761899948,
+        -3.807309150695801
+      ],
+      [
+        -2.4103102684020996,
+        -2.2853102684020996,
+        -0.2853103578090668
+      ],
+      [
+        -3.3560235500335693,
+        -3.3560235500335693,
+        -0.10602360218763351
+      ],
+      [
+        -3.5075817108154297,
+        -1.3825817108154297,
+        -0.3825816512107849
+      ],
+      [
+        -2.3813140392303467,
+        -4.131314277648926,
+        -0.13131409883499146
+      ],
+      [
+        -2.860093832015991,
+        -5.235093593597412,
+        -0.11009374260902405
+      ],
+      [
+        -2.8258426189422607,
+        -2.3258426189422607,
+        -0.20084252953529358
+      ],
+      [
+        -2.438295841217041,
+        -1.8132959604263306,
+        -0.43829596042633057
+      ],
+      [
+        -1.3406778573989868,
+        -4.215677738189697,
+        -0.34067782759666443
+      ],
+      [
+        -3.261039972305298,
+        -2.636039972305298,
+        -0.13604003190994263
+      ],
+      [
+        -3.1936795711517334,
+        -4.568679332733154,
+        -0.06867947429418564
+      ],
+      [
+        -1.602691411972046,
+        -2.602691411972046,
+        -0.3526914119720459
+      ],
+      [
+        -2.548159122467041,
+        -2.798159122467041,
+        -0.17315904796123505
+      ],
+      [
+        -3.811691999435425,
+        -4.061691761016846,
+        -0.06169194355607033
+      ],
+      [
+        -2.8379318714141846,
+        -4.4629316329956055,
+        -0.08793184161186218
+      ],
+      [
+        -1.5777798891067505,
+        -2.202779769897461,
+        -0.4527798891067505
+      ],
+      [
+        -0.06852999329566956,
+        -5.193530082702637,
+        -3.1935300827026367
+      ],
+      [
+        -0.15729333460330963,
+        -3.4072933197021484,
+        -2.6572933197021484
+      ],
+      [
+        -0.11785392463207245,
+        -2.742853879928589,
+        -4.117854118347168
+      ],
+      [
+        -0.360120952129364,
+        -2.110121011734009,
+        -2.110121011734009
+      ],
+      [
+        -0.2028520107269287,
+        -2.2028520107269287,
+        -5.577852249145508
+      ],
+      [
+        -0.08927695453166962,
+        -3.5892770290374756,
+        -3.5892770290374756
+      ],
+      [
+        -0.06518187373876572,
+        -3.9401819705963135,
+        -4.190181732177734
+      ],
+      [
+        -0.06528260558843613,
+        -3.6902825832366943,
+        -4.440282821655273
+      ],
+      [
+        -0.148629292845726,
+        -4.273629188537598,
+        -2.2736291885375977
+      ],
+      [
+        -0.22432149946689606,
+        -3.2243216037750244,
+        -2.2243216037750244
+      ],
+      [
+        -0.37351104617118835,
+        -1.7485110759735107,
+        -6.123510837554932
+      ],
+      [
+        -0.1896975189447403,
+        -2.189697504043579,
+        -5.439697742462158
+      ],
+      [
+        -0.12428930401802063,
+        -3.8742892742156982,
+        -2.7492892742156982
+      ],
+      [
+        -0.3772049844264984,
+        -3.8772048950195312,
+        -1.3772050142288208
+      ],
+      [
+        -0.058806389570236206,
+        -4.308806419372559,
+        -4.183806419372559
+      ],
+      [
+        -1.0931546688079834,
+        -1.4681546688079834,
+        -0.9681547284126282
+      ],
+      [
+        -0.8839858770370483,
+        -1.1339858770370483,
+        -1.5089858770370483
+      ],
+      [
+        -1.2389132976531982,
+        -0.488913357257843,
+        -3.1139132976531982
+      ],
+      [
+        -0.7523185014724731,
+        -1.7523185014724731,
+        -1.1273185014724731
+      ],
+      [
+        -0.5141401290893555,
+        -1.2641401290893555,
+        -3.1391401290893555
+      ],
+      [
+        -7.3799004554748535,
+        -0.004900587256997824,
+        -10.504900932312012
+      ],
+      [
+        -2.4130396842956543,
+        -0.1630396693944931,
+        -3.9130396842956543
+      ],
+      [
+        -0.8523500561714172,
+        -1.4773499965667725,
+        -1.2273499965667725
+      ],
+      [
+        -1.231867790222168,
+        -0.856867790222168,
+        -1.481867790222168
+      ],
+      [
+        -1.196455478668213,
+        -1.321455478668213,
+        -1.071455478668213
+      ],
+      [
+        -1.4781591892242432,
+        -0.35315918922424316,
+        -3.728159189224243
+      ],
+      [
+        -8.005087852478027,
+        -0.005087525118142366,
+        -10.380087852478027
+      ],
+      [
+        -1.2145534753799438,
+        -0.7145534753799438,
+        -1.8395534753799438
+      ],
+      [
+        -1.0591087341308594,
+        -1.1841087341308594,
+        -1.1841087341308594
+      ],
+      [
+        -0.6249196529388428,
+        -1.6249196529388428,
+        -1.4999196529388428
+      ],
+      [
+        -1.4291141033172607,
+        -2.6791141033172607,
+        -0.42911413311958313
+      ],
+      [
+        -3.080946922302246,
+        -4.080946922302246,
+        -0.08094685524702072
+      ],
+      [
+        -2.0643506050109863,
+        -2.1893506050109863,
+        -0.3143506646156311
+      ],
+      [
+        -1.2930727005004883,
+        -3.1680727005004883,
+        -0.41807273030281067
+      ],
+      [
+        -2.1603734493255615,
+        -5.535373210906982,
+        -0.16037338972091675
+      ],
+      [
+        -1.819082260131836,
+        -2.444082260131836,
+        -0.31908226013183594
+      ],
+      [
+        -1.8234894275665283,
+        -2.4484894275665283,
+        -0.3234894275665283
+      ],
+      [
+        -0.7228425145149231,
+        -2.9728424549102783,
+        -0.8478425145149231
+      ],
+      [
+        -2.7378342151641846,
+        -3.4878342151641846,
+        -0.11283427476882935
+      ],
+      [
+        -2.267995595932007,
+        -4.517995357513428,
+        -0.14299555122852325
+      ],
+      [
+        -1.1869690418243408,
+        -3.686969041824341,
+        -0.4369690716266632
+      ],
+      [
+        -1.8363432884216309,
+        -4.211343288421631,
+        -0.21134334802627563
+      ],
+      [
+        -3.217301368713379,
+        -4.342301368713379,
+        -0.0923013910651207
+      ],
+      [
+        -2.7244014739990234,
+        -4.224401473999023,
+        -0.09940142929553986
+      ],
+      [
+        -1.507399320602417,
+        -2.007399320602417,
+        -0.5073992609977722
+      ]
+    ]
+  },
+  "seed": 42,
+  "epochs": 3,
+  "temperature": 2.0,
+  "alpha": 0.5,
+  "batch_size": 6,
+  "learning_rate": 0.0002,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "sample_interval_ms": 50,
+  "transformers": "5.25.0",
+  "torch": "2.10.0+cu128"
+}
