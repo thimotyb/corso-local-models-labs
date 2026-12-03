@@ -20,6 +20,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 
 def main():
+    # Pin a checkpoint and select the load precision. Contexts are prompt lengths
+    # in tokens. The output token budget and repeat count are the same at each length.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', default='Qwen/Qwen3-0.6B')
     parser.add_argument('--revision', default='c1899de289a04d12100db370d81485cdf75e47ca')
@@ -30,11 +32,14 @@ def main():
     parser.add_argument('--local-files-only', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    # A zero-length prompt has no final position for predicting the first token.
+    # Every context also needs at least one measured repeat and one output token.
     if min(args.contexts + [args.tokens, args.repeats]) < 1:
         parser.error('contexts, tokens and repeats must be positive')
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA required; CPU fallback would invalidate this lab')
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    # Keep the hardware, library versions and settings with every timing series.
     report = {'started_utc': datetime.now(timezone.utc).isoformat(),
               'settings': {**vars(args), 'output': str(args.output)},
               'platform': platform.platform(),
@@ -55,6 +60,8 @@ def main():
         snapshot = snapshot_download(args.model, revision=args.revision,
                                      local_files_only=args.local_files_only)
         tokenizer = AutoTokenizer.from_pretrained(snapshot)
+        # Place the entire model on GPU 0. Use PyTorch's scaled dot-product
+        # attention (SDPA) and a BF16 default dtype across all load paths.
         kwargs = dict(torch_dtype=torch.bfloat16,
                       device_map={'': 0}, attn_implementation='sdpa')
         if args.precision != 'bf16':
@@ -64,17 +71,23 @@ def main():
                 load_in_8bit=args.precision == 'int8', load_in_4bit=args.precision == 'nf4',
                 bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
                 bnb_4bit_use_double_quant=True)
+        # Start with the checkpoint already resolved. Synchronizing CUDA before
+        # reading the elapsed time includes the device work during model loading.
         start = time.perf_counter()
         model = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs).eval()
         torch.cuda.synchronize()
         report['load_seconds'] = time.perf_counter() - start
         report['resolved_revision'] = Path(snapshot).name
+        # This model footprint describes stored parameters and buffers.
+        # The per-run peak below also captures inference-time allocations.
         report['model_footprint_bytes'] = model.get_memory_footprint()
         report['device_map'] = {k: str(v) for k, v in model.hf_device_map.items()}
         # Repeat and trim a tokenized phrase to control the input length
         # exactly. The synthetic prompt is for timing and memory measurements.
         seed = tokenizer.encode('Local models keep weights and key value caches in GPU memory. ',
                                 add_special_tokens=False)
+        # Inference mode avoids gradient bookkeeping. Each prompt tensor has
+        # shape [1, context] because we measure one sequence at a time.
         with torch.inference_mode():
             for context in args.contexts:
                 ids = torch.tensor([(seed * (context // len(seed) + 1))[:context]], device='cuda')
@@ -88,6 +101,7 @@ def main():
                     start = time.perf_counter()
                     # Prefill processes the entire prompt, builds its KV
                     # cache and selects the first output token greedily.
+                    # The last prompt position predicts the token after the prompt.
                     result = model(input_ids=ids, use_cache=True)
                     token = result.logits[:, -1:].argmax(-1)
                     cache = result.past_key_values
@@ -99,6 +113,8 @@ def main():
                     # Decode feeds one token at a time and reuses the cache.
                     # This loop times only the remaining output tokens and
                     # includes the Python loop and token readback overhead.
+                    # The fixed loop count keeps the amount of work comparable
+                    # even if a model emits an end-of-sequence token early.
                     for _ in range(args.tokens - 1):
                         result = model(input_ids=token, past_key_values=cache, use_cache=True)
                         token = result.logits[:, -1:].argmax(-1)
@@ -107,6 +123,8 @@ def main():
                         del result
                     torch.cuda.synchronize()
                     decode = time.perf_counter() - start
+                    # The first token was counted in prefill, so decode speed
+                    # divides only the remaining token count by decode seconds.
                     row = dict(context_tokens=context, repeat=repeat, warmup=repeat == -1,
                                prefill_seconds=prefill, decode_seconds=decode,
                                output_tokens=args.tokens,
@@ -117,6 +135,7 @@ def main():
                                peak_reserved_bytes=torch.cuda.max_memory_reserved(),
                                output=tokenizer.decode(generated))
                     report['runs'].append(row)
+                    # Discard this request's cache before the next independent repeat.
                     del cache, token
                     # Persist each result so completed repeats survive a
                     # later failure such as running out of GPU memory.
@@ -133,6 +152,7 @@ def main():
                 peak_allocated_mib=max(r['peak_allocated_bytes'] for r in rows) / 2**20))
         report['status'] = 'complete'
     except Exception as exc:
+        # Save an explicit failure status and still propagate the original error.
         report.update(status='failed', error=f'{type(exc).__name__}: {exc}')
         raise
     finally:
