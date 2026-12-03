@@ -1,4 +1,13 @@
-"""Distil two teachers into the same Qwen student and benchmark M15 routing."""
+"""Distil two teachers into the same Qwen student and benchmark M15 routing.
+
+Start at main() and follow the numbered comments in execution order:
+1. Keep transfer examples separate from evaluation tickets.
+2. Read teacher logits and turn them into comparable label scores.
+3. Prepare the student and its LoRA parameters.
+4. Train on hard targets or combine them with soft targets.
+5. Reload the student and measure serving.
+6. Score the replies and save the comparison data.
+"""
 
 import argparse
 import gc
@@ -32,6 +41,8 @@ GEMMA = 'google/gemma-4-E2B-it'
 GEMMA_REV = '4742fe843cc01b9aed62122f6e0ddd13ea48b3d3'
 CLASSES = sorted(LABELS)
 SEED = 42
+# Temperature controls how spread out the three class probabilities are.
+# ALPHA sets the weight of the temperature-scaled KL term in soft mode.
 TEMPERATURE = 2.
 ALPHA = 0.5
 BATCH = 6
@@ -59,9 +70,13 @@ def release_unused_memory():
     torch.cuda.empty_cache()
 
 
+# --- 2. Read teacher logits and score the same three labels ----------------
+
 def continuation(tokenizer, prompt, label):
-    # Check token boundaries in context. Label token IDs belong to this tokenizer
-    # only. Never reuse Qwen token IDs to index Gemma's logits.
+    # Encode the label after the actual prompt. Some tokenizers can merge
+    # across that boundary, so verify that the prompt IDs are still a prefix
+    # before treating the rest as the continuation. These IDs are local to
+    # this tokenizer. Models are aligned by label names, not by token IDs.
     prefix = tokenizer.encode(prompt, add_special_tokens=False)
     full = tokenizer.encode(prompt + label, add_special_tokens=False)
     if full[:len(prefix)] != prefix or len(full) <= len(prefix):
@@ -71,14 +86,17 @@ def continuation(tokenizer, prompt, label):
 
 @torch.inference_mode()
 def teacher_scores(tokenizer, model, tickets):
+    # The teacher stays frozen. This pass records scores for all three possible
+    # answers, including the two it would not pick. No text is generated here.
     results = []
     for ticket in tickets:
         prompt = format_ticket(tokenizer, ticket)
         candidates = [continuation(tokenizer, prompt, label) for label in CLASSES]
         prefix = candidates[0][0]
         if all(len(target) == 1 for _, target in candidates):
-            # One forward pass suffices when every label is one token. The
-            # log-softmax uses the full vocabulary before selecting the labels.
+            # The last prompt position predicts the next token.
+            # logits_to_keep=1 returns only its raw vocabulary scores. Convert
+            # those logits to log probabilities, then look up the three labels.
             inputs = torch.tensor([prefix], device='cuda')
             logits = model(input_ids=inputs, use_cache=False, logits_to_keep=1).logits
             label_ids = [target[0] for _, target in candidates]
@@ -88,20 +106,26 @@ def teacher_scores(tokenizer, model, tickets):
             for prefix, target in candidates:
                 # The last prompt position predicts the first label token.
                 # Teacher forcing supplies the preceding label tokens for
-                # later positions. Sum log probabilities for the entire label.
+                # later positions. Sum their conditional log probabilities to
+                # get the log probability of the entire label string.
                 inputs = torch.tensor([prefix + target[:-1]], device='cuda')
                 logits = model(input_ids=inputs, use_cache=False, logits_to_keep=len(target)).logits
                 indices = torch.tensor(target, device='cuda').view(1, -1, 1)
                 score = logits.float().log_softmax(-1).gather(-1, indices).sum()
                 scores.append(score.item())
         results.append(scores)
-    # Each row has three scores in the common class order. Only these scores
-    # are transferred. The original vocabulary distributions can differ in size.
+    # Each row stores three log scores in CLASSES order. The training loss
+    # later normalizes these scores within the three classes. This allows Gemma
+    # and Qwen to teach the same student despite using different vocabularies.
     return results
 
 
+# --- 3. Prepare the student and its LoRA parameters -----------------------
+
 def train_student(tokenizer, model, prompts, scores, mode, epochs):
-    # Freeze base weights and learn small low rank updates on attention projections.
+    # Every distillation variant starts from the same Qwen3-0.6B checkpoint.
+    # LoRA freezes its weights and adds trainable rank-8 updates to the query
+    # and value projections. The optimizer receives only the adapter weights.
     adapter = get_peft_model(model, LoraConfig(
         task_type='CAUSAL_LM', r=8, lora_alpha=16, target_modules=['q_proj', 'v_proj'],
     )).train()
@@ -116,9 +140,12 @@ def train_student(tokenizer, model, prompts, scores, mode, epochs):
         if any(len(ids) != 1 for _, ids in candidates):
             raise ValueError('This student training loop requires single-token routing labels')
         label_ids = [ids[0] for _, ids in candidates]
+        # The largest teacher score supplies the hard target for both training
+        # modes. Keep the whole score vector for the soft part of the loss.
         winner = max(range(len(CLASSES)), key=teacher.__getitem__)
         examples.append((candidates[winner][0] + [label_ids[winner]], label_ids, teacher))
 
+    # --- 4. Train with hard and soft targets -------------------------------
     eos_id = tokenizer.convert_tokens_to_ids('<|im_end|>')
     for epoch in range(epochs):
         rng.shuffle(examples)
@@ -126,8 +153,10 @@ def train_student(tokenizer, model, prompts, scores, mode, epochs):
         for start in range(0, len(examples), BATCH):
             batch = examples[start:start + BATCH]
             width = max(len(ids) for ids, _, _ in batch)
-            # Pad on the left so the final two positions always predict label
-            # and stop. The mask and position IDs keep padding out of attention.
+            # Left padding aligns batches of unequal length. After the final
+            # prompt token, the model predicts the label. After the supplied
+            # label token, it predicts the stop token. The mask hides padding
+            # and the position IDs count only the real tokens.
             inputs = torch.tensor([[eos_id] * (width - len(ids)) + ids
                                    for ids, _, _ in batch], device='cuda')
             mask = torch.tensor([[0] * (width - len(ids)) + [1] * len(ids)
@@ -137,17 +166,25 @@ def train_student(tokenizer, model, prompts, scores, mode, epochs):
             teacher = torch.tensor([s for _, _, s in batch], device='cuda')
             logits = adapter(input_ids=inputs, attention_mask=mask, position_ids=positions,
                              use_cache=False, logits_to_keep=2).logits.float()
-            # Supervise the teacher's top class in the full vocabulary, and
-            # teach the student to stop after it. In soft mode, also minimize
-            # KL(teacher || student) over the three allowed class scores.
+            # Hard loss uses the full student vocabulary, so predicting an
+            # unrelated token is penalized. Stop loss teaches the model to end
+            # the reply after one label. The hard-only run uses these two terms.
             hard = F.cross_entropy(logits[:, 0], inputs[:, -1])
             stop = F.cross_entropy(logits[:, 1], torch.full_like(inputs[:, -1], eos_id))
             loss = hard + stop
             if mode != 'qwen-hard':
+                # Gather the three student label logits in CLASSES order.
+                # Divide both score vectors by T and normalize within the
+                # three classes. T > 1 exposes the teacher's second choices.
+                # KL(teacher || student) compares the full three-way targets.
+                # Multiply KL by T² to compensate for the weaker gradients at
+                # higher temperatures. The stop loss keeps its full weight.
                 student_log_probs = (logits[:, 0].gather(1, label_ids) / TEMPERATURE).log_softmax(-1)
                 teacher_probs = (teacher / TEMPERATURE).softmax(-1)
                 soft = F.kl_div(student_log_probs, teacher_probs, reduction='batchmean')
                 loss = (1 - ALPHA) * hard + ALPHA * TEMPERATURE ** 2 * soft + stop
+            # Clear gradients from the previous batch, backpropagate this
+            # loss, then update only the trained LoRA parameters.
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
@@ -159,6 +196,8 @@ def train_student(tokenizer, model, prompts, scores, mode, epochs):
     merged = adapter.merge_and_unload(safe_merge=True).eval()
     return merged, sum(p.numel() for p in trainable)
 
+
+# --- 5. Reload the student and measure serving ----------------------------
 
 def measure(model, tokenizer, prompt_tokenizer, tickets, idle_mib, sampler_output):
     generation = label_generation(model, tokenizer)
@@ -172,16 +211,25 @@ def measure(model, tokenizer, prompt_tokenizer, tickets, idle_mib, sampler_outpu
                                 generation_config=generation)
         return tokenizer.decode(result[0, len(ids):], skip_special_tokens=True)
 
-    # run_tickets renders the original M4 prompt with the teacher tokenizer.
-    # Encode that exact string with the student and time 120 sequential replies.
+    # Render the original M4 prompt with its tokenizer and encode the exact
+    # string with the student tokenizer. The shared helper warms up the model
+    # and times 120 sequential replies. It records milliseconds per request
+    # from tokenization through decoded output and fingerprints the prompts.
     with torch.inference_mode():
         rows, prompt_hash = run_tickets(tickets, prompt_tokenizer, answer)
         torch.cuda.synchronize()
+    # --- 6. Score replies and collect metrics for Figure M6.5 --------------
+    # Device VRAM is sampled in MiB during model loading and inference. Subtract
+    # the median idle reading from the highest sampled value. The plot uses
+    # this delta on x, correct replies on y and inverse latency for point area.
     sampler_output.seek(0)
     samples = [int(line) for line in sampler_output if line.strip().isdigit()]
     peak = max(samples)
     if peak <= idle_mib:
         raise RuntimeError('No positive device VRAM delta was captured')
+    # Check the generated reply against the M15 reference team. An unexpected
+    # string is both an invalid reply and an exact-match error. Keep per-ticket
+    # rows so the totals and the hard-ticket subset can be inspected later.
     return dict(
         prompt_sha256=prompt_hash, tickets=len(rows), additional_peak_mib=peak - idle_mib,
         peak_device_mib=peak, sampled_points=len(samples),
@@ -262,8 +310,11 @@ def prepare_student(args):
     torch.manual_seed(SEED)
     torch.cuda.manual_seed_all(SEED)
 
-    # Read the independent transfer inputs and keep the original M15 labels
-    # exclusively for evaluation. Reject exact overlaps with the transfer set.
+    # --- 1. Keep transfer examples separate from evaluation tickets -------
+    # The transfer file contains 135 inputs that the teacher can score. The
+    # 120 original M15 tickets supply the benchmark inputs and reference labels.
+    # Reject exact text overlaps after ignoring case and whitespace. Only
+    # transfer inputs are passed to teacher_scores() and train_student().
     test_raw = (ROOT / DATASET).read_bytes()
     transfer_raw = TRAINING.read_bytes()
     test = [json.loads(line) for line in test_raw.splitlines() if line.strip()]
@@ -277,6 +328,8 @@ def prepare_student(args):
     )
     teacher = None
     trainable = 0
+    # The base run skips training. The other modes first collect offline
+    # scores from a pinned BF16 teacher, then release it before student training.
     if args.setup != 'student-base':
         is_gemma = args.setup == 'gemma-soft'
         name, revision = (GEMMA, GEMMA_REV) if is_gemma else (MODEL, REVISION)
@@ -294,6 +347,8 @@ def prepare_student(args):
         teacher['class_order'] = CLASSES
         teacher['transfer_scores'] = scores
 
+    # These hashes and checkpoint revisions identify the exact inputs used.
+    # The figure builder checks the evaluation and prompt hashes against M4.3.
     metadata = dict(
         setup=args.setup, model=STUDENT, revision=STUDENT_REV, precision='BF16',
         parameters=sum(p.numel() for p in student.parameters()), trainable_parameters=trainable,
