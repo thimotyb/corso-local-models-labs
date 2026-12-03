@@ -21,7 +21,7 @@ import torch
 import torch.nn.functional as F
 from huggingface_hub import hf_hub_download
 
-from quality import MODEL, REVISION, load_model
+from checkpoint import MODEL, REVISION, load_model
 
 DATASET = 'Salesforce/wikitext'
 DATASET_REVISION = 'b08601e04326c79dfdd32d625aee71d232d685c3'

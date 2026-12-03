@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 from transformers import GenerationConfig
 
-from quality import MODEL, REVISION, load_model
+from checkpoint import MODEL, REVISION, load_model
 
 DATASET = Path('m15/data/tickets.jsonl')
 LABELS = {'billing', 'engineering', 'sales'}
