@@ -4,7 +4,7 @@
 | --- | --- |
 | [`01_ollama_python.ipynb`](01_ollama_python.ipynb) | Ollama from Python: REST API, timings, options, JSON-schema output, `ollama` library, OpenAI-compatible endpoint, LiteLLM, loaded models. |
 | [`02_llama_cpp_python.ipynb`](02_llama_cpp_python.ipynb) | llama.cpp from Python: start `llama-server`, `/props`, OpenAI SDK, chat template, tokens, raw completion, JSON schema, prompt cache, LiteLLM. |
-| [`03_ticket_routing.ipynb`](03_ticket_routing.ipynb) | Route the same English and Italian tickets with Ollama's API, a Modelfile and llama.cpp. Print and score every reply. |
+| [`03_ticket_routing.ipynb`](03_ticket_routing.ipynb) | Route the same English and Italian tickets with Ollama's API, a Modelfile and llama.cpp. Inspect individual replies, then plot the errors across five passes. |
 | [`modelfiles/`](modelfiles/README.md) | Six Modelfile variants of one model and `compare_variants.py`. |
 | This page and `benchmark.py` | Run the same GGUF in both runtimes and compare throughput. |
 

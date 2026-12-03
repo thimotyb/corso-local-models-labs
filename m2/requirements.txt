@@ -3,3 +3,4 @@ ollama
 openai
 litellm
 jupyter
+matplotlib
