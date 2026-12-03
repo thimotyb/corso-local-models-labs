@@ -55,12 +55,9 @@ SNAPSHOT="$(hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d8148
 GGUF=".models/qwen3-0.6b/Qwen3-0.6B-BF16.gguf"
 mkdir -p "$(dirname "$GGUF")"
 python "$LLAMA_CPP/convert_hf_to_gguf.py" "$SNAPSHOT" --outtype bf16 --outfile "$GGUF"
-RUN="$(mktemp -d)"
-
-python m4/routing_memory.py --setup ollama-bf16 --gguf "$GGUF" \
-  --output "$RUN/ollama-bf16.json"
-python m4/routing_memory.py --setup llama-bf16 --gguf "$GGUF" \
-  --llama-server "$(command -v llama-server)" --output "$RUN/llama-bf16.json"
+python m3/ticket_routing_all.py --gguf "$GGUF" \
+  --llama-server "$(command -v llama-server)" \
+  --output-dir m3/results/ticket-routing-bf16
 ```
 
 BF16 is the original weight precision of this checkpoint. The conversion
@@ -68,9 +65,13 @@ packages the weights in GGUF for both runtimes. The script starts its own
 llama.cpp server on port 18083. Use `--llama-port` if that port is in use.
 Pass `--ollama-host` if Ollama uses a different local address.
 
-Run the two measurements one at a time. Both use the same rendered prompts
-for all 120 M15 tickets, a 2,048-token context and greedy generation.
-Check that `gguf_sha256` and `prompt_sha256` match in the saved reports.
+The script runs the two measurements one at a time. Both use the same rendered
+prompts for all 120 M15 tickets, a 2,048-token context and greedy generation.
+It prints progress and saves `ollama-bf16.json` and `llama-bf16.json` in the
+output directory. Each report includes exact accuracy, hard-ticket accuracy,
+speed, sampled device VRAM and every ticket prediction. Check that
+`gguf_sha256` and `prompt_sha256` match in the reports before using them as
+the original-model baseline in M4. Choose a new output directory for another run.
 
 - `visible_output_tokens_s` is the sum of visible output tokens divided by
   total warm request time. It covers prefill, decode and the local HTTP
@@ -79,5 +80,6 @@ Check that `gguf_sha256` and `prompt_sha256` match in the saved reports.
 - `additional_peak_mib` subtracts idle device VRAM from the sampled peak
   during loading and routing.
 
-The [BF16 reports](../m4/results/routing-memory/) are the serving
-baselines used in the [M4 comparison](../m4/README.md).
+The saved BF16 reports are in the selected output directory. The checked-in
+[reference reports](../m4/results/routing-memory/) are used in the
+[M4 comparison](../m4/README.md).

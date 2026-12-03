@@ -5,6 +5,7 @@
 | [`01_ollama_python.ipynb`](01_ollama_python.ipynb) | Ollama from Python: REST API, timings, options, JSON-schema output, `ollama` library, OpenAI-compatible endpoint, LiteLLM, loaded models. |
 | [`02_llama_cpp_python.ipynb`](02_llama_cpp_python.ipynb) | llama.cpp from Python: start `llama-server`, `/props`, OpenAI SDK, chat template, tokens, raw completion, JSON schema, prompt cache, LiteLLM. |
 | [`03_ticket_routing.ipynb`](03_ticket_routing.ipynb) | Route the same English and Italian tickets with Ollama's API, a Modelfile and llama.cpp. Inspect individual replies, then plot the errors across five passes. |
+| [`ticket_routing_all.py`](ticket_routing_all.py) | Score the three M2 paths on all 120 labelled M15 tickets, or compare Qwen/Gemma model sizes with one Ollama setup. |
 | [`modelfiles/`](modelfiles/README.md) | Six Modelfile variants of one model and `compare_variants.py`. |
 | This page and `benchmark.py` | Run the same GGUF in both runtimes and compare throughput. |
 
@@ -18,6 +19,80 @@ jupyter notebook m2/
 Notebooks 02 and 03 need `llama-server` (build below, or a [release binary](https://github.com/ggml-org/llama.cpp/releases)) and a GGUF file. The default is `.models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf` (download command in [the Modelfile guide](modelfiles/README.md)). Set `LLAMA_SERVER` and `LLAMA_GGUF` to use other paths. Notebooks 01 and 02 include saved outputs from a CPU-only run.
 
 For notebook 03, start Ollama and open `03_ticket_routing.ipynb` in Jupyter. Its setup cell checks for both local runtimes and the shared GGUF. The notebook starts its own llama.cpp server and displays the saved labels and scores at the end.
+
+### Full-dataset accuracy for M4
+
+The notebook deliberately uses six tickets so the prompts, labels and mistakes
+are easy to inspect. To measure accuracy on the complete case-study dataset,
+run the companion script from the repository root with Ollama available and
+the same Q8_0 GGUF used in the notebook:
+
+```bash
+python m2/ticket_routing_all.py \
+  --gguf .models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf \
+  --llama-server "$(command -v llama-server)" \
+  --gpu-layers all \
+  --output m2/results/ticket-routing-all.json
+```
+
+It evaluates each of the 120 M15 tickets once through Ollama's direct API,
+Ollama's few-shot Modelfile and llama.cpp's chat API. It prints correct,
+wrong-label and invalid-output counts and saves each prediction with the
+dataset hash in the JSON report. Use the `correct`, `tickets` and `accuracy`
+fields when recording this model's full-dataset result. Do not compare this
+few-shot score with an M4 row unless that row uses the same prompt and
+generation settings.
+
+### Compare model sizes on the same tickets
+
+Use the same script's **Ollama model-sweep mode** to compare size and model
+family without also changing inference runtime. It sends the same system
+prompt, two examples and each ticket to every candidate; it records exact
+accuracy, per-ticket answers, the Ollama model digest, reported parameter
+size, quantization and download size. It also writes an accuracy chart beside
+the JSON report.
+
+The default sweep compares Qwen3.5 at 0.8B, 2B, 4B and 9B, then adds
+Gemma 4 at 12B. Qwen3.5 has no 1B or 12B tag; 9B is its largest model in
+this sweep. The 12B Gemma row provides a cross-family comparison near the
+top of the range. The
+[Ollama model pages for Qwen3.5](https://ollama.com/library/qwen3.5) and
+[Gemma 4](https://ollama.com/library/gemma4) list current tags and sizes.
+
+Install the selected models once. The complete default list needs several
+large downloads; use `--ollama-models` to select a smaller subset if needed.
+Start Ollama with no model currently loaded, then run:
+
+```bash
+ollama pull qwen3.5:0.8b
+ollama pull qwen3.5:2b-q4_K_M
+ollama pull qwen3.5:4b-q4_K_M
+ollama pull qwen3.5:9b
+ollama pull gemma4:12b
+
+python m2/ticket_routing_all.py \
+  --ollama-models \
+  --output m2/results/model-size-sweep.json
+```
+
+For a quick first pass, for example, use
+`--ollama-models qwen3.5:0.8b qwen3.5:4b-q4_K_M gemma4:12b`.
+The script requires all selected tags to be installed and no model already
+loaded; it stops each tested model between candidates to release VRAM.
+
+The report table and generated accuracy chart also include median request latency. The script times each complete local Ollama API call from immediately before the request until the full response arrives. It makes one warm-up request per model, excludes that request, then reports the median over the 120 ticket requests. This is end-to-end label latency, not model-only decode speed; it includes HTTP and prompt-processing time.
+
+This compares instruction-tuned models using one runtime and one API-level
+prompt. Qwen3.5's size series is the cleaner model-scaling comparison.
+Gemma 4 is a cross-family comparison, so its score also reflects a different
+architecture and tokenizer. The script records actual quantization because
+model tags do not all use the same weight format. The 0.8B public tag does
+not expose an explicit Q4_K_M variant in Ollama's current catalog, so its
+reported quantization may differ from the explicit Q4_K_M tags used for the
+2B and 4B rows. Treat the results as an accuracy comparison of practical local
+Ollama models, not as a perfectly controlled parameter-count experiment.
+For a strict quantization comparison, keep the exact model and runtime fixed
+and vary only the weight format.
 
 ## Runtime comparison worksheet
 
