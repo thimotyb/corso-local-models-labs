@@ -114,7 +114,7 @@ done
   2 softens the resulting class distribution. A hard-target weight of 0.5
   leaves the other half for the temperature-scaled KL term. The stop-token
   loss stays active in every training run.
-- **Evaluation.** Keep all 120 original M15 tickets out of training. Merge the
+- **Evaluation.** Keep all 120 original use case tickets out of training. Merge the
   LoRA updates into the BF16 student. As in M4.3, time the warm, sequential
   requests from the formatted prompt to the decoded reply, then score exact
   label matches. Reload the merged student in a fresh process and sample additional device
@@ -130,3 +130,15 @@ For a short view of the Qwen soft-target result:
 jq '{model, precision, correct, tickets, hard_correct, additional_peak_mib, median_label_latency_ms}' \
   m6/results/distillation/qwen-soft.json
 ```
+
+To continue training the BF16 student from the Qwen soft-target experiment,
+export its merged checkpoint in the same run that evaluates it:
+
+```bash
+python m6/benchmark_distiller.py --setup qwen-soft \
+  --export-checkpoint .models/m6-point6-bf16 \
+  --output m7/results/unsloth-local/point6-reproduction.json
+```
+
+The export contains the student's weights, tokenizer and training metadata.
+The M7 fine-tuning benchmark uses this complete checkpoint as its starting point.

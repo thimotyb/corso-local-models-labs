@@ -10,3 +10,7 @@ chroma*/
 *.db
 *:Zone.Identifier
 m2/llama-server.log
+
+# Local M7 notebook runs contain generated reports and adapter weights.
+m7/results/unsloth-local/
+unsloth_compiled_cache/

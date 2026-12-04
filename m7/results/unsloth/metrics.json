@@ -1,0 +1,411 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "method": "Unsloth QLoRA",
+  "seed": 42,
+  "steps": 60,
+  "hyperparameters": {
+    "rank": 16,
+    "alpha": 32,
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "max_length": 256
+  },
+  "versions": {
+    "unsloth": "2026.11.13",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.49.2"
+  },
+  "quantization": {
+    "load_in_4bit": "True",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": "True",
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "trainable_parameters": 10092544,
+  "total_parameters": 606142464,
+  "train_seconds": 35.97765656397678,
+  "peak_training_allocated_bytes": 832708096,
+  "losses": [
+    {
+      "step": 1,
+      "train_loss": 3.5236653089523315,
+      "validation_loss": 1.135739735327661
+    },
+    {
+      "step": 2,
+      "train_loss": 0.454500614432618
+    },
+    {
+      "step": 3,
+      "train_loss": 0.40789250284433365
+    },
+    {
+      "step": 4,
+      "train_loss": 0.29094427451491356
+    },
+    {
+      "step": 5,
+      "train_loss": 0.24685780331492424
+    },
+    {
+      "step": 6,
+      "train_loss": 0.24159449338912964
+    },
+    {
+      "step": 7,
+      "train_loss": 0.2916023265570402
+    },
+    {
+      "step": 8,
+      "train_loss": 0.34387605637311935
+    },
+    {
+      "step": 9,
+      "train_loss": 0.42384007945656776
+    },
+    {
+      "step": 10,
+      "train_loss": 0.37775199115276337,
+      "validation_loss": 0.30222095052401227
+    },
+    {
+      "step": 11,
+      "train_loss": 0.37168578058481216
+    },
+    {
+      "step": 12,
+      "train_loss": 0.3232802301645279
+    },
+    {
+      "step": 13,
+      "train_loss": 0.2853882685303688
+    },
+    {
+      "step": 14,
+      "train_loss": 0.29641591012477875
+    },
+    {
+      "step": 15,
+      "train_loss": 0.29214663058519363
+    },
+    {
+      "step": 16,
+      "train_loss": 0.27372532710433006
+    },
+    {
+      "step": 17,
+      "train_loss": 0.297808937728405
+    },
+    {
+      "step": 18,
+      "train_loss": 0.27875229716300964
+    },
+    {
+      "step": 19,
+      "train_loss": 0.275696724653244
+    },
+    {
+      "step": 20,
+      "train_loss": 0.3711935430765152,
+      "validation_loss": 0.2846151366829872
+    },
+    {
+      "step": 21,
+      "train_loss": 0.2717162072658539
+    },
+    {
+      "step": 22,
+      "train_loss": 0.36266137659549713
+    },
+    {
+      "step": 23,
+      "train_loss": 0.31999625265598297
+    },
+    {
+      "step": 24,
+      "train_loss": 0.2760956585407257
+    },
+    {
+      "step": 25,
+      "train_loss": 0.2761673517525196
+    },
+    {
+      "step": 26,
+      "train_loss": 0.28214970976114273
+    },
+    {
+      "step": 27,
+      "train_loss": 0.2718089148402214
+    },
+    {
+      "step": 28,
+      "train_loss": 0.2812660112977028
+    },
+    {
+      "step": 29,
+      "train_loss": 0.26492609828710556
+    },
+    {
+      "step": 30,
+      "train_loss": 0.2716677561402321,
+      "validation_loss": 0.26656851172447205
+    },
+    {
+      "step": 31,
+      "train_loss": 0.269456148147583
+    },
+    {
+      "step": 32,
+      "train_loss": 0.2581712268292904
+    },
+    {
+      "step": 33,
+      "train_loss": 0.2795501872897148
+    },
+    {
+      "step": 34,
+      "train_loss": 0.25133392587304115
+    },
+    {
+      "step": 35,
+      "train_loss": 0.2637321203947067
+    },
+    {
+      "step": 36,
+      "train_loss": 0.2874477431178093
+    },
+    {
+      "step": 37,
+      "train_loss": 0.26499395444989204
+    },
+    {
+      "step": 38,
+      "train_loss": 0.23043358698487282
+    },
+    {
+      "step": 39,
+      "train_loss": 0.22672971710562706
+    },
+    {
+      "step": 40,
+      "train_loss": 0.2028845101594925,
+      "validation_loss": 0.19090882440408072
+    },
+    {
+      "step": 41,
+      "train_loss": 0.192591592669487
+    },
+    {
+      "step": 42,
+      "train_loss": 0.13510965555906296
+    },
+    {
+      "step": 43,
+      "train_loss": 0.1318248761817813
+    },
+    {
+      "step": 44,
+      "train_loss": 0.055547896670759656
+    },
+    {
+      "step": 45,
+      "train_loss": 0.03975189873017371
+    },
+    {
+      "step": 46,
+      "train_loss": 0.09570937464013696
+    },
+    {
+      "step": 47,
+      "train_loss": 0.20850782410707325
+    },
+    {
+      "step": 48,
+      "train_loss": 0.004716983097750926
+    },
+    {
+      "step": 49,
+      "train_loss": 0.07333572253992315
+    },
+    {
+      "step": 50,
+      "train_loss": 0.0024682941802893765,
+      "validation_loss": 0.6756797478883527
+    },
+    {
+      "step": 51,
+      "train_loss": 0.6173885821481235
+    },
+    {
+      "step": 52,
+      "train_loss": 0.38791464146925136
+    },
+    {
+      "step": 53,
+      "train_loss": 0.1970173578010872
+    },
+    {
+      "step": 54,
+      "train_loss": 0.030433957930654287
+    },
+    {
+      "step": 55,
+      "train_loss": 0.04648710531182587
+    },
+    {
+      "step": 56,
+      "train_loss": 0.009603330574464053
+    },
+    {
+      "step": 57,
+      "train_loss": 0.010537129750446184
+    },
+    {
+      "step": 58,
+      "train_loss": 0.00172600523364963
+    },
+    {
+      "step": 59,
+      "train_loss": 0.19633985131804366
+    },
+    {
+      "step": 60,
+      "train_loss": 0.04458890661771875,
+      "validation_loss": 0.28508564108293893
+    }
+  ],
+  "baseline": {
+    "correct": 0,
+    "total": 9,
+    "cases": [
+      {
+        "text": "The monthly fee appears twice on my statement",
+        "label": "A17",
+        "answer": "The issue is likely with the monthly fee appearing twice on your",
+        "correct": false
+      },
+      {
+        "text": "Ho ricevuto un addebito duplicato",
+        "label": "A17",
+        "answer": "Se ricevuto un addebito duplicato, significa",
+        "correct": false
+      },
+      {
+        "text": "Our accounting team needs a corrected tax invoice",
+        "label": "A17",
+        "answer": "The accounting team has a **tax invoice** that needs to",
+        "correct": false
+      },
+      {
+        "text": "After the update the dashboard stops responding",
+        "label": "B42",
+        "answer": "After the update, the dashboard stopped responding. This could be",
+        "correct": false
+      },
+      {
+        "text": "Non riesco ad accedere al sistema",
+        "label": "B42",
+        "answer": "Se non riesci ad accedere al sistema, potrest",
+        "correct": false
+      },
+      {
+        "text": "All requests to the service are timing out",
+        "label": "B42",
+        "answer": "If all requests to the service are timing out, it may",
+        "correct": false
+      },
+      {
+        "text": "We are evaluating vendors and would like a commercial offer",
+        "label": "C93",
+        "answer": "We are evaluating vendors and would like a commercial offer.",
+        "correct": false
+      },
+      {
+        "text": "Vorremmo acquistare cinquanta licenze",
+        "label": "C93",
+        "answer": "The user's message \"Vorremmo acquistare",
+        "correct": false
+      },
+      {
+        "text": "Arrange a demonstration for our procurement department",
+        "label": "C93",
+        "answer": "I will arrange a demonstration for the procurement department.",
+        "correct": false
+      }
+    ]
+  },
+  "reloaded_adapter": {
+    "correct": 8,
+    "total": 9,
+    "cases": [
+      {
+        "text": "The monthly fee appears twice on my statement",
+        "label": "A17",
+        "answer": "A17",
+        "correct": true
+      },
+      {
+        "text": "Ho ricevuto un addebito duplicato",
+        "label": "A17",
+        "answer": "B42",
+        "correct": false
+      },
+      {
+        "text": "Our accounting team needs a corrected tax invoice",
+        "label": "A17",
+        "answer": "A17",
+        "correct": true
+      },
+      {
+        "text": "After the update the dashboard stops responding",
+        "label": "B42",
+        "answer": "B42",
+        "correct": true
+      },
+      {
+        "text": "Non riesco ad accedere al sistema",
+        "label": "B42",
+        "answer": "B42",
+        "correct": true
+      },
+      {
+        "text": "All requests to the service are timing out",
+        "label": "B42",
+        "answer": "B42",
+        "correct": true
+      },
+      {
+        "text": "We are evaluating vendors and would like a commercial offer",
+        "label": "C93",
+        "answer": "C93",
+        "correct": true
+      },
+      {
+        "text": "Vorremmo acquistare cinquanta licenze",
+        "label": "C93",
+        "answer": "C93",
+        "correct": true
+      },
+      {
+        "text": "Arrange a demonstration for our procurement department",
+        "label": "C93",
+        "answer": "C93",
+        "correct": true
+      }
+    ]
+  }
+}

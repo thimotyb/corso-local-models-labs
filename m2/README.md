@@ -5,7 +5,7 @@
 | [`01_ollama_python.ipynb`](01_ollama_python.ipynb) | Ollama from Python: REST API, timings, options, JSON-schema output, `ollama` library, OpenAI-compatible endpoint, LiteLLM, loaded models. |
 | [`02_llama_cpp_python.ipynb`](02_llama_cpp_python.ipynb) | llama.cpp from Python: start `llama-server`, `/props`, OpenAI SDK, chat template, tokens, raw completion, JSON schema, prompt cache, LiteLLM. |
 | [`03_ticket_routing.ipynb`](03_ticket_routing.ipynb) | Route the same English and Italian tickets with Ollama's API, a Modelfile and llama.cpp. Inspect individual replies, then plot the errors across five passes. |
-| [`ticket_routing_all.py`](ticket_routing_all.py) | Score the three M2 paths on all 120 labelled M15 tickets, or compare Qwen/Gemma model sizes with one Ollama setup. |
+| [`ticket_routing_all.py`](ticket_routing_all.py) | Score the three M2 paths on all 120 labelled use case tickets, or compare Qwen/Gemma model sizes with one Ollama setup. |
 | [`modelfiles/`](modelfiles/README.md) | Six Modelfile variants of one model and `compare_variants.py`. |
 | This page and `benchmark.py` | Run the same GGUF in both runtimes and compare throughput. |
 
@@ -35,7 +35,7 @@ python m2/ticket_routing_all.py \
   --output m2/results/ticket-routing-all.json
 ```
 
-It evaluates each of the 120 M15 tickets once through Ollama's direct API,
+It evaluates each of the 120 use case tickets once through Ollama's direct API,
 Ollama's few-shot Modelfile and llama.cpp's chat API. It prints correct,
 wrong-label and invalid-output counts and saves each prediction with the
 dataset hash in the JSON report. Use the `correct`, `tickets` and `accuracy`

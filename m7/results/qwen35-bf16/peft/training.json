@@ -1,0 +1,50 @@
+{
+  "backend": "peft",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "weight_format": "BF16",
+  "steps": 24,
+  "trainable_parameters": 319488,
+  "total_parameters": 752712512,
+  "seconds": 21.139418782957364,
+  "peak_allocated_mib": 2036.09619140625,
+  "training_tickets": 36,
+  "validation_tickets": 9,
+  "training_sha256": "3fc0479db7ad9a0fd61ff08b0edc34943803f300185c17cfd9d23a733e6ff62c",
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "rank": 8,
+  "alpha": 16,
+  "seed": 42,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "losses": [
+    {
+      "step": 1,
+      "validation_loss": 0.14313873938388294
+    },
+    {
+      "step": 6,
+      "validation_loss": 0.033803758625355035
+    },
+    {
+      "step": 12,
+      "validation_loss": 0.004822284946890755
+    },
+    {
+      "step": 18,
+      "validation_loss": 0.0011449387327754973
+    },
+    {
+      "step": 24,
+      "validation_loss": 0.0004098698862233303
+    }
+  ],
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.25.0",
+    "peft": "0.22.0"
+  }
+}

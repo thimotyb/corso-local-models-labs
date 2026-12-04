@@ -1,0 +1,45 @@
+{"text": "The app store receipt lists two payments for a single renewal.", "team": "billing", "split": "train"}
+{"text": "Can you move the VAT number onto our latest receipt?", "team": "billing", "split": "train"}
+{"text": "Our nonprofit waiver was approved but the monthly debit still cleared.", "team": "billing", "split": "train"}
+{"text": "I ended the trial before the deadline. The card transaction is still pending.", "team": "billing", "split": "train"}
+{"text": "A charge appeared after I removed all paid seats.", "team": "billing", "split": "train"}
+{"text": "The receipt shows USD even though we paid the equivalent in euros.", "team": "billing", "split": "train"}
+{"text": "I paid by bank transfer last week. The portal still shows money due.", "team": "billing", "split": "train"}
+{"text": "The credit memo is missing the amount from the original transaction.", "team": "billing", "split": "train"}
+{"text": "My personal account was used to pay for a company order by mistake.", "team": "billing", "split": "train"}
+{"text": "Can you send a remittance statement showing which transactions cleared?", "team": "billing", "split": "train"}
+{"text": "We were charged for usage after closing the workspace.", "team": "billing", "split": "train"}
+{"text": "The reimbursement reached the wrong debit card.", "team": "billing", "split": "train"}
+{"text": "Our account shows a negative balance after applying store credit.", "team": "billing", "split": "validation"}
+{"text": "Please split the completed purchase across two receipts.", "team": "billing", "split": "validation"}
+{"text": "A second payment was collected during the direct debit migration.", "team": "billing", "split": "validation"}
+{"text": "The webhook signs every message with an expired key after the rotation.", "team": "engineering", "split": "train"}
+{"text": "When I drag a file into the uploader the browser tab goes blank.", "team": "engineering", "split": "train"}
+{"text": "The settings page forgets the notification switch on reload.", "team": "engineering", "split": "train"}
+{"text": "Files appear under the wrong workspace after switching organizations.", "team": "engineering", "split": "train"}
+{"text": "The queue worker acknowledges jobs and then drops them without processing.", "team": "engineering", "split": "train"}
+{"text": "An older Android phone gets stuck on the splash screen after the update.", "team": "engineering", "split": "train"}
+{"text": "Our SAML identity provider redirects back to the sign-in form forever.", "team": "engineering", "split": "train"}
+{"text": "Saving a profile with an accented name raises an unexpected exception.", "team": "engineering", "split": "train"}
+{"text": "Search never returns archived documents even when the filter is enabled.", "team": "engineering", "split": "train"}
+{"text": "Invited users see a blank page after accepting the invitation.", "team": "engineering", "split": "train"}
+{"text": "The export stops halfway through whenever a row contains an emoji.", "team": "engineering", "split": "train"}
+{"text": "The desktop app loses mouse input after exiting full screen.", "team": "engineering", "split": "train"}
+{"text": "Calendar events from yesterday are displayed one hour behind their saved times.", "team": "engineering", "split": "validation"}
+{"text": "The integration keeps requesting a new permission after I grant it.", "team": "engineering", "split": "validation"}
+{"text": "A spreadsheet import swaps the first and last columns.", "team": "engineering", "split": "validation"}
+{"text": "Can a reseller place an order on behalf of a government customer?", "team": "sales", "split": "train"}
+{"text": "We need to know whether your commercial license covers a franchise network.", "team": "sales", "split": "train"}
+{"text": "Is a staging workspace included if we buy the developer package?", "team": "sales", "split": "train"}
+{"text": "We are evaluating a rollout to six schools and need a price estimate.", "team": "sales", "split": "train"}
+{"text": "What minimum commitment is required to buy through a marketplace?", "team": "sales", "split": "train"}
+{"text": "Can your account team explain which offering fits a seasonal workforce?", "team": "sales", "split": "train"}
+{"text": "Does the hosted offering come with an option for a dedicated region?", "team": "sales", "split": "train"}
+{"text": "Our procurement office needs a proposal for a three-year subscription.", "team": "sales", "split": "train"}
+{"text": "We want to buy seats for volunteers who only log in during events.", "team": "sales", "split": "train"}
+{"text": "Is there a purchase option for a one-time migration project?", "team": "sales", "split": "train"}
+{"text": "Can the licensing team help estimate costs if our staff doubles next year?", "team": "sales", "split": "train"}
+{"text": "I'd like to see the approval workflow before committing to a purchase.", "team": "sales", "split": "train"}
+{"text": "Would you sell an add-on for just one of our three departments?", "team": "sales", "split": "validation"}
+{"text": "Is there a channel partner who can quote the product in our currency?", "team": "sales", "split": "validation"}
+{"text": "What is included in the enterprise onboarding package we are considering?", "team": "sales", "split": "validation"}

@@ -1,4 +1,4 @@
-"""Measure Qwen3.5 BF16 GGUF serving on every labelled M15 ticket in M3."""
+"""Measure Qwen3.5 BF16 GGUF serving on every labelled use case ticket in M3."""
 
 import argparse
 from pathlib import Path
@@ -40,7 +40,7 @@ def main():
     command = [sys.executable, str(harness), '--setup', 'llama-bf16',
                '--gguf', str(gguf), '--llama-server', str(llama_server),
                '--llama-port', str(args.llama_port), '--output', str(output)]
-    print('\nRunning llama.cpp BF16 on all M15 tickets', flush=True)
+    print('\nRunning llama.cpp BF16 on all use case tickets', flush=True)
     subprocess.run(command, cwd=root, check=True)
     print(f'\nComplete report saved to: {output}')
 

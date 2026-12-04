@@ -1,4 +1,4 @@
-"""Distil two teachers into the same Qwen student and benchmark M15 routing.
+"""Distil two teachers into the same Qwen student and benchmark support ticket routing.
 
 Start at main() and follow the numbered comments in execution order:
 1. Keep transfer examples separate from evaluation tickets.
@@ -15,6 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+from shutil import copytree, ignore_patterns
 import statistics
 import subprocess
 import sys
@@ -272,11 +273,15 @@ def main():
     parser.add_argument('--setup', choices=['student-base', 'qwen-hard', 'qwen-soft', 'gemma-soft'])
     parser.add_argument('--epochs', type=int, default=3)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--export-checkpoint', type=Path,
+                        help='save the merged BF16 student in a new directory for further training')
     args = parser.parse_args()
     if args.setup is None:
         parser.error('--setup is required')
     if args.epochs < 1:
         parser.error('--epochs must be positive')
+    if args.export_checkpoint and args.export_checkpoint.exists():
+        parser.error('--export-checkpoint must name a new directory')
     if not torch.cuda.is_available():
         parser.error('CUDA is required')
 
@@ -298,6 +303,11 @@ def main():
         run_serving_process(checkpoint, measurement)
         report = json.loads(measurement.read_text())
         report.update(json.loads(metadata.read_text()))
+        # Keep the exact student measured above when another lab needs its
+        # weights. Retain the training metadata alongside it for provenance.
+        if args.export_checkpoint:
+            copytree(checkpoint, args.export_checkpoint,
+                     ignore=ignore_patterns('serving.json'))
     args.output.parent.mkdir(exist_ok=True, parents=True)
     args.output.write_text(json.dumps(report, indent=2) + '\n')
     print(f"{report['correct']}/{report['tickets']} correct · "
@@ -312,7 +322,7 @@ def prepare_student(args):
 
     # --- 1. Keep transfer examples separate from evaluation tickets -------
     # The transfer file contains 135 inputs that the teacher can score. The
-    # 120 original M15 tickets supply the benchmark inputs and reference labels.
+    # 120 original use case tickets supply the benchmark inputs and reference labels.
     # Reject exact text overlaps after ignoring case and whitespace. Only
     # transfer inputs are passed to teacher_scores() and train_student().
     test_raw = (ROOT / DATASET).read_bytes()

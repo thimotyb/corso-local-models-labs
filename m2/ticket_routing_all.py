@@ -1,4 +1,4 @@
-"""Score all M15 tickets through M2 runtime paths or an Ollama model-size sweep."""
+"""Score all use case tickets through M2 runtime paths or an Ollama model-size sweep."""
 
 import argparse
 from contextlib import contextmanager
@@ -53,7 +53,7 @@ def request_json(url, payload=None, method=None):
 
 
 def load_tickets(path):
-    """Read and validate the labelled M15 dataset without changing row order."""
+    """Read and validate the labelled use case dataset without changing row order."""
     rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
     if not rows or any(row.get('team') not in LABELS for row in rows):
         raise ValueError(f'Expected labelled tickets with one of {sorted(LABELS)} in {path}')
@@ -298,7 +298,7 @@ def write_accuracy_chart(report, chart):
         '<style>text{font-family:Arial,sans-serif;fill:#253044}.small{font-size:13px}'
         '.label{font-size:15px}.title{font-size:22px;font-weight:700}</style>',
         '<text x="24" y="34" class="title">Ticket-routing accuracy · '
-        f'{report["tickets_in_dataset"]} M15 tickets · Ollama</text>',
+        f'{report["tickets_in_dataset"]} use case tickets · Ollama</text>',
         '<text x="24" y="60" class="small">Exact label match; hard tickets are included in the total</text>',
     ]
 
@@ -402,7 +402,7 @@ def main():
     if args.output.exists():
         parser.error(f'Output already exists; choose a new path: {args.output}')
 
-    # Find the M15 dataset relative to the repository, independent of the current directory.
+    # Find the use case dataset relative to the repository, independent of the current directory.
     repo = Path(__file__).resolve().parents[1]
     dataset = repo / 'm15/data/tickets.jsonl'
     source = dataset.read_bytes()

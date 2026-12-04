@@ -1,0 +1,61 @@
+{
+  "backend": "peft",
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "weight_format": "BF16",
+  "steps": 24,
+  "trainable_parameters": 1146880,
+  "total_parameters": 597196800,
+  "seconds": 12.592541631951462,
+  "peak_allocated_mib": 1393.73583984375,
+  "training_tickets": 36,
+  "validation_tickets": 9,
+  "training_sha256": "3fc0479db7ad9a0fd61ff08b0edc34943803f300185c17cfd9d23a733e6ff62c",
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "rank": 8,
+  "alpha": 16,
+  "seed": 42,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "losses": [
+    {
+      "step": 1,
+      "validation_loss": 0.04278535468296872
+    },
+    {
+      "step": 6,
+      "validation_loss": 0.011742939313181624
+    },
+    {
+      "step": 12,
+      "validation_loss": 0.00964537023527454
+    },
+    {
+      "step": 18,
+      "validation_loss": 0.0025789930404142877
+    },
+    {
+      "step": 24,
+      "validation_loss": 0.008207576865566403
+    }
+  ],
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.25.0",
+    "peft": "0.22.0"
+  },
+  "distillation_parent": {
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "setup": "qwen-soft",
+    "teacher": "Qwen/Qwen3.5-0.8B",
+    "teacher_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "seed": 42,
+    "epochs": 3,
+    "transfer_sha256": "bb08d71e29aec2955ec3d8e7fee15d1bbb3eadd067e77fef7092210edca841ba",
+    "checkpoint_sha256": "61bf3f439b33eaf46aeb1b9eb31ca07c96ad4c6a18b9c04d1974c4b55e58ac32"
+  }
+}

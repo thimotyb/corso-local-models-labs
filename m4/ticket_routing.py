@@ -1,4 +1,4 @@
-"""Compare routing accuracy and reference-label perplexity on the M15 tickets."""
+"""Compare routing accuracy and reference-label perplexity on the use case tickets."""
 
 import argparse
 import hashlib

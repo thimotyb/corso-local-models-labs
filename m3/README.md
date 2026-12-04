@@ -73,7 +73,7 @@ packages the text model in GGUF for llama.cpp. The ticket workload is
 text-only; it does not use Qwen3.5 vision inputs. The evaluator starts its own
 llama.cpp server on port 18083. Use `--llama-port` if that port is in use.
 
-The evaluator uses the same rendered prompts for all 120 M15 tickets, a
+The evaluator uses the same rendered prompts for all 120 use case tickets, a
 2,048-token context and greedy generation. It prints progress and saves one
 report containing exact accuracy, hard-ticket accuracy, speed, sampled device
 VRAM and every ticket prediction. This is the original BF16 reference for the
