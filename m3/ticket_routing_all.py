@@ -1,4 +1,4 @@
-"""Measure Qwen3.5 BF16 GGUF serving on every labelled use case ticket in M3."""
+"""Measure text-only GGUF serving on every labelled use case ticket in M3."""
 
 import argparse
 from pathlib import Path
@@ -8,9 +8,17 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--gguf', type=Path, required=True, help='original BF16 GGUF for llama.cpp')
+    parser.add_argument('--gguf', type=Path, required=True, help='GGUF model file for llama.cpp')
     parser.add_argument('--llama-server', type=Path, required=True,
                         help='CUDA-enabled llama-server executable')
+    parser.add_argument('--model-id', default='Qwen/Qwen3.5-0.8B',
+                        help='Hugging Face model used for the tokenizer and report metadata')
+    parser.add_argument('--model-revision', default='2fc06364715b967f1860aea9cf38778875588b17',
+                        help='exact Hugging Face commit for the selected tokenizer')
+    parser.add_argument('--weight-format', choices=['bf16', 'gguf-quantized'], default='bf16',
+                        help='label the weight format in the saved report')
+    parser.add_argument('--allow-partial-gpu-offload', action='store_true',
+                        help='allow local low-VRAM runs to keep some layers in system RAM')
     parser.add_argument('--output', type=Path, required=True,
                         help='path where the complete JSON report will be saved')
     parser.add_argument('--llama-port', type=int, default=18083)
@@ -37,10 +45,16 @@ def main():
     # The shared evaluator renders the M15 prompts and records exact
     # correctness, hard-ticket correctness, speed and sampled device VRAM.
     # This one BF16 GGUF run is the original-precision serving baseline.
-    command = [sys.executable, str(harness), '--setup', 'llama-bf16',
+    # Keep the original setup label for the archived BF16 baseline and use a
+    # general GGUF label for other precisions and model sizes.
+    setup = 'llama-bf16' if args.weight_format == 'bf16' else 'llama-gguf'
+    command = [sys.executable, str(harness), '--setup', setup,
                '--gguf', str(gguf), '--llama-server', str(llama_server),
+               '--model-id', args.model_id, '--model-revision', args.model_revision,
                '--llama-port', str(args.llama_port), '--output', str(output)]
-    print('\nRunning llama.cpp BF16 on all use case tickets', flush=True)
+    if args.allow_partial_gpu_offload:
+        command.append('--allow-partial-gpu-offload')
+    print(f'\nRunning llama.cpp {args.weight_format} on all use case tickets', flush=True)
     subprocess.run(command, cwd=root, check=True)
     print(f'\nComplete report saved to: {output}')
 

@@ -90,6 +90,137 @@ keeps the original reported M6 measurement.
    serving measurements, reload and merge the adapter onto the same BF16
    base before running the common benchmark.
 
+## Optional lab · Run Unsloth Studio on a temporary RunPod GPU
+
+Use this route when the local computer cannot fit the training run in VRAM.
+Studio runs on the Pod; the computer's browser is only the remote console. The
+local Unsloth Desktop application does not redirect its training to a RunPod GPU.
+This procedure uses the official [`unsloth/unsloth:latest` Docker image](https://hub.docker.com/r/unsloth/unsloth),
+which includes Unsloth Studio, and exposes Studio on port `8000`.
+
+### 1. Prepare the Pod in RunPod
+
+1. In the RunPod Console, choose **Pods → Deploy Pod**, then select **My Templates**.
+   In the course author's account, choose **M7 Unsloth Studio** (template ID
+   `6y8jf8cznj`). It is saved there and ready to reuse. Template IDs are
+   account-specific; create the same template in your own account with the
+   command below if it does not appear in your list.
+2. Select an available NVIDIA GPU. A 24 GB GPU is a practical starting point
+   for this M7 Qwen3.5-0.8B exercise; check the current hourly price and stock
+   before deploying. The model, sequence length and training settings determine
+   actual VRAM use.
+3. The template already selects `unsloth/unsloth:latest`, reserves 60 GB of
+   container disk and exposes HTTP port `8000` for Studio. It does not expose
+   JupyterLab's port `8888`.
+4. The Studio login username is `unsloth`. Set `UNSLOTH_STUDIO_PASSWORD` in the
+   Pod's environment if you want to choose a password. If you leave it unset,
+   the image generates one and prints it in the Pod's **Logs** in the RunPod
+   Console. If you expose JupyterLab separately, also set `JUPYTER_PASSWORD`.
+5. Attach a network volume mounted at `/opt/unsloth-studio` if uploaded datasets,
+   model cache and training outputs must survive Pod termination. The template
+   sets `HF_HOME` under this directory so the Hugging Face cache shares the
+   volume with Studio's outputs. Create and attach the volume in the same data
+   center as the GPU. This follows the [official Unsloth Docker volume layout](https://hub.docker.com/r/unsloth/unsloth).
+   Without a volume, files on the Pod's container disk are temporary.
+6. Review the GPU hourly cost and storage, then deploy the Pod.
+
+For a repeatable deployment from the companion repository, use the same
+`scripts/runpodctl.py` wrapper as the M3 notebook. It reads `RUNPOD_API_KEY`
+from this repository's `.env`; first confirm API access with `pod list`, then
+choose a GPU ID from the live catalog and create the Pod from the saved template:
+
+```bash
+python scripts/runpodctl.py pod list
+python scripts/runpodctl.py gpu list
+python scripts/runpodctl.py pod create \
+  --name m7-unsloth-studio \
+  --template-id 6y8jf8cznj \
+  --gpu-id "NVIDIA GeForce RTX 4090"
+```
+
+The example GPU is only a selection example: availability and hourly cost
+change, so copy a currently available ID from `gpu list`. Save the Pod ID from
+the create result and check readiness with
+`python scripts/runpodctl.py pod get <POD_ID>`. Add
+`--network-volume-id <VOLUME_ID> --volume-mount-path /workspace` to the create
+command if you have created a network volume in the same data center and want
+to keep model files and outputs after deleting the Pod. The saved template
+redirects the Hugging Face cache into `/opt/unsloth-studio`, so use that as the
+mount path. To choose a password,
+set `UNSLOTH_STUDIO_PASSWORD` in the Pod environment in the Console; otherwise
+read the generated password from the Pod's **Logs** tab.
+
+To save the same template in your own RunPod account, run this once, then use
+the returned ID in `pod create --template-id <TEMPLATE_ID>`:
+
+```bash
+python scripts/runpodctl.py template create \
+  --name "M7 Unsloth Studio" \
+  --image unsloth/unsloth:latest \
+  --container-disk-in-gb 60 \
+  --ports 8000/http \
+  --env '{"HF_HOME":"/opt/unsloth-studio/.cache/huggingface"}'
+```
+
+### 2. Open Studio from your computer
+
+Wait for the Pod container to be ready, then open its HTTP service on port
+`8000` from the RunPod Console. The proxy URL follows
+`https://<POD_ID>-8000.proxy.runpod.net`. Sign in as `unsloth` with the
+`UNSLOTH_STUDIO_PASSWORD` you set, or the generated password shown in the Pod
+logs. This browser connection sends the training work to the Pod's GPU; it does
+not use the local computer's GPU.
+
+### 3. Run the M7 exercise
+
+Follow the [Studio walkthrough above](#explore-the-workflow-in-unsloth-studio):
+select `Qwen/Qwen3.5-0.8B`, choose 16-bit/BF16 LoRA, upload
+[`studio/train.jsonl`](studio/train.jsonl) and, when supported,
+[`studio/validation.jsonl`](studio/validation.jsonl). Match the rank, alpha,
+target modules, sequence length and optimizer settings there. Start training
+and watch Studio's run log and loss curves. Save the adapter and, if needed,
+export a merged model or GGUF. Mount a network volume at `/opt/unsloth-studio`
+to preserve uploaded datasets, model cache and outputs across Pod deletion.
+
+Screenshots from this RunPod Studio walkthrough:
+
+![Unsloth Studio login page served by the RunPod Pod](screenshots/runpod-studio-login.png)
+
+![Studio training configuration with Qwen3.5-0.8B, the train and validation files, and the M7 run settings](screenshots/runpod-studio-config.png)
+
+![Advanced LoRA settings: rank 8, alpha 16, zero dropout, q_proj and v_proj targets, 24 steps, batch 1 with 4 accumulation steps, context 256 and learning rate 0.0001](screenshots/runpod-studio-parameters.png)
+
+![Completed 24-step Qwen3.5-0.8B LoRA run and its training and evaluation curves](screenshots/runpod-studio-training-complete.png)
+
+![Studio run history confirming completion, final training loss 0.1265 and duration 1 minute 53 seconds](screenshots/runpod-studio-history.png)
+
+### Result from the RunPod test
+
+Studio completed all **24/24 steps** with both M7 JSONL files loaded. The run
+used Qwen3.5-0.8B, 16-bit LoRA, rank 8, alpha 16, dropout 0, `q_proj` and
+`v_proj`, batch size 1, gradient accumulation 4, context length 256 and learning
+rate `0.0001`. The RunPod preview reported an NVIDIA RTX 2000 Ada with 16 GiB;
+Studio's history recorded **1m 53s** and final training loss **0.1265**. The
+validation loss curve is visible in the completed-run screenshot. This confirms
+that Studio can launch and finish the training job; it does not replace the
+held-out ticket benchmark in the main lab.
+
+Studio saved the trained model under
+`/opt/unsloth-studio/outputs/Qwen_Qwen3.5-0.8B__project-m7-qwen35-08b-runpod-lora_1796427044`.
+The test Pod has no network volume, so export or download this output before
+deleting that Pod. The saved template itself does not reserve a GPU or start a
+Pod. Its `HF_HOME` setting places the model cache under
+`/opt/unsloth-studio/.cache/huggingface` when the volume is attached there.
+
+### 4. Stop billing and keep or remove the results
+
+Download or verify the adapter and exports before cleanup. Stop the Pod when
+you will resume it later; terminate/delete it when the run is complete. A
+separate network volume remains available after deleting the Pod and may
+continue to incur storage charges until deleted. Remove the volume only after
+you have copied any results you need. With the M3 wrapper, delete the temporary
+Pod with `python scripts/runpodctl.py pod delete <POD_ID>`.
+
 ## Optional lab · Learn internal queue codes with QLoRA
 
 [train.py](train.py) and [01_unsloth_qlora.ipynb](01_unsloth_qlora.ipynb)

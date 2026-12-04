@@ -362,3 +362,70 @@ outputs, captures placement and startup logs, then unloads/removes the alias and
 stops its servers. It refuses to reuse existing servers or overwrite a run folder.
 Do not run alongside another GPU job. Cache behavior and implementation details
 can still differ; inspect prompt token counts before comparing prefill time.
+
+## Lab · CUDA expert caching with llama.cpp and Qwen3.5 MoE
+
+Run the sparse [Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B) GGUF on an NVIDIA GPU while keeping its expert tensors in host memory and caching frequently used experts in VRAM. This demonstrates GPU expert caching and CPU/RAM offload. The GGUF remains memory-mapped from disk, so the operating system may page weights from NVMe; this is not a dedicated SSD-to-GPU streaming engine like Strata.
+
+### Requirements and setup
+
+Use Linux with an NVIDIA GPU, a CUDA toolkit supported by the current [llama.cpp CUDA backend](https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/CUDA.md), sufficient system RAM or NVMe-backed memory mapping for the chosen GGUF, and a recent llama.cpp build with the MoE cache option. Qwen3.5-35B-A3B is the sparse MoE variant; use a quantized GGUF and keep its quantization identical across runs.
+
+Build llama.cpp with CUDA enabled:
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp.git
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON
+cmake --build build --config Release -j
+```
+
+Set `MODEL` to the path of a compatible Qwen3.5-35B-A3B GGUF. First run without an expert cache to establish the baseline, keeping the MoE experts on the CPU and placing the remaining layers on the GPU:
+
+```bash
+MODEL=/path/to/Qwen3.5-35B-A3B-Q4_K_M.gguf
+./build/bin/llama-cli -m "$MODEL" -ngl 99 -cmoe -c 4096 -n 128 -p "Explain mixture-of-experts inference in three sentences."
+```
+
+Then repeat with a 4096 MiB device expert cache:
+
+```bash
+./build/bin/llama-cli -m "$MODEL" -ngl 99 -cmoe --moe-cache-mib 4096 -c 4096 -n 128 -p "Explain mixture-of-experts inference in three sentences."
+```
+
+Adjust `--moe-cache-mib` to fit the free VRAM after accounting for non-expert layers, the KV cache and compute buffers. Check the startup log to confirm the CUDA backend is active and that experts are placed on the host. If this build does not recognize `-cmoe` or `--moe-cache-mib`, update llama.cpp and inspect `llama-cli --help`; cache options can vary by version.
+
+### Compare and record
+
+Use the same prompt, context, generation length and sampling settings for each run. Record llama.cpp revision, GGUF source and quantization, GPU model and VRAM, system RAM, cold/warm status, time to first token, decode tokens/s, peak VRAM/RAM, and SSD reads where measurable. Compare no cache against several cache sizes. Expect cache benefits mainly during small-batch token generation; results depend on RAM bandwidth, PCIe transfer speed and the model's expert routing.
+
+### Measured run · Qwen3-Coder MoE on CUDA
+
+Qwen3.5-35B-A3B was not available locally. Its Q4_K_M GGUF is about 22 GB, and the download test transferred at roughly 1 MB/s, so it was stopped before the full file arrived. To exercise the CUDA MoE cache on this machine, both runs used the already-installed Qwen3-Coder 30B Q4_K_M model, which llama.cpp identifies as `qwen3moe`. These results are a fallback run, not measurements for Qwen3.5.
+
+Both runs used llama.cpp CUDA commit `616c931`, a 4096 MiB expert cache, 2048-token context and 16-token output limit on an NVIDIA GeForce RTX 5060 Ti (16,311 MiB). They scored the same 120 M15 tickets with the M2 routing instructions, two examples, temperature 0 and seed 42. One warm-up request was excluded from latency. Accuracy is exact label match; latency is the full local HTTP request and response time.
+
+| Correct | Accuracy | Median latency | Mean latency | Baseline device use | Peak device use | Increase during run |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 113/120 | 94.2% | 704 ms | 684 ms | 1,170 MiB | 6,682 MiB | 5,512 MiB |
+
+Peak and baseline are total device readings from `nvidia-smi`, not process-isolated VRAM accounting. This run tests one cache size and has no uncached control, so it does not establish a speedup over the no-cache baseline.
+
+[llama.cpp MoE cache documentation](https://github.com/ggml-org/llama.cpp/blob/master/docs/moe-cache.md) · [Qwen3.5 GGUF conversion support](https://github.com/ggml-org/llama.cpp/blob/master/conversion/qwen.py) · [Reference SSD-streaming experiment on Hugging Face](https://huggingface.co/blog/moe-expert-streaming)
+
+### Related implementation: Strata
+
+[Strata documentation](https://strata.amperor.ai/docs/) · [Source code](https://github.com/amperor-org/amperor-strata)
+
+Strata runs supported sparse MoE models from MLX checkpoints on Apple Silicon. It builds a paged expert store on the first load, keeps a configurable working set resident, and streams other experts from SSD. It is a comparison/reference implementation for local SSD streaming, not a CUDA runner.
+
+Quick start on a compatible Mac:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'amperor-strata[mlx]'
+strata bench --model mlx-community/Qwen3-30B-A3B-4bit --target-ram 16
+```
+
+The benchmark downloads the model, builds the expert store (cached under `~/.cache/strata`), then reports fit, throughput and fidelity. From Python, call `strata.load("mlx-community/GLM-4.5-Air-4bit", target_ram_gb=16)` and then `model.generate(prompt, max_tokens=256)` or iterate over `model.stream(prompt)`. A Hugging Face model ID or a local MLX model directory can be used. Check the [requirements and CLI options](https://strata.amperor.ai/docs/) before choosing a model.

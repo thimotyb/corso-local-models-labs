@@ -58,10 +58,17 @@ def run_tickets(tickets, tokenizer, answer, after_warmup=None):
     return rows, prompt_sha256
 
 
-def run_llama(executable, port, gguf, tickets):
-    # Render the fixed ticket prompts. Start a dedicated, one-slot
-    # server with the BF16 GGUF and keep its logs for startup validation.
-    snapshot = snapshot_download(MODEL, revision=REVISION, local_files_only=True)
+def run_llama(executable, port, gguf, tickets, model_id=MODEL, revision=REVISION,
+              require_full_offload=True):
+    # Render prompts with the selected model's tokenizer and start a dedicated
+    # one-slot server. The caller chooses whether partial GPU offload is valid.
+    # Resolve only lightweight tokenizer/config files online. A partial GGUF
+    # tokenizer snapshot is intentional; downloading the source checkpoint
+    # weights would duplicate tens of gigabytes without helping llama.cpp.
+    snapshot = snapshot_download(
+        model_id, revision=revision,
+        allow_patterns=['*.json', '*.model', '*.tiktoken', '*.txt'],
+    )
     tokenizer = AutoTokenizer.from_pretrained(snapshot)
     url = f'http://127.0.0.1:{port}'
     try:
@@ -105,8 +112,9 @@ def run_llama(executable, port, gguf, tickets):
         log.seek(0)
         startup_log = log.read()
         offload = re.search(r'offloaded (\d+)/(\d+) layers to GPU', startup_log)
-    # Confirm that the CUDA build honored the full layer offload request.
-    if not offload or offload.group(1) != offload.group(2):
+    # Confirm full offload when requested; local low-VRAM comparisons may
+    # intentionally keep some layers in system RAM and report that fact.
+    if not offload or (require_full_offload and offload.group(1) != offload.group(2)):
         details = '\n'.join(line for line in startup_log.splitlines()
                             if any(term in line.lower() for term in ('offload', 'cuda', 'gpu')))
         raise RuntimeError('Expected full GPU layer offload in llama.cpp:\n' + details[:4000])
@@ -139,13 +147,19 @@ def run_transformers(precision, tickets):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--setup', choices=['bf16', 'int8', 'nf4', 'llama-bf16'], required=True)
+    parser.add_argument('--setup', choices=['bf16', 'int8', 'nf4', 'llama-bf16', 'llama-gguf'], required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--gguf', type=Path)
     parser.add_argument('--llama-server', type=Path, help='path to the CUDA llama-server executable')
     parser.add_argument('--llama-port', type=int, default=18083)
+    parser.add_argument('--model-id', default=MODEL,
+                        help='Hugging Face model used to render and count tokens for a GGUF run')
+    parser.add_argument('--model-revision', default=REVISION,
+                        help='exact Hugging Face commit for the GGUF model tokenizer')
+    parser.add_argument('--allow-partial-gpu-offload', action='store_true',
+                        help='allow local comparison runs to keep model layers in system RAM')
     args = parser.parse_args()
-    use_llama = args.setup == 'llama-bf16'
+    use_llama = args.setup in ('llama-bf16', 'llama-gguf')
     if use_llama and (not args.gguf or not args.gguf.is_file()):
         parser.error('--gguf must point to the BF16 file for llama.cpp')
     if use_llama and (not args.llama_server or not args.llama_server.is_file()):
@@ -167,7 +181,9 @@ def main():
         try:
             if use_llama:
                 rows, prompt_sha256, extra = run_llama(args.llama_server.resolve(), args.llama_port,
-                                                      args.gguf.resolve(), tickets)
+                                                      args.gguf.resolve(), tickets,
+                                                      model_id=args.model_id, revision=args.model_revision,
+                                                      require_full_offload=not args.allow_partial_gpu_offload)
             else:
                 rows, prompt_sha256, extra = run_transformers(args.setup, tickets)
         finally:
@@ -185,7 +201,10 @@ def main():
     output_tokens = sum(row['output_tokens'] for row in rows)
     request_seconds = sum(row['latency_ms'] for row in rows) / 1000
     report = dict(
-        setup=args.setup, model=MODEL, revision=REVISION, dataset=DATASET.as_posix(),
+        setup=args.setup,
+        model=args.model_id if use_llama else MODEL,
+        revision=args.model_revision if use_llama else REVISION,
+        dataset=DATASET.as_posix(),
         dataset_sha256=hashlib.sha256(source).hexdigest(), prompt_sha256=prompt_sha256,
         gpu=subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=name',
                                      '--format=csv,noheader'], text=True).strip(),

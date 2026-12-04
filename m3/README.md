@@ -92,11 +92,33 @@ NF4, so it can attribute differences to the weight format. The M3 llama.cpp
 serving timing is a separate measurement and should not be compared directly
 with the Transformers timings.
 
+## RunPod template for the course GPU labs
+
+The RunPod account now has a reusable **Corso Local Models GPU Lab** template (ID `8zyqost295`). It starts the pinned CUDA image used by the M3 experiment, which includes the CUDA-built `llama.cpp` server, JupyterLab, Python, PyTorch, the Hugging Face CLI and supporting tools. Its persistent `/workspace` volume keeps model files and reports when the Pod is stopped.
+
+To launch it, open **Pods → Deploy → My Templates**, choose **Corso Local Models GPU Lab**, select an NVIDIA GPU, and deploy. Open JupyterLab from **Connect** on port `8889`. For the measured Qwen3.5-35B-A3B Q4_K_M run, select an A40 with 48 GB VRAM and retain the template's 60 GB container disk and 100 GB `/workspace` volume. The model is not downloaded automatically; this avoids a large download when a lab uses a smaller checkpoint.
+
+Clone the companion repository in a JupyterLab terminal. For M3, use the local notebook on your laptop to control the template Pod; it uses SSH for the benchmark and saves the result on your laptop. For other modules, open the notebook in JupyterLab or use the module commands from a terminal. The M3 notebook deletes its benchmark Pod after downloading the JSON report; set `M3_KEEP_EXISTING_POD=true` before starting the local kernel only if a manually launched Pod is being reused for other labs. In that case, stop it from RunPod when finished to end GPU charges. Clone the repository in the Pod with:
+
+```bash
+cd /workspace
+git clone https://github.com/thimotyb/corso-local-models-labs.git
+cd corso-local-models-labs
+```
+
+Follow that module's README for its packages and model selection. Labs that pin conflicting library versions need their documented separate environments. The complete template settings, access instructions, M3 model selector and cleanup steps are in [`runpod-template.md`](runpod-template.md).
+
 ## Lab 2 on Runpod
 
 Open [01_runpod_lab2.ipynb](01_runpod_lab2.ipynb) for the commented notebook.
 Keep its Python kernel on the laptop. The remote cells run setup and the
-benchmark over SSH on the Pod.
+benchmark over SSH on the Pod. The cells show timestamps, transfer progress
+and remote command output as the run proceeds.
+
+For new runs, the notebook documents the precompiled CUDA 12.8.1 image
+`ghcr.io/ggml-org/llama.cpp:server-cuda-b12888` and how to pair its binaries
+with the Runpod PyTorch base. The terminal walkthrough below builds the
+archived revision from source for comparison with the saved local report.
 
 Repeat the 120-ticket BF16 GGUF benchmark on one temporary GPU Pod. Use the
 same GGUF bytes, llama.cpp source revision, tokenizer, prompts and evaluator
@@ -199,13 +221,21 @@ apt-get install -y --no-install-recommends build-essential cmake git libcurl4-op
 
 git clone https://github.com/ggml-org/llama.cpp.git
 git -C llama.cpp checkout --detach 616c931e4b6ea7dc8d3f59e2e056d056ffcbd8af
-cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
+# Non-interactive SSH shells may omit the template's CUDA bin directory.
+export PATH="/usr/local/cuda/bin:$PATH"
+nvcc --version
+cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON \
+  -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_BUILD_TYPE=Release
 cmake --build llama.cpp/build --target llama-server --parallel 4
 llama.cpp/build/bin/llama-server --version
 
 git clone https://github.com/thimotyb/corso-local-models-labs.git
 cd corso-local-models-labs
 git checkout --detach 0de0aa6460de644c35a1d562fa26a007d4dea1b3
+# Reuse the template's PyTorch while installing lab packages in a venv.
+apt-get install -y --no-install-recommends python3-venv
+python3 -m venv --system-site-packages /workspace/m3-lab2-venv
+source /workspace/m3-lab2-venv/bin/activate
 python3 -m pip install -r m3/requirements.txt
 hf download Qwen/Qwen3.5-0.8B \
   --revision 2fc06364715b967f1860aea9cf38778875588b17 \
@@ -244,3 +274,17 @@ driver, build details and offload on both machines. Compare correct tickets,
 median latency, visible tokens/s and additional peak VRAM. Record Pod setup
 and transfer time separately to estimate rental cost without mixing them
 into inference latency.
+
+### Qwen3.5-35B-A3B · Q4_K_M measured results
+
+The 22.3 GB GGUF was downloaded once to each environment and verified against the same SHA-256. Both runs used tokenizer revision `2508b2437e382c605eb0fc52b83f5545960f6b4a`, the same ticket and prompt hashes, greedy decoding and llama.cpp build `b12888` (`713fee7fb`).
+
+| Setup | Correct | Hard tickets | Invalid | Median latency (ms) | Visible output tokens/s | Additional peak VRAM (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RunPod NVIDIA A40, 48 GB | 98/120 (81.7%) | 18/20 | 0 | 117.79 | 7.59 | 20,684 |
+| Local RTX 5060 Ti, 16 GB | 99/120 (82.5%) | 18/20 | 0 | 2,340.98 | 0.43 | 14,582 |
+
+Both reports contain all 120 per-ticket predictions. They agree on 119 tickets and differ on ticket 40. Overall accuracy is higher than the Qwen3.5-0.8B BF16 baseline (89/120), but the hard subset scored 18/20 versus 19/20 for the small model. The RunPod A40 is about 20 times faster per label in this setup.
+
+- [RunPod A40 report](results/qwen35-35b-a3b-q4km/runpod-6sb2g5mlmc14y3.json)
+- [Local RTX 5060 Ti report](results/qwen35-35b-a3b-q4km/local.json)
