@@ -92,13 +92,155 @@ NF4, so it can attribute differences to the weight format. The M3 llama.cpp
 serving timing is a separate measurement and should not be compared directly
 with the Transformers timings.
 
-## Optional extension · Repeat the serving lab on a rented GPU Pod
+## Lab 2 on Runpod
 
-Use a temporary [RunPod GPU Pod](https://docs.runpod.io/pods/overview) when the local GPU is busy, unavailable or too small. This is a second location for the same experiment: keep the pinned model revision, GGUF checksum, ticket dataset, prompts, context length, runtime versions and measurement procedure unchanged. Record the GPU model, driver, VRAM and any software setup that differs.
+Open [01_runpod_lab2.ipynb](01_runpod_lab2.ipynb) for the commented notebook.
+Keep its Python kernel on the laptop. The remote cells run setup and the
+benchmark over SSH on the Pod.
 
-1. Follow RunPod's current Pod quickstart and choose a GPU with enough VRAM for the BF16 model and runtime headroom. Connect to the machine using the provider's documented method.
-2. Set up the Python environment and CUDA-enabled llama.cpp as in M2/M3. Transfer the BF16 GGUF or download and convert the pinned checkpoint on the Pod; record transfer and conversion time separately from inference.
-3. Run the same command above with a new output directory. Compare `prompt_sha256` and `gguf_sha256` before comparing speeds or memory.
-4. Save the JSON reports outside ephemeral storage if they need to survive Pod deletion. Check the current compute and storage pricing, then stop or terminate the Pod when finished.
+Repeat the 120-ticket BF16 GGUF benchmark on one temporary GPU Pod. Use the
+same GGUF bytes, llama.cpp source revision, tokenizer, prompts and evaluator
+as the local run. The Pod runs both the evaluator and llama.cpp so network
+latency between your laptop and the Pod stays outside the inference timings.
 
-This extension is useful for comparing hardware and for trying a larger GPU without buying one. Include setup time and idle billed time when comparing the rental with the local workstation. RunPod pricing and storage behavior can change; consult its current [Pod pricing](https://docs.runpod.io/pods/pricing) and [storage guidance](https://docs.runpod.io/pods/storage).
+### 1. Authenticate from your laptop
+
+Install Runpod CLI 3.1.1 or later. Work in the root of this companion repository.
+Set `RUNPOD_API_KEY` in the local `.env` using the key from the Runpod console.
+The wrapper passes the value to the CLI through its environment. An exported
+`RUNPOD_API_KEY` takes precedence over the file. The Pod only needs your SSH
+public key and the benchmark files.
+
+```bash
+runpodctl version
+python3 scripts/runpodctl.py pod list
+python3 scripts/runpodctl.py gpu list
+```
+
+`pod list` verifies access to the Pods API. An empty list is a valid result.
+If it returns `unauthorized` or `forbidden`, check the key and its Pod
+permissions in the console. The separate `user` command can be denied on
+credentials that still have Pod access. Creating and terminating a Pod
+requires write access. [Runpod CLI](https://docs.runpod.io/runpodctl/overview) ·
+[API key settings](https://console.runpod.io/user/settings)
+
+### 2. Register an SSH key and choose a GPU
+
+Check which public SSH keys are registered. If yours is missing, add the
+public file before creating the Pod. Generate a key with
+`ssh-keygen -t ed25519` if you do not already have one.
+
+```bash
+python3 scripts/runpodctl.py ssh list-keys
+python3 scripts/runpodctl.py ssh add-key --key-file ~/.ssh/id_ed25519.pub
+```
+
+Pick one available NVIDIA GPU in Secure Cloud. A GPU with at least 8 GiB is
+a practical starting point for this small benchmark. Copy its exact ID from
+`gpu list` and check its on-demand rate. Estimate compute cost as hourly
+rate × minutes running ÷ 60, including setup and file transfer. The template's
+disk can also incur storage charges. [Pod pricing](https://docs.runpod.io/pods/pricing)
+
+### 3. Start the Pod and get the SSH connection
+
+On the laptop, replace the example GPU ID with the available one you selected.
+The PyTorch template provides CUDA 12.8 and SSH. This lab exposes TCP port 22
+and keeps llama.cpp on loopback inside the Pod.
+
+```bash
+GPU_ID="NVIDIA GeForce RTX 4090"  # Replace with the ID you selected.
+python3 scripts/runpodctl.py pod create \
+  --name m3-lab2-bf16 \
+  --template-id runpod-torch-v280 --cloud-type SECURE \
+  --gpu-id "$GPU_ID" --gpu-count 1 --min-cuda-version 12.8 \
+  --container-disk-in-gb 30 --ports 22/tcp --ssh --wait
+```
+
+Save the returned Pod ID. If the SSH wait times out, check the Pod ID in the
+error or in `pod list` before retrying. The existing allocation may still be
+running.
+
+```bash
+POD_ID="replace-with-your-pod-id"
+python3 scripts/runpodctl.py ssh info "$POD_ID"
+```
+
+Use the public IP, mapped external port and matching private key from the SSH
+details. Direct SSH over TCP supports the SCP file transfers below.
+[Runpod SSH guide](https://docs.runpod.io/pods/configuration/use-ssh)
+
+### 4. Copy the BF16 model and run the benchmark
+
+On the laptop, use the GGUF from the local Lab 2. Substitute the host, port
+and key path from your SSH details. Record the SHA-256 shown before copying.
+
+```bash
+POD_HOST="root@PUBLIC_IP"
+POD_PORT="EXTERNAL_SSH_PORT"
+POD_KEY="$HOME/.ssh/id_ed25519"
+GGUF=".models/qwen3.5-0.8b/Qwen3.5-0.8B-BF16.gguf"
+
+sha256sum "$GGUF"
+scp -i "$POD_KEY" -P "$POD_PORT" "$GGUF" "$POD_HOST:/workspace/"
+ssh -i "$POD_KEY" -p "$POD_PORT" "$POD_HOST"
+```
+
+Run the following inside the Pod. Verify that the displayed GGUF hash agrees
+with the laptop before starting the benchmark. The CUDA build uses the same
+llama.cpp source revision as the archived Lab 2 report. The Hugging Face
+download populates the pinned tokenizer cache used to render the prompts.
+
+```bash
+nvidia-smi
+sha256sum /workspace/Qwen3.5-0.8B-BF16.gguf
+cd /workspace
+apt-get update
+apt-get install -y --no-install-recommends build-essential cmake git libcurl4-openssl-dev
+
+git clone https://github.com/ggml-org/llama.cpp.git
+git -C llama.cpp checkout --detach 616c931e4b6ea7dc8d3f59e2e056d056ffcbd8af
+cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build llama.cpp/build --target llama-server --parallel 4
+llama.cpp/build/bin/llama-server --version
+
+git clone https://github.com/thimotyb/corso-local-models-labs.git
+cd corso-local-models-labs
+git checkout --detach 0de0aa6460de644c35a1d562fa26a007d4dea1b3
+python3 -m pip install -r m3/requirements.txt
+hf download Qwen/Qwen3.5-0.8B \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17 \
+  --include 'config.json' 'tokenizer*' 'chat_template.jinja' 'vocab.json' 'merges.txt'
+python3 m3/ticket_routing_all.py \
+  --gguf /workspace/Qwen3.5-0.8B-BF16.gguf \
+  --llama-server /workspace/llama.cpp/build/bin/llama-server \
+  --output /workspace/m3-runpod-llama-bf16.json
+```
+
+The evaluator starts a local server, checks that all layers are offloaded and records per-ticket answers,
+latency and additional peak VRAM. [llama.cpp CUDA build guide](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md#cuda)
+
+### 5. Retrieve the report and terminate the Pod
+
+Return to the laptop shell. Copy the report first, then verify that it
+contains all 120 ticket results. Once the copy is saved, terminate the Pod
+by ID and check that it has disappeared from the list.
+
+```bash
+scp -i "$POD_KEY" -P "$POD_PORT" \
+  "$POD_HOST:/workspace/m3-runpod-llama-bf16.json" ./m3-runpod-llama-bf16.json
+python3 -c 'import json; r=json.load(open("m3-runpod-llama-bf16.json")); assert r["tickets"] == len(r["cases"]) == 120; print(r["gpu"], r["llama_gpu_offload"])'
+python3 scripts/runpodctl.py pod delete "$POD_ID"
+python3 scripts/runpodctl.py pod list
+```
+
+Termination removes the Pod and its local files. A Pod you only stop can
+still incur volume-disk charges. [Pod pricing](https://docs.runpod.io/pods/pricing)
+
+### 6. Compare the remote and local runs
+
+Check `revision`, `gguf_sha256`, `dataset_sha256`, `prompt_sha256` and
+the commit in `llama_version` against your local report. Record the GPU,
+driver, build details and offload on both machines. Compare correct tickets,
+median latency, visible tokens/s and additional peak VRAM. Record Pod setup
+and transfer time separately to estimate rental cost without mixing them
+into inference latency.
