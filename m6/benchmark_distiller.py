@@ -358,7 +358,7 @@ def prepare_student(args):
         teacher['transfer_scores'] = scores
 
     # These hashes and checkpoint revisions identify the exact inputs used.
-    # The figure builder checks the evaluation and prompt hashes against M4.3.
+    # The figure builder checks the evaluation and prompt hashes against the M4 memory comparison.
     metadata = dict(
         setup=args.setup, model=STUDENT, revision=STUDENT_REV, precision='BF16',
         parameters=sum(p.numel() for p in student.parameters()), trainable_parameters=trainable,

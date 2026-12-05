@@ -1,6 +1,9 @@
 # M6 · Knowledge distillation
 
-## 1. Distil a small next-token model
+The labs follow the order of the course: a tiny next-token model first, then the
+ticket routing benchmark, then two optional labs on real Gemma checkpoints.
+
+## Lab · Distil a small next-token model
 
 [Open the notebook](01_knowledge_distillation.ipynb). The lab trains a tiny
 teacher and two smaller students on a synthetic next-token task. It uses
@@ -38,54 +41,7 @@ visible. For a causal LLM, the same distribution-matching idea applies across
 completion token positions. The notebook also explains how to use teacher
 completions as SFT data when only text outputs are available.
 
-## 2. Read and distil Gemma logits
-
-[Open the Gemma notebook](02_gemma_logits.ipynb). This example runs two real
-checkpoints through Transformers: Gemma 3 1B IT is the teacher and Gemma 3
-270M IT is the student. The first run downloads about 2.5 GB of weights.
-Accept the access terms for both [the teacher](https://huggingface.co/google/gemma-3-1b-it)
-and [the student](https://huggingface.co/google/gemma-3-270m-it) on Hugging Face.
-Then run these commands in the same environment:
-
-```bash
-python -m pip install transformers==4.57.3
-hf auth login
-python -m notebook m6/
-```
-
-In the notebook, read the raw scores from the last position of a forward pass.
-Then align the scores with the reference continuation, verify that both
-tokenizers assign the same IDs, and perform one student update using the
-teacher's full distribution. The before/after loss demonstrates the effect
-of one update on that example. The first notebook shows how to compare
-students on held-out data.
-
-## 3. Use distillation frameworks
-
-[Open the framework notebook](03_distillation_frameworks.ipynb). Run the
-two TRL examples in a separate environment so the earlier notebooks can
-keep their Transformers version:
-
-```bash
-python3 -m venv .venv-m6-trl
-source .venv-m6-trl/bin/activate
-python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install notebook 'trl==1.14.2' 'transformers==5.12.0' 'datasets==4.7.0' 'pyarrow==21.0.0'
-hf auth login
-python -m notebook m6/
-```
-
-The notebook reuses the Gemma checkpoints from the previous lab. Run all
-cells to train on teacher completions with `SFTTrainer` and compare
-next-token distributions with `DistillationTrainer`. Both examples run
-two optimizer steps and save their logs in the notebook.
-
-The optional Axolotl section provides an offline KD YAML example and the
-commands for dataset preprocessing and training. It uses a separate
-[Axolotl installation](https://docs.axolotl.ai/docs/installation.html) and
-a dataset of cached teacher log probabilities. The saved GPU execution covers TRL.
-
-## Benchmark · Distil Qwen3.5-0.8B for ticket routing
+## Lab · Distil Qwen3.5-0.8B for ticket routing
 
 From the repository root, use the CUDA environment from M3. Install PEFT
 and cache the pinned models before running the standalone script.
@@ -115,13 +71,13 @@ done
   leaves the other half for the temperature-scaled KL term. The stop-token
   loss stays active in every training run.
 - **Evaluation.** Keep all 120 original use case tickets out of training. Merge the
-  LoRA updates into the BF16 student. As in M4.3, time the warm, sequential
+  LoRA updates into the BF16 student. As in the M4 memory comparison, time the warm, sequential
   requests from the formatted prompt to the decoded reply, then score exact
   label matches. Reload the merged student in a fresh process and sample additional device
   VRAM during model loading and warm inference, excluding the training peak.
 - **Reading the output.** Compare `correct / tickets`, `hard_correct / 20`,
   `additional_peak_mib` and `median_label_latency_ms`. Check the prompt and
-  dataset hashes against M4.3. Student precision and parameter count stay
+  dataset hashes against the M4 memory comparison. Student precision and parameter count stay
   fixed across all three training runs.
 
 For a short view of the Qwen soft-target result:
@@ -142,3 +98,50 @@ python m6/benchmark_distiller.py --setup qwen-soft \
 
 The export contains the student's weights, tokenizer and training metadata.
 The M7 fine-tuning benchmark uses this complete checkpoint as its starting point.
+
+## Optional lab · Read and distil Gemma logits
+
+[Open the Gemma notebook](02_gemma_logits.ipynb). This example runs two real
+checkpoints through Transformers: Gemma 3 1B IT is the teacher and Gemma 3
+270M IT is the student. The first run downloads about 2.5 GB of weights.
+Accept the access terms for both [the teacher](https://huggingface.co/google/gemma-3-1b-it)
+and [the student](https://huggingface.co/google/gemma-3-270m-it) on Hugging Face.
+Then run these commands in the same environment:
+
+```bash
+python -m pip install transformers==4.57.3
+hf auth login
+python -m notebook m6/
+```
+
+In the notebook, read the raw scores from the last position of a forward pass.
+Then align the scores with the reference continuation, verify that both
+tokenizers assign the same IDs, and perform one student update using the
+teacher's full distribution. The before/after loss demonstrates the effect
+of one update on that example. The first notebook shows how to compare
+students on held-out data.
+
+## Optional lab · Use distillation frameworks
+
+[Open the framework notebook](03_distillation_frameworks.ipynb). Run the
+two TRL examples in a separate environment so the earlier notebooks can
+keep their Transformers version:
+
+```bash
+python3 -m venv .venv-m6-trl
+source .venv-m6-trl/bin/activate
+python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install notebook 'trl==1.14.2' 'transformers==5.12.0' 'datasets==4.7.0' 'pyarrow==21.0.0'
+hf auth login
+python -m notebook m6/
+```
+
+The notebook reuses the Gemma checkpoints from the Gemma logits lab. Run all
+cells to train on teacher completions with `SFTTrainer` and compare
+next-token distributions with `DistillationTrainer`. Both examples run
+two optimizer steps and save their logs in the notebook.
+
+The optional Axolotl section provides an offline KD YAML example and the
+commands for dataset preprocessing and training. It uses a separate
+[Axolotl installation](https://docs.axolotl.ai/docs/installation.html) and
+a dataset of cached teacher log probabilities. The saved GPU execution covers TRL.
