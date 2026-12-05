@@ -5,7 +5,7 @@ model with Transformers. The model revision is
 `2fc06364715b967f1860aea9cf38778875588b17`; the M3 BF16 GGUF and this
 Transformers checkpoint come from that same revision.
 
-## Main lab · Route the case-study tickets
+## Lab · Route the case-study tickets at three precisions
 
 Use the CUDA Python environment from [M3](../m3/README.md). From the repository
 root, cache the checkpoint and run one precision at a time.
