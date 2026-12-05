@@ -399,17 +399,30 @@ Adjust `--moe-cache-mib` to fit the free VRAM after accounting for non-expert la
 
 Use the same prompt, context, generation length and sampling settings for each run. Record llama.cpp revision, GGUF source and quantization, GPU model and VRAM, system RAM, cold/warm status, time to first token, decode tokens/s, peak VRAM/RAM, and SSD reads where measurable. Compare no cache against several cache sizes. Expect cache benefits mainly during small-batch token generation; results depend on RAM bandwidth, PCIe transfer speed and the model's expert routing.
 
-### Measured run · Qwen3-Coder MoE on CUDA
+### Measured runs · local CUDA MoE cache
 
-Qwen3.5-35B-A3B was not available locally. Its Q4_K_M GGUF is about 22 GB, and the download test transferred at roughly 1 MB/s, so it was stopped before the full file arrived. To exercise the CUDA MoE cache on this machine, both runs used the already-installed Qwen3-Coder 30B Q4_K_M model, which llama.cpp identifies as `qwen3moe`. These results are a fallback run, not measurements for Qwen3.5.
+The Qwen3-Coder row is the original fallback measurement. At that time, Qwen3.5-35B-A3B was not available locally: its roughly 22 GB GGUF was downloading at about 1 MB/s, so the transfer was stopped. Once the full Qwen3.5 file had downloaded, the same local CUDA MoE-cache experiment was repeated with it. Both result rows are on the RTX 5060 Ti and use the same llama.cpp CUDA commit and 4,096 MiB expert cache.
 
-Both runs used llama.cpp CUDA commit `616c931`, a 4096 MiB expert cache, 2048-token context and 16-token output limit on an NVIDIA GeForce RTX 5060 Ti (16,311 MiB). They scored the same 120 M15 tickets with the M2 routing instructions, two examples, temperature 0 and seed 42. One warm-up request was excluded from latency. Accuracy is exact label match; latency is the full local HTTP request and response time.
+The experiment uses a 2,048-token context and 16-token output limit, scores the same 120 M15 tickets with the M2 instructions and two examples, temperature 0 and seed 42, and excludes one warm-up request from latency. Accuracy is exact label match; latency is the full local HTTP request and response time.
 
-| Correct | Accuracy | Median latency | Mean latency | Baseline device use | Peak device use | Increase during run |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 113/120 | 94.2% | 704 ms | 684 ms | 1,170 MiB | 6,682 MiB | 5,512 MiB |
+| Model | Expert cache | Correct | Accuracy | Median latency | Mean latency | Baseline device use | Peak device use | Increase during run |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-Coder 30B Q4_K_M | 4,096 MiB | 113/120 | 94.2% | 704 ms | 684 ms | 1,170 MiB | 6,682 MiB | 5,512 MiB |
+| Qwen3.5-35B-A3B Q4_K_M | 4,096 MiB | 98/120 | 81.7% | 877.39 ms | 891.66 ms | 1,207 MiB | 7,445 MiB | 6,238 MiB |
 
 Peak and baseline are total device readings from `nvidia-smi`, not process-isolated VRAM accounting. This run tests one cache size and has no uncached control, so it does not establish a speedup over the no-cache baseline.
+
+The Qwen3-Coder row is the original fallback measurement; it stays here so the now-completed Qwen3.5 run can be compared on the same RTX 5060 Ti. The new report adds the hard-ticket score (18/20), zero invalid outputs, 2.24 visible output tokens/s and all 120 per-ticket predictions. It uses the same llama.cpp CUDA commit `616c931`, M2 prompt, 2,048-token context, 16-token limit, temperature 0, seed 42, one excluded warm-up and 4,096 MiB expert cache. Qwen3.5 scored 15 fewer tickets correctly and its median request latency was 173 ms higher than the Qwen3-Coder result. This compares two different models; it does not measure a cache speedup. The 22,285,080,384-byte GGUF came from [`bartowski/Qwen_Qwen3.5-35B-A3B-GGUF`](https://huggingface.co/bartowski/Qwen_Qwen3.5-35B-A3B-GGUF) at revision `3d2a22d4eb631b9c8fd2be94599dc2fd84b4a595`, with SHA-256 `2f2df1e8b2e92b642c1850ea1734b341cc8ca5098c42cc0a8b8c436a8d4751ab`. The report and startup log are saved under [`results/moe-qwen35-35b-a3b/`](results/moe-qwen35-35b-a3b/).
+
+Reproduce the Qwen3.5 measurement from the companion repository root:
+
+```bash
+python m2/moe_cache_benchmark.py \
+  --gguf .models/qwen35-35b-a3b-q4km/Qwen_Qwen3.5-35B-A3B-Q4_K_M.gguf \
+  --llama-server "$(command -v llama-server)" \
+  --cache-mib 4096 --port 18085 \
+  --output m2/results/moe-qwen35-35b-a3b/qwen35-35b-a3b-q4km-cache4096.json
+```
 
 [llama.cpp MoE cache documentation](https://github.com/ggml-org/llama.cpp/blob/master/docs/moe-cache.md) · [Qwen3.5 GGUF conversion support](https://github.com/ggml-org/llama.cpp/blob/master/conversion/qwen.py) · [Reference SSD-streaming experiment on Hugging Face](https://huggingface.co/blog/moe-expert-streaming)
 

@@ -1,0 +1,2767 @@
+{
+  "experiment": "M2 Lab 1.8 CUDA expert cache",
+  "status": "complete",
+  "created_at_utc": "2026-12-05T08:00:55.510465+00:00",
+  "model": "Qwen/Qwen3.5-35B-A3B",
+  "model_revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+  "gguf": "/home/thimoty/git/corso-local-models-labs/.models/qwen35-35b-a3b-q4km/Qwen_Qwen3.5-35B-A3B-Q4_K_M.gguf",
+  "gguf_bytes": 22285080384,
+  "gguf_sha256": "2f2df1e8b2e92b642c1850ea1734b341cc8ca5098c42cc0a8b8c436a8d4751ab",
+  "gguf_repository": "bartowski/Qwen_Qwen3.5-35B-A3B-GGUF",
+  "gguf_revision": "3d2a22d4eb631b9c8fd2be94599dc2fd84b4a595",
+  "runtime": "llama.cpp llama-server",
+  "llama_version": "version: 1.1.0-dev (build 1, commit 616c931)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "dataset": "m15/data/tickets.jsonl",
+  "dataset_sha256": "008074cd1e6ddc506c3ec594a20e686422ebdd1988ab7addc3d28e6a30379340",
+  "prompt_sha256": "ceedc7397f31af28a6820fd1160aab97905d9507e0ad96b4dbbe33b3d525170e",
+  "tickets": 120,
+  "settings": {
+    "cpu_moe": true,
+    "moe_cache_mib": 4096,
+    "gpu_layers": 99,
+    "context_tokens": 2048,
+    "max_output_tokens": 16,
+    "temperature": 0,
+    "seed": 42,
+    "thinking": false,
+    "warmup_requests": 1
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "gpu_total_mib": 16311,
+  "idle_samples": [
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1207,
+      "utilization_percent": 2
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1207,
+      "utilization_percent": 2
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1207,
+      "utilization_percent": 4
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1207,
+      "utilization_percent": 4
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1207,
+      "utilization_percent": 4
+    }
+  ],
+  "idle_median_mib": 1207,
+  "memory_samples": [
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1207,
+      "utilization_percent": 4
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1334,
+      "utilization_percent": 2
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1334,
+      "utilization_percent": 1
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 2848,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7354,
+      "utilization_percent": 33
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7358,
+      "utilization_percent": 0
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7406,
+      "utilization_percent": 32
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7406,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7406,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 43
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 42
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 45
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 34
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 19
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 17
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7361,
+      "utilization_percent": 38
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7324,
+      "utilization_percent": 25
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7324,
+      "utilization_percent": 16
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7324,
+      "utilization_percent": 18
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7324,
+      "utilization_percent": 24
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7336,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7336,
+      "utilization_percent": 35
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7338,
+      "utilization_percent": 28
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 43
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 35
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 44
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 42
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 54
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 50
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 40
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 41
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 46
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 49
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 47
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 40
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 70
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 40
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7342,
+      "utilization_percent": 57
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7341,
+      "utilization_percent": 45
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7379,
+      "utilization_percent": 70
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7405,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7416,
+      "utilization_percent": 73
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7425,
+      "utilization_percent": 67
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7422,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7441,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7441,
+      "utilization_percent": 76
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7445,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7445,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 45
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7427,
+      "utilization_percent": 74
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7424,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7419,
+      "utilization_percent": 61
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7418,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7406,
+      "utilization_percent": 54
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7406,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7399,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7399,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7399,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7399,
+      "utilization_percent": 71
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7397,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7399,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 71
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7407,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7407,
+      "utilization_percent": 76
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7405,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7405,
+      "utilization_percent": 42
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7423,
+      "utilization_percent": 71
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7423,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 59
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 73
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 71
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 67
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 77
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 70
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 76
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 77
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 78
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 78
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 67
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7426,
+      "utilization_percent": 76
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 67
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 54
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 77
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 76
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 75
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 77
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 57
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 73
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 57
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 69
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7421,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 44
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 59
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 73
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 59
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 47
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 48
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 47
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 69
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 48
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7412,
+      "utilization_percent": 71
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 57
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 57
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 54
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 69
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 72
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 50
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 53
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 56
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 47
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 50
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 67
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 57
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 58
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 48
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 69
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 63
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 65
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 59
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 46
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 52
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 50
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 61
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 70
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 60
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 68
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 66
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 59
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 72
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 71
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 50
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 62
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 75
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 55
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 7411,
+      "utilization_percent": 64
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1361,
+      "utilization_percent": 15
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1361,
+      "utilization_percent": 1
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "total_mib": 16311,
+      "used_mib": 1361,
+      "utilization_percent": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": 0,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 129.89018599910196,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 1,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 2020.9555230103433,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 2,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1657.534387006308,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 3,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1264.439990001847,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 4,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1169.242634990951,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 5,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1317.3817460046848,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 6,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 860.1533229957568,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 7,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1003.29452000733,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 8,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 879.2059279949171,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 9,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1024.2199019994587,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 10,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1017.1355780039448,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 11,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 855.1390740030911,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 12,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 850.8449059881968,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 13,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 988.1108130066423,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 14,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1190.5737679917365,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 15,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1248.456023997278,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 16,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1033.5281359875808,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 17,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 951.2894710060209,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 18,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 983.9274819969432,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 19,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1016.7877510102699,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 20,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1008.0294890067307,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 21,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 818.5187839990249,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 22,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 917.6646990090376,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 23,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 760.7110919925617,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 24,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 897.4425240012351,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 25,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 757.9053200024646,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 26,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 959.7073510085465,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 27,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 927.8976770001464,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 28,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 833.4519929921953,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 29,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 798.5135950002586,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 30,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1047.9333830007818,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 31,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 772.9230260010809,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 32,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 753.5741580068134,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 33,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1020.1815759937745,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 34,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 779.8554479959421,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 35,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 636.9879779958865,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 36,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 852.5354550074553,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 37,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 636.0609010007465,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 38,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 825.325508005335,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 39,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 915.7428789912956,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 40,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 875.5729440017603,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 41,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 698.2556589937303,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 42,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 841.1807880038396,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 43,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 707.1918259898666,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 44,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 871.6085320047569,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 45,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 779.538061004132,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 46,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 773.4777510049753,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 47,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 684.5557750057196,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 48,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 959.6303319995059,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 49,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 792.7971049939515,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 50,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 594.3595270073274,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 51,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 638.9568470040103,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 52,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 926.5436360001331,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 53,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 810.7866759964963,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 54,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 655.236769001931,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 55,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 720.3742190031335,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 56,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 784.6651139989262,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 57,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 728.8135060080094,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 58,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 843.4616710001137,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 59,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 920.120044000214,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 60,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 919.2124429973774,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 61,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 843.6409139976604,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 62,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1005.7484599965392,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 63,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 963.9779249991989,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 64,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 686.1718939908314,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 65,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 718.2261510024546,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 66,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 847.3501880071126,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 67,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 926.2292420025915,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 68,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 935.3144889901159,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 69,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 957.8174539929023,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 70,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1033.070190998842,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 71,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 946.9892439956311,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 72,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 788.307265000185,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 73,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 893.8715950062033,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 74,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 720.6005499901948,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 75,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 928.3122409979114,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 76,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 729.7588700021151,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 77,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 909.5679330057465,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 78,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 790.6019229994854,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 79,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 959.5477359980578,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 80,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 995.9160040016286,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 81,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 854.5632710010977,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 82,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 805.1364349958021,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 83,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 698.0077990010614,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 84,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 930.1312290044734,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 85,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 815.9711049956968,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 86,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 943.6212169966893,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 87,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 818.716036999831,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 88,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 962.3391920031281,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 89,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 1057.1016619942384,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 90,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1018.4765299927676,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 91,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 949.2236689984566,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 92,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 853.9022009936161,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 93,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 935.6950310029788,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 94,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1007.4155069887638,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 95,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 814.5740440086229,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 96,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1020.7378439954482,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 97,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 777.3345669993432,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 98,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 982.6288090116577,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 99,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 721.8983299972024,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 100,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 803.2817219936987,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 101,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 992.111429994111,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 102,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 868.4556930093095,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 103,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 944.2946409981232,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 104,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 785.4262399923755,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 105,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 891.2986719951732,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 106,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 798.347924996051,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 107,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 947.2166709892917,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 108,
+      "team": "engineering",
+      "hard": true,
+      "answer": "billing",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 970.3868189972127,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 109,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 1041.2126160081243,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 110,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 881.321205990389,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 111,
+      "team": "engineering",
+      "hard": true,
+      "answer": "sales",
+      "correct": false,
+      "invalid": false,
+      "latency_ms": 922.1243880019756,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 112,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 780.5111220077379,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 113,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 831.0137600055896,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 114,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 930.7393269991735,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 115,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 747.8140849998454,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 116,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 866.8722369911848,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 117,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 796.0311339993495,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 118,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 824.2266019951785,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    },
+    {
+      "id": 119,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "correct": true,
+      "invalid": false,
+      "latency_ms": 918.5480140004074,
+      "completion_tokens": 2,
+      "finish_reason": "stop"
+    }
+  ],
+  "server_startup_seconds": 3.003,
+  "warmup": {
+    "answer": "billing",
+    "latency_ms": 7510.365569003625,
+    "completion_tokens": 2,
+    "finish_reason": "stop"
+  },
+  "correct": 98,
+  "accuracy": 0.8166666666666667,
+  "hard_tickets": 20,
+  "hard_correct": 18,
+  "invalid": 0,
+  "median_latency_ms": 877.3894359983387,
+  "mean_latency_ms": 891.6595187996185,
+  "visible_output_tokens_s": 2.2430086348345903,
+  "peak_device_mib": 7445,
+  "peak_additional_device_mib": 6238,
+  "gpu_peak_utilization_percent": 78,
+  "report_path": "/home/thimoty/git/corso-local-models-labs/m2/results/moe-qwen35-35b-a3b/qwen35-35b-a3b-q4km-cache4096.json",
+  "llama_devices": "Available devices:\n  CUDA0: NVIDIA GeForce RTX 5060 Ti (16310 MiB, 15158 MiB free)",
+  "memory_sample_interval_ms": 500,
+  "server_command": [
+    "/home/thimoty/.local/bin/llama-server",
+    "-m",
+    "/home/thimoty/git/corso-local-models-labs/.models/qwen35-35b-a3b-q4km/Qwen_Qwen3.5-35B-A3B-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-cmoe",
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "--alias",
+    "m2-qwen35-moe-cache",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18085",
+    "--moe-cache-mib",
+    "4096"
+  ]
+}
