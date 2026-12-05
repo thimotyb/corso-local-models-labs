@@ -1,4 +1,10 @@
-# M3 — Measure context scaling on your GPU
+# M3 — GPU sizing and measurement labs
+
+These labs follow the M3 chapter of the course: which models fit on this GPU,
+how prompt length changes speed and memory, the BF16 baseline for ticket
+routing, and an optional repeat of that baseline on Runpod.
+
+## Setup
 
 Run from the companion repository with a CUDA-enabled Python environment containing
 PyTorch, Transformers, Accelerate and bitsandbytes. The validated versions are
@@ -13,9 +19,23 @@ pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r m3/requirements.txt
 ```
 
+## Lab · Which models fit on this GPU?
+
+```bash
+python m3/sizing.py
+```
+
+`sizing.py` compares Qwen3.5-0.8B with Qwen3-8B using actual SM count and free
+VRAM, two weight precisions and the BF16 full-attention KV component for 8 users
+at 8192 tokens each. Qwen3.5 also keeps recurrent state in its linear-attention
+layers, so that row is explicitly a cache lower bound. The script downloads
+configuration metadata only, saves resolved revisions and distinguishes guaranteed
+capacity failures from estimates that need runtime headroom and bandwidth measurements.
+
+## Lab · How does prompt length change speed and memory?
+
 ```bash
 python m3/benchmark.py --output m3/results/qwen3.5-context-scaling.json
-python m3/sizing.py
 ```
 
 This uses Qwen3.5-0.8B at a pinned revision. Its hybrid stack has linear-attention
@@ -41,14 +61,7 @@ processes with `--precision int8` and `--precision nf4`. These are bitsandbytes
 quantizations, not GGUF variants. Quality evaluation is a separate required step
 before drawing conclusions about a useful quantization choice.
 
-`sizing.py` compares Qwen3.5-0.8B with Qwen3-8B using actual SM count and free
-VRAM, two weight precisions and the BF16 full-attention KV component for 8 users
-at 8192 tokens each. Qwen3.5 also keeps recurrent state in its linear-attention
-layers, so that row is explicitly a cache lower bound. The script downloads
-configuration metadata only, saves resolved revisions and distinguishes guaranteed
-capacity failures from estimates that need runtime headroom and bandwidth measurements.
-
-## Lab 2 · Run Qwen3.5-0.8B in original BF16 locally
+## Lab · The BF16 baseline for ticket routing
 
 Use the CUDA Python environment above and the CUDA-enabled llama.cpp build
 from [M2](../m2/README.md). Work from the repository root. Point `LLAMA_CPP`
@@ -108,9 +121,9 @@ cd corso-local-models-labs
 
 Follow that module's README for its packages and model selection. Labs that pin conflicting library versions need their documented separate environments. The complete template settings, access instructions, M3 model selector and cleanup steps are in [`runpod-template.md`](runpod-template.md).
 
-## Lab 2 on Runpod
+## Optional lab · Repeat the BF16 baseline on Runpod
 
-Open [01_runpod_lab2.ipynb](01_runpod_lab2.ipynb) for the commented notebook.
+Open [01_runpod_bf16_baseline.ipynb](01_runpod_bf16_baseline.ipynb) for the commented notebook.
 Keep its Python kernel on the laptop. The remote cells run setup and the
 benchmark over SSH on the Pod. The cells show timestamps, transfer progress
 and remote command output as the run proceeds.
@@ -172,7 +185,7 @@ and keeps llama.cpp on loopback inside the Pod.
 ```bash
 GPU_ID="NVIDIA GeForce RTX 4090"  # Replace with the ID you selected.
 python3 scripts/runpodctl.py pod create \
-  --name m3-lab2-bf16 \
+  --name m3-bf16-baseline \
   --template-id runpod-torch-v280 --cloud-type SECURE \
   --gpu-id "$GPU_ID" --gpu-count 1 --min-cuda-version 12.8 \
   --container-disk-in-gb 30 --ports 22/tcp --ssh --wait
@@ -193,7 +206,7 @@ details. Direct SSH over TCP supports the SCP file transfers below.
 
 ### 4. Copy the BF16 model and run the benchmark
 
-On the laptop, use the GGUF from the local Lab 2. Substitute the host, port
+On the laptop, use the GGUF from the local BF16 baseline lab. Substitute the host, port
 and key path from your SSH details. Record the SHA-256 shown before copying.
 
 ```bash
@@ -209,7 +222,7 @@ ssh -i "$POD_KEY" -p "$POD_PORT" "$POD_HOST"
 
 Run the following inside the Pod. Verify that the displayed GGUF hash agrees
 with the laptop before starting the benchmark. The CUDA build uses the same
-llama.cpp source revision as the archived Lab 2 report. The Hugging Face
+llama.cpp source revision as the archived BF16 baseline report. The Hugging Face
 download populates the pinned tokenizer cache used to render the prompts.
 
 ```bash

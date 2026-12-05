@@ -113,7 +113,7 @@ def run(cache_mib, gguf, executable, tickets, dataset_bytes, output, port):
         raise RuntimeError(f"Port {port} is already occupied by another service")
 
     report = {
-        "experiment": "M2 Lab 1.8 CUDA expert cache",
+        "experiment": "M2 optional lab: CUDA expert cache",
         "status": "running",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "model": "Qwen/Qwen3.5-35B-A3B",
