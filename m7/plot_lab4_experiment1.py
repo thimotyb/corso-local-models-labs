@@ -1,4 +1,4 @@
-"""Draw the sweet-spot detail for M7 Lab 4, experiment 1.
+"""Draw the sweet-spot detail for the M7 quantization lab, experiment 1.
 
 The chart reads the saved BF16, Q8_0 and Q6_K reports. It does not rerun
 inference: the plotted accuracy, VRAM and latency come directly from those

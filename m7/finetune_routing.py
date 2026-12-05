@@ -234,7 +234,7 @@ def measure(args, merged):
 
             @torch.inference_mode()
             def answer(prompt):
-                # Match M4.3: time tokenization, greedy generation and decoding
+                # Match the M4 memory comparison: time tokenization, greedy generation and decoding
                 # of the full reply, with the same 16-token limit.
                 ids = tokenizer.encode(prompt, add_special_tokens=False)
                 inputs = torch.tensor([ids], device='cuda')

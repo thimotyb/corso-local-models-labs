@@ -1,6 +1,6 @@
 # M7 — Supervised fine-tuning of Qwen3.5-0.8B
 
-## Main lab · BF16 LoRA with PEFT and Unsloth
+## Lab · Fine-tune the reference with PEFT and Unsloth
 
 Open [02_qwen35_bf16_lora.ipynb](02_qwen35_bf16_lora.ipynb) in VS Code or
 Jupyter. This lab uses the pinned **Qwen3.5-0.8B BF16** text checkpoint from
@@ -30,10 +30,10 @@ Qwen3.5 checkpoint must already be in the local Hugging Face cache.
 - **Measure after merge.** Benchmark all 120 use case tickets with the M4 route
   instructions, the two fixed examples, greedy decoding and the same output
   limit. The serving subprocess uses the same Transformers decoder and GPU
-  memory sampling as M4.3. Merge before measuring, so merging allocations are
+  memory sampling as the M4 memory comparison. Merge before measuring, so merging allocations are
   outside the serving window. Keep training VRAM and inference VRAM separate.
 - **Compare.** The notebook checks the prompt and evaluation hashes against
-  M4.3 and plots the BF16 and quantized references, the M6 distilled student
+  the M4 memory comparison and plots the BF16 and quantized references, the M6 distilled student
   with Qwen soft targets, and both M7 fine-tuned variants.
 
 The same [training and serving script](finetune_routing.py) also runs from
@@ -46,13 +46,13 @@ python m7/finetune_routing.py train --backend peft --run m7/results/unsloth-loca
 python m7/finetune_routing.py measure --backend peft --run m7/results/unsloth-local/my-peft
 ```
 
-## Fine-tune the distilled student from M6
+## Lab · Fine-tune the distilled student
 
 The original M6 experiment saved metrics and discarded its temporary
 checkpoint. Regenerate the point-6 Qwen3-0.6B BF16 student with the same
 Qwen3.5 soft targets and measure it before fine-tuning. Apply the same
 24-step supervised LoRA recipe as the direct PEFT experiment, then measure
-the merged student on the original use case tickets.
+the merged student on the original 120 tickets.
 
 ```bash
 python m6/benchmark_distiller.py --setup qwen-soft \
@@ -69,7 +69,7 @@ labels. The 120 evaluation tickets remain held out from both training stages.
 Use the reproduction report as the paired baseline. Point 6 in the figure
 keeps the original reported M6 measurement.
 
-## Explore the workflow in Unsloth Studio
+## Optional lab · Explore the workflow in Unsloth Studio
 
 1. Open **Addestra** (**Train**) and **Run settings**. Select
    **Qwen/Qwen3.5-0.8B** and **LoRA in 16-bit / BF16**. Check the actual
@@ -173,7 +173,7 @@ not use the local computer's GPU.
 
 ### 3. Run the M7 exercise
 
-Follow the [Studio walkthrough above](#explore-the-workflow-in-unsloth-studio):
+Follow the [Studio walkthrough above](#optional-lab--explore-the-workflow-in-unsloth-studio):
 select `Qwen/Qwen3.5-0.8B`, choose 16-bit/BF16 LoRA, upload
 [`studio/train.jsonl`](studio/train.jsonl) and, when supported,
 [`studio/validation.jsonl`](studio/validation.jsonl). Match the rank, alpha,
@@ -233,10 +233,12 @@ python m7/train.py --steps 60 --output m7/results/my-queue-codes
 python m7/prompt_baseline.py --run m7/results/my-queue-codes
 ```
 
-## Lab 4 experiment 1 · Quantize the distilled student
+## Lab · Quantize the distilled student in llama.cpp
+
+### Experiment 1 · Quantize the distilled student
 
 Use the exported student in `.models/m6-point6-bf16` from the
-[distillation instructions](#fine-tune-the-distilled-student-from-m6).
+[distillation instructions](#lab--fine-tune-the-distilled-student).
 Create one BF16 GGUF and quantize both compressed variants directly from it.
 The converter needs the dependencies described in the
 [llama.cpp model conversion guide](https://github.com/ggml-org/llama.cpp/tree/master/examples/model-conversion).
@@ -267,9 +269,9 @@ The [saved reports](results/lab4-experiment-1/) contain every prediction,
 duration and memory summary plus hashes of the prompts and model files.
 Compare the quantized variants with the BF16 **llama.cpp** row.
 
-## Lab 4 experiment 2 · Quantize the distilled student with LoRA
+### Experiment 2 · Quantize the distilled student with LoRA
 
-Use the direct PEFT adapter from [point 10](#fine-tune-the-distilled-student-from-m6).
+Use the direct PEFT adapter from [point 10](#lab--fine-tune-the-distilled-student).
 Merge it into the exact BF16 distilled student used for training, then convert
 the merged checkpoint to a single BF16 GGUF. Produce Q8_0 and Q6_K directly
 from that GGUF and benchmark all three formats with the experiment 1 settings.
