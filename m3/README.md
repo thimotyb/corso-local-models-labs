@@ -105,6 +105,33 @@ NF4, so it can attribute differences to the weight format. The M3 llama.cpp
 serving timing is a separate measurement and should not be compared directly
 with the Transformers timings.
 
+### Optional check · Does the runtime matter?
+
+The same BF16 weights can run in Ollama and llama.cpp. Ollama 0.40.17 cannot
+load the GGUF converted above (its bundled llama.cpp expects an older tensor
+layout for Qwen3.5), so both runtimes load the text weights of Ollama's
+`qwen3.5:0.8b-bf16`. Start the Ollama service with no model loaded, then:
+
+```bash
+ollama pull qwen3.5:0.8b-bf16
+# The first FROM line of the Modelfile is the text-weight blob.
+BLOB="$(ollama show --modelfile qwen3.5:0.8b-bf16 | awk '/^FROM/ {print $2; exit}')"
+GGUF=".models/qwen3.5-0.8b-ollama/qwen3.5-0.8b-bf16-ollama.gguf"
+mkdir -p "$(dirname "$GGUF")" && cp "$BLOB" "$GGUF"
+MODEL="--model-id Qwen/Qwen3.5-0.8B --model-revision 2fc06364715b967f1860aea9cf38778875588b17"
+python m4/routing_memory.py --setup ollama-bf16 --gguf "$GGUF" $MODEL \
+  --output m3/results/qwen3.5-0.8b-serving/runtime-check/my-ollama-bf16.json
+python m4/routing_memory.py --setup llama-bf16 --gguf "$GGUF" $MODEL \
+  --llama-server "$(command -v llama-server)" \
+  --output m3/results/qwen3.5-0.8b-serving/runtime-check/my-llama-bf16.json
+```
+
+Both reports record the same `gguf_sha256` and `prompt_sha256`, so the runtime
+is the only changed factor. On the RTX 5060 Ti the two runtimes gave the same
+answer on all 120 tickets (89 correct, 19/20 hard, 3 invalid) and differed by
+about 1 ms of median latency and 1 MiB of peak VRAM: see
+[`runtime-check/`](results/qwen3.5-0.8b-serving/runtime-check/).
+
 ## RunPod template for the course GPU labs
 
 The RunPod account now has a reusable **Corso Local Models GPU Lab** template (ID `8zyqost295`). It starts the pinned CUDA image used by the M3 experiment, which includes the CUDA-built `llama.cpp` server, JupyterLab, Python, PyTorch, the Hugging Face CLI and supporting tools. Its persistent `/workspace` volume keeps model files and reports when the Pod is stopped.

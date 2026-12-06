@@ -1,16 +1,19 @@
 """Measure routing correctness, device VRAM and latency per configuration."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import statistics
 import subprocess
-from tempfile import TemporaryFile
+from tempfile import TemporaryDirectory, TemporaryFile
 import time
 from urllib.request import Request, urlopen
 from urllib.error import URLError
+from uuid import uuid4
 
 import torch
 from huggingface_hub import snapshot_download
@@ -32,6 +35,76 @@ def api(url, path, payload=None):
     headers = {'Content-Type': 'application/json'}
     with urlopen(Request(url + path, data=body, headers=headers), timeout=120) as response:
         return json.load(response)
+
+
+def gguf_tokenizer(model_id, revision):
+    # Resolve only lightweight tokenizer/config files online. A partial GGUF
+    # tokenizer snapshot is intentional; downloading the source checkpoint
+    # weights would duplicate them without helping the GGUF runtimes.
+    snapshot = snapshot_download(
+        model_id, revision=revision,
+        allow_patterns=['*.json', '*.model', '*.tiktoken', '*.txt'],
+    )
+    return AutoTokenizer.from_pretrained(snapshot)
+
+
+@contextmanager
+def ollama_model(host, gguf):
+    # Import the same GGUF file that llama.cpp loads through a temporary
+    # Modelfile, so the weights are byte-identical in both runtimes.
+    # Require an unloaded server so another model does not affect the VRAM peak.
+    url = f'http://{host}'
+    if api(url, '/api/ps')['models']:
+        raise RuntimeError('Use an Ollama server with no loaded models')
+    alias = f'm4-routing-{uuid4().hex[:8]}'
+    env = dict(os.environ, OLLAMA_HOST=host)
+
+    def cli(*args):
+        subprocess.run(['ollama', *args], env=env, check=True, capture_output=True, timeout=300)
+
+    with TemporaryDirectory(prefix='m4-routing-') as folder:
+        modelfile = Path(folder) / 'Modelfile'
+        modelfile.write_text(f'FROM "{gguf}"\nPARAMETER num_ctx {CONTEXT_TOKENS}\n',
+                             encoding='utf-8')
+        cli('create', alias, '-f', str(modelfile))
+        try:
+            yield url, alias
+        finally:
+            # Release VRAM and delete the lab alias after sampling its requests.
+            try:
+                cli('stop', alias)
+            finally:
+                cli('rm', alias)
+
+
+def run_ollama(host, gguf, tickets, model_id=MODEL, revision=REVISION):
+    # Same prompts, context, greedy settings and output limit as llama.cpp.
+    tokenizer = gguf_tokenizer(model_id, revision)
+    with ollama_model(host, gguf) as (url, alias):
+
+        def answer(prompt):
+            # raw=True sends the already formatted chat prompt unchanged,
+            # without applying Ollama's own template a second time.
+            response = api(url, '/api/generate', {
+                'model': alias, 'prompt': prompt, 'raw': True, 'stream': False,
+                'keep_alive': '5m',
+                'options': {'temperature': 0, 'seed': 42, 'num_ctx': CONTEXT_TOKENS,
+                            'num_predict': MAX_NEW_TOKENS, 'num_gpu': 99},
+            })
+            return response['response']
+
+        def check_placement():
+            # After the warm-up has loaded the model, require full GPU placement.
+            models = api(url, '/api/ps')['models']
+            item = next(model for model in models if model['name'].split(':')[0] == alias)
+            if item['size_vram'] != item['size']:
+                raise RuntimeError('Expected full GPU placement for the GGUF model')
+
+        rows, prompt_sha256 = run_tickets(tickets, tokenizer, answer, check_placement)
+        version = api(url, '/api/version')['version']
+    with gguf.open('rb') as file:
+        gguf_sha256 = hashlib.file_digest(file, 'sha256').hexdigest()
+    return rows, prompt_sha256, dict(ollama_version=version, gguf_sha256=gguf_sha256)
 
 
 def run_tickets(tickets, tokenizer, answer, after_warmup=None):
@@ -62,14 +135,7 @@ def run_llama(executable, port, gguf, tickets, model_id=MODEL, revision=REVISION
               require_full_offload=True):
     # Render prompts with the selected model's tokenizer and start a dedicated
     # one-slot server. The caller chooses whether partial GPU offload is valid.
-    # Resolve only lightweight tokenizer/config files online. A partial GGUF
-    # tokenizer snapshot is intentional; downloading the source checkpoint
-    # weights would duplicate tens of gigabytes without helping llama.cpp.
-    snapshot = snapshot_download(
-        model_id, revision=revision,
-        allow_patterns=['*.json', '*.model', '*.tiktoken', '*.txt'],
-    )
-    tokenizer = AutoTokenizer.from_pretrained(snapshot)
+    tokenizer = gguf_tokenizer(model_id, revision)
     url = f'http://127.0.0.1:{port}'
     try:
         api(url, '/health')
@@ -147,9 +213,12 @@ def run_transformers(precision, tickets):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--setup', choices=['bf16', 'int8', 'nf4', 'llama-bf16', 'llama-gguf'], required=True)
+    parser.add_argument('--setup', choices=['bf16', 'int8', 'nf4', 'llama-bf16', 'llama-gguf', 'ollama-bf16'],
+                        required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--gguf', type=Path)
+    parser.add_argument('--ollama-host', default='127.0.0.1:11434',
+                        help='host:port of the local Ollama server')
     parser.add_argument('--llama-server', type=Path, help='path to the CUDA llama-server executable')
     parser.add_argument('--llama-port', type=int, default=18083)
     parser.add_argument('--model-id', default=MODEL,
@@ -160,8 +229,9 @@ def main():
                         help='allow local comparison runs to keep model layers in system RAM')
     args = parser.parse_args()
     use_llama = args.setup in ('llama-bf16', 'llama-gguf')
-    if use_llama and (not args.gguf or not args.gguf.is_file()):
-        parser.error('--gguf must point to the BF16 file for llama.cpp')
+    use_ollama = args.setup == 'ollama-bf16'
+    if (use_llama or use_ollama) and (not args.gguf or not args.gguf.is_file()):
+        parser.error('--gguf must point to the GGUF file for the selected runtime')
     if use_llama and (not args.llama_server or not args.llama_server.is_file()):
         parser.error('--llama-server must point to the server executable')
 
@@ -179,7 +249,10 @@ def main():
     with TemporaryFile(mode='w+') as log:
         sampler = subprocess.Popen([*GPU_MEMORY, f'--loop-ms={SAMPLE_MS}'], stdout=log)
         try:
-            if use_llama:
+            if use_ollama:
+                rows, prompt_sha256, extra = run_ollama(args.ollama_host, args.gguf.resolve(), tickets,
+                                                        model_id=args.model_id, revision=args.model_revision)
+            elif use_llama:
                 rows, prompt_sha256, extra = run_llama(args.llama_server.resolve(), args.llama_port,
                                                       args.gguf.resolve(), tickets,
                                                       model_id=args.model_id, revision=args.model_revision,
@@ -202,8 +275,8 @@ def main():
     request_seconds = sum(row['latency_ms'] for row in rows) / 1000
     report = dict(
         setup=args.setup,
-        model=args.model_id if use_llama else MODEL,
-        revision=args.model_revision if use_llama else REVISION,
+        model=args.model_id if use_llama or use_ollama else MODEL,
+        revision=args.model_revision if use_llama or use_ollama else REVISION,
         dataset=DATASET.as_posix(),
         dataset_sha256=hashlib.sha256(source).hexdigest(), prompt_sha256=prompt_sha256,
         gpu=subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=name',
