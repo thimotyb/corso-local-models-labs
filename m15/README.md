@@ -57,6 +57,41 @@ Results are stored in `results/<label>.json`, one row per ticket, so any analysi
 
 The `gemma-12b` file comes from an earlier run on a different (GPU) machine and covers 49 tickets; see `runs/environment.json`.
 
+## Sweet-spot lab: the judges next to the Qwen routers (GPU machine)
+
+`routing_sweetspot.py` measures the **team** question only, as the Qwen models of M3-M7 do, and records correct labels, median latency per ticket and additional peak device VRAM (sampled every 50 ms, as `m4/routing_memory.py`). `data/tickets_it.jsonl` is the Italian translation of the same 120 tickets (same labels and ids), built by `data/translate_it.py`.
+
+```bash
+cd m15
+# OpenDecider-nano on the GPU, FP32 (evaluated precision) and BF16
+python routing_sweetspot.py --backend opendecider --lang en --output results/routing/opendecider-en.json
+python routing_sweetspot.py --backend opendecider --dtype bfloat16 --lang en --output results/routing/opendecider-en-bf16.json
+# XGBoost on the CPU: use the CPU-only build in its own environment, because
+# the default build opens a ~128 MiB CUDA context even with device='cpu'
+python -m venv ../.venv-m15-cpu && ../.venv-m15-cpu/bin/pip install xgboost-cpu scikit-learn numpy python-dotenv
+../.venv-m15-cpu/bin/python routing_sweetspot.py --backend xgboost --lang en --output results/routing/xgboost-en.json
+# XGBoost on the GPU (default build)
+python routing_sweetspot.py --backend xgboost --xgb-device cuda --lang en --output results/routing/xgboost-en-cuda.json
+# Italian tickets
+python routing_sweetspot.py --backend opendecider --dtype bfloat16 --lang it --output results/routing/opendecider-it-bf16.json
+python routing_sweetspot.py --backend opendecider --dtype bfloat16 --lang it --question-lang it --output results/routing/opendecider-it-bf16-question-it.json
+../.venv-m15-cpu/bin/python routing_sweetspot.py --backend xgboost --lang it --output results/routing/xgboost-it.json
+../.venv-m15-cpu/bin/python routing_sweetspot.py --backend xgboost --lang it --train-lang en --output results/routing/xgboost-it-trained-en.json
+cd .. && python m4/routing_memory.py --setup bf16 --dataset m15/data/tickets_it.jsonl --output m15/results/routing/qwen35-bf16-it.json
+```
+
+Reference results on the RTX 5060 Ti (team question, 120 tickets):
+
+| Configuration | English | Italian | Median latency | Extra VRAM |
+| --- | --- | --- | --- | --- |
+| Qwen3.5-0.8B BF16, Transformers (M4 reference) | 88 (19/20 hard) | 84 (16/20) | 152 ms | 1,665 MiB |
+| OpenDecider-nano BF16, GPU | 112 (20/20) | 76 (13/20); 80 with the question in Italian | 20 ms | 1,016 MiB |
+| OpenDecider-nano FP32, GPU | 111 (19/20) | 76 (13/20) | 18 ms | 1,786 MiB |
+| XGBoost on TF-IDF, CPU, 5 folds | 103 (5/20) | 102 (7/20); 38 if trained on English | 0.45 ms | 0 MiB |
+| XGBoost on TF-IDF, GPU, 5 folds | 105 (6/20) | – | 1.94 ms | 220 MiB |
+
+The course draws these points on the sweet-spot chart of M7 (M15, section 7.3).
+
 ## Metrics
 
 - **Accuracy**: share of correct top answers.

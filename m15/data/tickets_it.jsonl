@@ -1,0 +1,120 @@
+{"text": "La fattura 5441 riporta un importo sbagliato. Per favore, sistematelo e basta. Questo blocca il nostro lancio di domani mattina.", "team": "billing", "urgent": true, "refund": false, "id": 0}
+{"text": "Da stamattina l'API va in timeout. Non voglio un rimborso, voglio solo che il problema venga risolto.", "team": "engineering", "urgent": false, "refund": false, "id": 1}
+{"text": "Che differenza c’è tra i piani Pro e Team? Per favore, sistematelo e basta. Fate con calma.", "team": "sales", "urgent": false, "refund": false, "id": 2}
+{"text": "La fattura 3638 riporta un importo sbagliato. Per favore, sistematelo e basta. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": false, "id": 3}
+{"text": "Da stamattina l'API va in timeout. Per favore, rimborsatemi l'importo. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": true, "id": 4}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Rispondete entro poche ore, per favore: stasera parto.", "team": "sales", "urgent": true, "refund": false, "id": 5}
+{"text": "La quota dell'abbonamento è stata addebitata dopo la disdetta. Per favore, rimborsatemi l'importo.", "team": "billing", "urgent": false, "refund": true, "id": 6}
+{"text": "Non riesco ad accedere e l'email di reimpostazione non arriva mai. Rivoglio i miei soldi. Fate con calma.", "team": "engineering", "urgent": false, "refund": true, "id": 7}
+{"text": "Vorrei un preventivo per 200 postazioni. Per favore, sistematelo e basta. Nessuna fretta, quando avete tempo.", "team": "sales", "urgent": false, "refund": false, "id": 8}
+{"text": "Mi è stato addebitato due volte l'ordine 9614. Questo blocca il nostro lancio di domani mattina.", "team": "billing", "urgent": true, "refund": false, "id": 9}
+{"text": "Non riesco ad accedere e l'email di reimpostazione non arriva mai. Per favore, sistematelo e basta. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 10}
+{"text": "Vorrei un preventivo per 200 postazioni. Non voglio un rimborso, voglio solo che il problema venga risolto. Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 11}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Questo blocca il nostro lancio di domani mattina.", "team": "billing", "urgent": true, "refund": false, "id": 12}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 7646. Non voglio un rimborso, voglio solo che il problema venga risolto. Nessuna fretta, quando avete tempo.", "team": "engineering", "urgent": false, "refund": false, "id": 13}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Per favore, sistematelo e basta. Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 14}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Per favore, rimborsatemi l'importo.", "team": "billing", "urgent": false, "refund": true, "id": 15}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 1005. Chiedo il rimborso completo. Rispondete entro poche ore, per favore: stasera parto.", "team": "engineering", "urgent": true, "refund": true, "id": 16}
+{"text": "Vogliamo passare a un piano superiore entro la fine del mese. Mi serve una soluzione oggi stesso.", "team": "sales", "urgent": true, "refund": false, "id": 17}
+{"text": "Mi è stato addebitato due volte l'ordine 4768. Per favore, sistematelo e basta.", "team": "billing", "urgent": false, "refund": false, "id": 18}
+{"text": "Da stamattina l'API va in timeout. Chiedo il rimborso completo. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": true, "id": 19}
+{"text": "Che differenza c’è tra i piani Pro e Team? Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 20}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Chiedo il rimborso completo. Questo blocca il nostro lancio di domani mattina.", "team": "billing", "urgent": true, "refund": true, "id": 21}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 5051. Non voglio un rimborso, voglio solo che il problema venga risolto. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 22}
+{"text": "Vorrei un preventivo per 200 postazioni. Per favore, rimborsatemi l'importo. Nessuna fretta, quando avete tempo.", "team": "sales", "urgent": false, "refund": true, "id": 23}
+{"text": "La quota dell'abbonamento è stata addebitata dopo la disdetta. Rivoglio i miei soldi. Da parte mia non ci sono scadenze.", "team": "billing", "urgent": false, "refund": true, "id": 24}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 5207. Chiedo il rimborso completo. Fate con calma.", "team": "engineering", "urgent": false, "refund": true, "id": 25}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Da parte mia non ci sono scadenze.", "team": "sales", "urgent": false, "refund": false, "id": 26}
+{"text": "Mi è stato addebitato due volte l'ordine 4637. Chiedo il rimborso completo. Fate con calma.", "team": "billing", "urgent": false, "refund": true, "id": 27}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 7660. Non voglio un rimborso, voglio solo che il problema venga risolto. Fate con calma.", "team": "engineering", "urgent": false, "refund": false, "id": 28}
+{"text": "Vorrei un preventivo per 200 postazioni.", "team": "sales", "urgent": false, "refund": false, "id": 29}
+{"text": "Mi è stato addebitato due volte l'ordine 7985. Nessuna fretta, quando avete tempo.", "team": "billing", "urgent": false, "refund": false, "id": 30}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 1000. Per favore, sistematelo e basta. Nessuna fretta, quando avete tempo.", "team": "engineering", "urgent": false, "refund": false, "id": 31}
+{"text": "Che differenza c’è tra i piani Pro e Team? Non voglio un rimborso, voglio solo che il problema venga risolto. Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 32}
+{"text": "Mi è stato addebitato due volte l'ordine 5854. Per favore, rimborsatemi l'importo. Fate con calma.", "team": "billing", "urgent": false, "refund": true, "id": 33}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 9984. Rispondete entro poche ore, per favore: stasera parto.", "team": "engineering", "urgent": true, "refund": false, "id": 34}
+{"text": "Vorrei un preventivo per 200 postazioni. Non voglio un rimborso, voglio solo che il problema venga risolto.", "team": "sales", "urgent": false, "refund": false, "id": 35}
+{"text": "La quota dell'abbonamento è stata addebitata dopo la disdetta. Rivoglio i miei soldi. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": true, "id": 36}
+{"text": "Da stamattina l'API va in timeout. Non voglio un rimborso, voglio solo che il problema venga risolto. Mi serve una soluzione oggi stesso.", "team": "engineering", "urgent": true, "refund": false, "id": 37}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Chiedo il rimborso completo.", "team": "sales", "urgent": false, "refund": true, "id": 38}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Per favore, rimborsatemi l'importo.", "team": "billing", "urgent": false, "refund": true, "id": 39}
+{"text": "Non riesco ad accedere e l'email di reimpostazione non arriva mai. Per favore, rimborsatemi l'importo. Da parte mia non ci sono scadenze.", "team": "engineering", "urgent": false, "refund": true, "id": 40}
+{"text": "Vorrei un preventivo per 200 postazioni.", "team": "sales", "urgent": false, "refund": false, "id": 41}
+{"text": "Mi è stato addebitato due volte l'ordine 4107. Per favore, sistematelo e basta.", "team": "billing", "urgent": false, "refund": false, "id": 42}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 2218. Rispondete entro poche ore, per favore: stasera parto.", "team": "engineering", "urgent": true, "refund": false, "id": 43}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Per favore, sistematelo e basta. Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 44}
+{"text": "La quota dell'abbonamento è stata addebitata dopo la disdetta. Per favore, sistematelo e basta. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": false, "id": 45}
+{"text": "L'app mobile si blocca quando apro il carrello. Non voglio un rimborso, voglio solo che il problema venga risolto. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 46}
+{"text": "Vorrei un preventivo per 200 postazioni. Non voglio un rimborso, voglio solo che il problema venga risolto. Fate con calma.", "team": "sales", "urgent": false, "refund": false, "id": 47}
+{"text": "La fattura 3152 riporta un importo sbagliato. Per favore, rimborsatemi l'importo. Da parte mia non ci sono scadenze.", "team": "billing", "urgent": false, "refund": true, "id": 48}
+{"text": "L'app mobile si blocca quando apro il carrello. Rivoglio i miei soldi.", "team": "engineering", "urgent": false, "refund": true, "id": 49}
+{"text": "Vogliamo passare a un piano superiore entro la fine del mese. Per favore, sistematelo e basta. Da parte mia non ci sono scadenze.", "team": "sales", "urgent": false, "refund": false, "id": 50}
+{"text": "La quota dell'abbonamento è stata addebitata dopo la disdetta. Non voglio un rimborso, voglio solo che il problema venga risolto. Nessuna fretta, quando avete tempo.", "team": "billing", "urgent": false, "refund": false, "id": 51}
+{"text": "Da stamattina l'API va in timeout. Rivoglio i miei soldi. Mi serve una soluzione oggi stesso.", "team": "engineering", "urgent": true, "refund": true, "id": 52}
+{"text": "Che differenza c’è tra i piani Pro e Team? Per favore, sistematelo e basta.", "team": "sales", "urgent": false, "refund": false, "id": 53}
+{"text": "Mi è stato addebitato due volte l'ordine 8183. Chiedo il rimborso completo. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": true, "id": 54}
+{"text": "L'app mobile si blocca quando apro il carrello.", "team": "engineering", "urgent": false, "refund": false, "id": 55}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Da parte mia non ci sono scadenze.", "team": "sales", "urgent": false, "refund": false, "id": 56}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Rispondete entro poche ore, per favore: stasera parto.", "team": "billing", "urgent": true, "refund": false, "id": 57}
+{"text": "L'app mobile si blocca quando apro il carrello. Da parte mia non ci sono scadenze.", "team": "engineering", "urgent": false, "refund": false, "id": 58}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Rispondete entro poche ore, per favore: stasera parto.", "team": "sales", "urgent": true, "refund": false, "id": 59}
+{"text": "La quota dell'abbonamento è stata addebitata dopo la disdetta. Per favore, sistematelo e basta. Fate con calma.", "team": "billing", "urgent": false, "refund": false, "id": 60}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 6807. Per favore, rimborsatemi l'importo. Rispondete entro poche ore, per favore: stasera parto.", "team": "engineering", "urgent": true, "refund": true, "id": 61}
+{"text": "Vorrei un preventivo per 200 postazioni. Rivoglio i miei soldi. Mi serve una soluzione oggi stesso.", "team": "sales", "urgent": true, "refund": true, "id": 62}
+{"text": "La fattura 5607 riporta un importo sbagliato. Rivoglio i miei soldi. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": true, "id": 63}
+{"text": "Non riesco ad accedere e l'email di reimpostazione non arriva mai. Non voglio un rimborso, voglio solo che il problema venga risolto. Mi serve una soluzione oggi stesso.", "team": "engineering", "urgent": true, "refund": false, "id": 64}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Non voglio un rimborso, voglio solo che il problema venga risolto. Fate con calma.", "team": "sales", "urgent": false, "refund": false, "id": 65}
+{"text": "La fattura 3785 riporta un importo sbagliato. Fate con calma.", "team": "billing", "urgent": false, "refund": false, "id": 66}
+{"text": "L'app mobile si blocca quando apro il carrello. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 67}
+{"text": "Vorrei un preventivo per 200 postazioni. Per favore, sistematelo e basta. Mi serve una soluzione oggi stesso.", "team": "sales", "urgent": true, "refund": false, "id": 68}
+{"text": "La fattura 6462 riporta un importo sbagliato. Da parte mia non ci sono scadenze.", "team": "billing", "urgent": false, "refund": false, "id": 69}
+{"text": "L'app mobile si blocca quando apro il carrello. Chiedo il rimborso completo. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": true, "id": 70}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Nessuna fretta, quando avete tempo.", "team": "sales", "urgent": false, "refund": false, "id": 71}
+{"text": "La fattura 5263 riporta un importo sbagliato. Per favore, rimborsatemi l'importo. Rispondete entro poche ore, per favore: stasera parto.", "team": "billing", "urgent": true, "refund": true, "id": 72}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 9088. Non voglio un rimborso, voglio solo che il problema venga risolto. Nessuna fretta, quando avete tempo.", "team": "engineering", "urgent": false, "refund": false, "id": 73}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Per favore, sistematelo e basta. Rispondete entro poche ore, per favore: stasera parto.", "team": "sales", "urgent": true, "refund": false, "id": 74}
+{"text": "Mi è stato addebitato due volte l'ordine 6621. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": false, "id": 75}
+{"text": "Da stamattina l'API va in timeout. Rivoglio i miei soldi. Rispondete entro poche ore, per favore: stasera parto.", "team": "engineering", "urgent": true, "refund": true, "id": 76}
+{"text": "Offrite uno sconto per le organizzazioni non profit? Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 77}
+{"text": "La fattura 9520 riporta un importo sbagliato. Non voglio un rimborso, voglio solo che il problema venga risolto. Questo blocca il nostro lancio di domani mattina.", "team": "billing", "urgent": true, "refund": false, "id": 78}
+{"text": "Da stamattina l'API va in timeout. Chiedo il rimborso completo.", "team": "engineering", "urgent": false, "refund": true, "id": 79}
+{"text": "Vogliamo passare a un piano superiore entro la fine del mese. Nessuna fretta, quando avete tempo.", "team": "sales", "urgent": false, "refund": false, "id": 80}
+{"text": "Mi è stato addebitato due volte l'ordine 9094. Non voglio un rimborso, voglio solo che il problema venga risolto. Rispondete entro poche ore, per favore: stasera parto.", "team": "billing", "urgent": true, "refund": false, "id": 81}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 1891. Per favore, rimborsatemi l'importo. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": true, "id": 82}
+{"text": "Che differenza c’è tra i piani Pro e Team?", "team": "sales", "urgent": false, "refund": false, "id": 83}
+{"text": "Mi è stato addebitato due volte l'ordine 6375. Rivoglio i miei soldi. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": true, "id": 84}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 2748. Chiedo il rimborso completo. Nessuna fretta, quando avete tempo.", "team": "engineering", "urgent": false, "refund": true, "id": 85}
+{"text": "Che differenza c’è tra i piani Pro e Team? Nessuna fretta, quando avete tempo.", "team": "sales", "urgent": false, "refund": false, "id": 86}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Rispondete entro poche ore, per favore: stasera parto.", "team": "billing", "urgent": true, "refund": false, "id": 87}
+{"text": "La pagina di checkout restituisce un errore 500 sull'ordine 1415. Per favore, rimborsatemi l'importo.", "team": "engineering", "urgent": false, "refund": true, "id": 88}
+{"text": "Che differenza c’è tra i piani Pro e Team? Per favore, sistematelo e basta. Questo blocca il nostro lancio di domani mattina.", "team": "sales", "urgent": true, "refund": false, "id": 89}
+{"text": "La fattura 8656 riporta un importo sbagliato. Per favore, sistematelo e basta. Mi serve una soluzione oggi stesso.", "team": "billing", "urgent": true, "refund": false, "id": 90}
+{"text": "Non riesco ad accedere e l'email di reimpostazione non arriva mai. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 91}
+{"text": "Che differenza c’è tra i piani Pro e Team? Fate con calma.", "team": "sales", "urgent": false, "refund": false, "id": 92}
+{"text": "Mi è stato addebitato due volte l'ordine 7380. Rivoglio i miei soldi.", "team": "billing", "urgent": false, "refund": true, "id": 93}
+{"text": "Non riesco ad accedere e l'email di reimpostazione non arriva mai. Per favore, sistematelo e basta. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 94}
+{"text": "Vorrei un preventivo per 200 postazioni.", "team": "sales", "urgent": false, "refund": false, "id": 95}
+{"text": "Mi è stato addebitato due volte l'ordine 9971. Nessuna fretta, quando avete tempo.", "team": "billing", "urgent": false, "refund": false, "id": 96}
+{"text": "L'app mobile si blocca quando apro il carrello. Non voglio un rimborso, voglio solo che il problema venga risolto. Questo blocca il nostro lancio di domani mattina.", "team": "engineering", "urgent": true, "refund": false, "id": 97}
+{"text": "Vogliamo passare a un piano superiore entro la fine del mese. Nessuna fretta, quando avete tempo.", "team": "sales", "urgent": false, "refund": false, "id": 98}
+{"text": "Sull'estratto conto compare un pagamento di 49 EUR che non riconosco. Questo blocca il nostro lancio di domani mattina.", "team": "billing", "urgent": true, "refund": false, "id": 99}
+{"text": "Non voglio un rimborso, voglio una spiegazione del doppio addebito sull’ordine 5521. Va bene la settimana prossima.", "team": "billing", "urgent": false, "refund": false, "hard": true, "id": 100}
+{"text": "Il rimborso che mi avevate promesso il mese scorso non è ancora arrivato, e domani la banca mi chiude il conto.", "team": "billing", "urgent": true, "refund": true, "hard": true, "id": 101}
+{"text": "Il nostro checkout è fermo in questo momento e perdiamo vendite ogni minuto.", "team": "engineering", "urgent": true, "refund": false, "hard": true, "id": 102}
+{"text": "I vostri tecnici potrebbero dare un’occhiata alla dashboard lenta quando hanno un momento? Non serve nessun rimborso.", "team": "engineering", "urgent": false, "refund": false, "hard": true, "id": 103}
+{"text": "Ci avete fatto pagare troppo, per favore riaccreditate la differenza sulla nostra carta.", "team": "billing", "urgent": false, "refund": true, "hard": true, "id": 104}
+{"text": "Ci serve un preventivo per 50 postazioni; il consiglio di amministrazione vota oggi pomeriggio.", "team": "sales", "urgent": true, "refund": false, "hard": true, "id": 105}
+{"text": "Richiesta di upgrade: vorremmo il piano Team dal prossimo trimestre.", "team": "sales", "urgent": false, "refund": false, "hard": true, "id": 106}
+{"text": "Grazie per l’ottimo servizio! Volevo solo avere conferma che la fattura di marzo risulta pagata.", "team": "billing", "urgent": false, "refund": false, "hard": true, "id": 107}
+{"text": "L’app si blocca al momento del pagamento. Voglio annullare l’ordine e riavere i miei soldi, subito.", "team": "engineering", "urgent": true, "refund": true, "hard": true, "id": 108}
+{"text": "Importo sbagliato sulla fattura 88, il mio commercialista ha bisogno di quella corretta entro stasera.", "team": "billing", "urgent": true, "refund": false, "hard": true, "id": 109}
+{"text": "Vorrei restituire il prodotto e ottenere un rimborso; non c’è fretta.", "team": "billing", "urgent": false, "refund": true, "hard": true, "id": 110}
+{"text": "La chiave API ha smesso di funzionare durante una demo al nostro cliente tra 30 minuti.", "team": "engineering", "urgent": true, "refund": false, "hard": true, "id": 111}
+{"text": "Avete uno sconto per studenti? Non ho fretta.", "team": "sales", "urgent": false, "refund": false, "hard": true, "id": 112}
+{"text": "Per favore annullate il mio abbonamento e rimborsate questo mese; me ne sono accorto solo oggi.", "team": "billing", "urgent": false, "refund": true, "hard": true, "id": 113}
+{"text": "L’email di reimpostazione non arriva mai e resto bloccato fuori prima dell’audit di domani.", "team": "engineering", "urgent": true, "refund": false, "hard": true, "id": 114}
+{"text": "Mi interessa la vostra offerta enterprise, qualcuno può chiamarmi questa settimana?", "team": "sales", "urgent": false, "refund": false, "hard": true, "id": 115}
+{"text": "Mi avete addebitato la carta 3 volte! Sistemate subito e rimborsatene due.", "team": "billing", "urgent": true, "refund": true, "hard": true, "id": 116}
+{"text": "Il pulsante di esportazione non fa nulla dall’ultimo aggiornamento.", "team": "engineering", "urgent": false, "refund": false, "hard": true, "id": 117}
+{"text": "Ci serve con urgenza una modifica al contratto prima della firma alle 17.", "team": "sales", "urgent": true, "refund": false, "hard": true, "id": 118}
+{"text": "Ho ricevuto un rimborso per l’ordine sbagliato; per favore correggetelo, senza fretta.", "team": "billing", "urgent": false, "refund": false, "hard": true, "id": 119}

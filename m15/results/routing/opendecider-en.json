@@ -1,0 +1,993 @@
+{
+  "setup": "opendecider-en",
+  "backend": "opendecider",
+  "lang": "en",
+  "train_lang": null,
+  "question": "team",
+  "dataset": "m15/data/tickets.jsonl",
+  "dataset_sha256": "008074cd1e6ddc506c3ec594a20e686422ebdd1988ab7addc3d28e6a30379340",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "sample_interval_ms": 50,
+  "idle_samples_mib": [
+    1429,
+    1429,
+    1429,
+    1429,
+    1429
+  ],
+  "peak_device_mib": 3215,
+  "additional_peak_mib": 1786,
+  "sampled_points": 1410,
+  "tickets": 120,
+  "median_label_latency_ms": 18.28172549721785,
+  "correct": 111,
+  "hard_correct": 19,
+  "invalid": 0,
+  "model_id": "manjunathshiva/opendecider-nano",
+  "device": "cuda",
+  "dtype": "float32",
+  "opendecider_version": "0.9.0",
+  "torch_version": "2.10.0+cu128",
+  "cases": [
+    {
+      "id": 0,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.6662363409996033,
+      "latency_ms": 22.72220200393349
+    },
+    {
+      "id": 1,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8700310587882996,
+      "latency_ms": 16.006181947886944
+    },
+    {
+      "id": 2,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.6518466472625732,
+      "latency_ms": 20.181936968583614
+    },
+    {
+      "id": 3,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8497588634490967,
+      "latency_ms": 17.928823013789952
+    },
+    {
+      "id": 4,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.7002761960029602,
+      "latency_ms": 20.05161700071767
+    },
+    {
+      "id": 5,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.5569392442703247,
+      "latency_ms": 20.148178038652986
+    },
+    {
+      "id": 6,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9283339977264404,
+      "latency_ms": 17.375273979268968
+    },
+    {
+      "id": 7,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5977586507797241,
+      "latency_ms": 18.71191296959296
+    },
+    {
+      "id": 8,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8098335862159729,
+      "latency_ms": 16.931327001657337
+    },
+    {
+      "id": 9,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.702090322971344,
+      "latency_ms": 15.996679023373872
+    },
+    {
+      "id": 10,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.9342293739318848,
+      "latency_ms": 18.6809659935534
+    },
+    {
+      "id": 11,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.6126484274864197,
+      "latency_ms": 17.911886039655656
+    },
+    {
+      "id": 12,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8100833296775818,
+      "latency_ms": 16.557711991481483
+    },
+    {
+      "id": 13,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8400987982749939,
+      "latency_ms": 18.47669098060578
+    },
+    {
+      "id": 14,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.764504075050354,
+      "latency_ms": 16.98934700107202
+    },
+    {
+      "id": 15,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9449136853218079,
+      "latency_ms": 24.974389001727104
+    },
+    {
+      "id": 16,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.6231878399848938,
+      "latency_ms": 19.186089979484677
+    },
+    {
+      "id": 17,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.7503896951675415,
+      "latency_ms": 15.220066998153925
+    },
+    {
+      "id": 18,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8991010189056396,
+      "latency_ms": 22.8641529683955
+    },
+    {
+      "id": 19,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.773210346698761,
+      "latency_ms": 20.671873004175723
+    },
+    {
+      "id": 20,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5079931020736694,
+      "latency_ms": 18.006568017881364
+    },
+    {
+      "id": 21,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9135852456092834,
+      "latency_ms": 17.099125019740313
+    },
+    {
+      "id": 22,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8739054799079895,
+      "latency_ms": 17.469969985540956
+    },
+    {
+      "id": 23,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8492556810379028,
+      "latency_ms": 16.007286962121725
+    },
+    {
+      "id": 24,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9184995889663696,
+      "latency_ms": 18.98880599765107
+    },
+    {
+      "id": 25,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.637308657169342,
+      "latency_ms": 18.684078997466713
+    },
+    {
+      "id": 26,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.5328755974769592,
+      "latency_ms": 19.088813045527786
+    },
+    {
+      "id": 27,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9363559484481812,
+      "latency_ms": 20.488007983658463
+    },
+    {
+      "id": 28,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8188429474830627,
+      "latency_ms": 17.675802984740585
+    },
+    {
+      "id": 29,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.9266470670700073,
+      "latency_ms": 16.928346012718976
+    },
+    {
+      "id": 30,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8929467797279358,
+      "latency_ms": 17.621306993532926
+    },
+    {
+      "id": 31,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8460974097251892,
+      "latency_ms": 18.27604998834431
+    },
+    {
+      "id": 32,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.4928930103778839,
+      "latency_ms": 20.460535015445203
+    },
+    {
+      "id": 33,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9322252869606018,
+      "latency_ms": 16.92413800628856
+    },
+    {
+      "id": 34,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8285247683525085,
+      "latency_ms": 15.89910703478381
+    },
+    {
+      "id": 35,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8666394352912903,
+      "latency_ms": 20.170653995592147
+    },
+    {
+      "id": 36,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9231215119361877,
+      "latency_ms": 15.762235037982464
+    },
+    {
+      "id": 37,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8740520477294922,
+      "latency_ms": 18.99120199959725
+    },
+    {
+      "id": 38,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8232158422470093,
+      "latency_ms": 16.229122993536294
+    },
+    {
+      "id": 39,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9449136853218079,
+      "latency_ms": 16.88640599604696
+    },
+    {
+      "id": 40,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5833975672721863,
+      "latency_ms": 17.587134963832796
+    },
+    {
+      "id": 41,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.9266470670700073,
+      "latency_ms": 18.298054055776447
+    },
+    {
+      "id": 42,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8986672163009644,
+      "latency_ms": 17.08389597479254
+    },
+    {
+      "id": 43,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8335500955581665,
+      "latency_ms": 15.8711529802531
+    },
+    {
+      "id": 44,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.764504075050354,
+      "latency_ms": 16.918164037633687
+    },
+    {
+      "id": 45,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8791283965110779,
+      "latency_ms": 18.12978700036183
+    },
+    {
+      "id": 46,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.9237781763076782,
+      "latency_ms": 15.106455015484244
+    },
+    {
+      "id": 47,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8651943802833557,
+      "latency_ms": 15.42191399494186
+    },
+    {
+      "id": 48,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9174110889434814,
+      "latency_ms": 18.778443045448512
+    },
+    {
+      "id": 49,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.7474536895751953,
+      "latency_ms": 15.275286976248026
+    },
+    {
+      "id": 50,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.5894525051116943,
+      "latency_ms": 20.122916961554438
+    },
+    {
+      "id": 51,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8560916781425476,
+      "latency_ms": 22.17144804308191
+    },
+    {
+      "id": 52,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5663495659828186,
+      "latency_ms": 17.123307974543422
+    },
+    {
+      "id": 53,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.6750627160072327,
+      "latency_ms": 17.638267017900944
+    },
+    {
+      "id": 54,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9439646601676941,
+      "latency_ms": 18.287401006091386
+    },
+    {
+      "id": 55,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8990066647529602,
+      "latency_ms": 20.225165004376322
+    },
+    {
+      "id": 56,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.5328755974769592,
+      "latency_ms": 19.034983997698873
+    },
+    {
+      "id": 57,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.922065019607544,
+      "latency_ms": 19.076216034591198
+    },
+    {
+      "id": 58,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.9047325849533081,
+      "latency_ms": 21.600881998892874
+    },
+    {
+      "id": 59,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.5569392442703247,
+      "latency_ms": 16.264458012301475
+    },
+    {
+      "id": 60,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8485224843025208,
+      "latency_ms": 15.538734034635127
+    },
+    {
+      "id": 61,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5420809388160706,
+      "latency_ms": 17.44957099435851
+    },
+    {
+      "id": 62,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.6044408679008484,
+      "latency_ms": 15.88070997968316
+    },
+    {
+      "id": 63,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9056122303009033,
+      "latency_ms": 18.81968299858272
+    },
+    {
+      "id": 64,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.902531623840332,
+      "latency_ms": 17.02349999686703
+    },
+    {
+      "id": 65,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.4262150228023529,
+      "latency_ms": 21.41479100100696
+    },
+    {
+      "id": 66,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.7918539643287659,
+      "latency_ms": 16.153339995071292
+    },
+    {
+      "id": 67,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.922419548034668,
+      "latency_ms": 18.928621022496372
+    },
+    {
+      "id": 68,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.7717878818511963,
+      "latency_ms": 22.225026972591877
+    },
+    {
+      "id": 69,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8239756226539612,
+      "latency_ms": 22.472606971859932
+    },
+    {
+      "id": 70,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8593416810035706,
+      "latency_ms": 18.167464004363865
+    },
+    {
+      "id": 71,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.6598429679870605,
+      "latency_ms": 23.061768035404384
+    },
+    {
+      "id": 72,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9215582013130188,
+      "latency_ms": 23.454711015801877
+    },
+    {
+      "id": 73,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.8493526577949524,
+      "latency_ms": 26.091495994478464
+    },
+    {
+      "id": 74,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.3717638850212097,
+      "latency_ms": 29.124794993549585
+    },
+    {
+      "id": 75,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9059193730354309,
+      "latency_ms": 19.265414972323924
+    },
+    {
+      "id": 76,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5684943199157715,
+      "latency_ms": 16.896173008717597
+    },
+    {
+      "id": 77,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.6853302121162415,
+      "latency_ms": 17.986228980589658
+    },
+    {
+      "id": 78,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.6534112095832825,
+      "latency_ms": 19.801368995103985
+    },
+    {
+      "id": 79,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5851929783821106,
+      "latency_ms": 17.20649702474475
+    },
+    {
+      "id": 80,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8527167439460754,
+      "latency_ms": 16.387748008128256
+    },
+    {
+      "id": 81,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8803977966308594,
+      "latency_ms": 20.57259000139311
+    },
+    {
+      "id": 82,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.7305108904838562,
+      "latency_ms": 14.92889504879713
+    },
+    {
+      "id": 83,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.7930783629417419,
+      "latency_ms": 20.773052994627506
+    },
+    {
+      "id": 84,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9291027784347534,
+      "latency_ms": 16.349950048606843
+    },
+    {
+      "id": 85,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.6471222639083862,
+      "latency_ms": 17.687924031633884
+    },
+    {
+      "id": 86,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8232176899909973,
+      "latency_ms": 19.277148006949574
+    },
+    {
+      "id": 87,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.922065019607544,
+      "latency_ms": 16.279231989756227
+    },
+    {
+      "id": 88,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5197259187698364,
+      "latency_ms": 15.815372986253351
+    },
+    {
+      "id": 89,
+      "team": "sales",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.5713905096054077,
+      "latency_ms": 16.881450021173805
+    },
+    {
+      "id": 90,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8367937803268433,
+      "latency_ms": 16.934802988544106
+    },
+    {
+      "id": 91,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.9238364696502686,
+      "latency_ms": 21.288231015205383
+    },
+    {
+      "id": 92,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.7975886464118958,
+      "latency_ms": 16.756142023950815
+    },
+    {
+      "id": 93,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.9296056628227234,
+      "latency_ms": 21.389456000179052
+    },
+    {
+      "id": 94,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.9342293739318848,
+      "latency_ms": 15.64205897739157
+    },
+    {
+      "id": 95,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.9266470670700073,
+      "latency_ms": 19.48555000126362
+    },
+    {
+      "id": 96,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8837676644325256,
+      "latency_ms": 16.247468010988086
+    },
+    {
+      "id": 97,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "confidence": 0.9237781763076782,
+      "latency_ms": 18.971928977407515
+    },
+    {
+      "id": 98,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "confidence": 0.8527167439460754,
+      "latency_ms": 17.48519402462989
+    },
+    {
+      "id": 99,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "confidence": 0.8100833296775818,
+      "latency_ms": 20.13406396145001
+    },
+    {
+      "id": 100,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.8951614499092102,
+      "latency_ms": 24.13842303212732
+    },
+    {
+      "id": 101,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.8254870772361755,
+      "latency_ms": 20.234873984009027
+    },
+    {
+      "id": 102,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.768140435218811,
+      "latency_ms": 23.461937031242996
+    },
+    {
+      "id": 103,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.9060056805610657,
+      "latency_ms": 22.701355977915227
+    },
+    {
+      "id": 104,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.9064847230911255,
+      "latency_ms": 24.40977399237454
+    },
+    {
+      "id": 105,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "confidence": 0.6590672135353088,
+      "latency_ms": 20.617361005861312
+    },
+    {
+      "id": 106,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "confidence": 0.6739054918289185,
+      "latency_ms": 18.207526009064168
+    },
+    {
+      "id": 107,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.9324637651443481,
+      "latency_ms": 22.255317016970366
+    },
+    {
+      "id": 108,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.7964591979980469,
+      "latency_ms": 24.42688902374357
+    },
+    {
+      "id": 109,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.9101356863975525,
+      "latency_ms": 20.957943983376026
+    },
+    {
+      "id": 110,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.5401366353034973,
+      "latency_ms": 15.5675089918077
+    },
+    {
+      "id": 111,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.8996590375900269,
+      "latency_ms": 18.154380028136075
+    },
+    {
+      "id": 112,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "confidence": 0.6518344283103943,
+      "latency_ms": 20.75428795069456
+    },
+    {
+      "id": 113,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.8389750123023987,
+      "latency_ms": 23.78205896820873
+    },
+    {
+      "id": 114,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.8643642067909241,
+      "latency_ms": 19.689105974975973
+    },
+    {
+      "id": 115,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "confidence": 0.8238509893417358,
+      "latency_ms": 15.608271001838148
+    },
+    {
+      "id": 116,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.9165673851966858,
+      "latency_ms": 16.217364987824112
+    },
+    {
+      "id": 117,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.8748873472213745,
+      "latency_ms": 16.66053698863834
+    },
+    {
+      "id": 118,
+      "team": "sales",
+      "hard": true,
+      "answer": "engineering",
+      "confidence": 0.36140716075897217,
+      "latency_ms": 21.159380965400487
+    },
+    {
+      "id": 119,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "confidence": 0.7566357254981995,
+      "latency_ms": 24.317531031556427
+    }
+  ]
+}

@@ -225,6 +225,9 @@ def main():
                         help='Hugging Face model used to render and count tokens for a GGUF run')
     parser.add_argument('--model-revision', default=REVISION,
                         help='exact Hugging Face commit for the GGUF model tokenizer')
+    parser.add_argument('--dataset', type=Path, default=DATASET,
+                        help='labelled tickets relative to the repository root, e.g. the Italian '
+                             'translation m15/data/tickets_it.jsonl; the prompt stays the same')
     parser.add_argument('--allow-partial-gpu-offload', action='store_true',
                         help='allow local comparison runs to keep model layers in system RAM')
     args = parser.parse_args()
@@ -236,7 +239,7 @@ def main():
         parser.error('--llama-server must point to the server executable')
 
     # Use the same tickets, expected labels and order for all configurations.
-    source = (Path(__file__).resolve().parents[1] / DATASET).read_bytes()
+    source = (Path(__file__).resolve().parents[1] / args.dataset).read_bytes()
     tickets = [json.loads(line) for line in source.splitlines() if line.strip()]
 
     # Sample the same physical GPU in every run. Take the median of five
@@ -277,7 +280,7 @@ def main():
         setup=args.setup,
         model=args.model_id if use_llama or use_ollama else MODEL,
         revision=args.model_revision if use_llama or use_ollama else REVISION,
-        dataset=DATASET.as_posix(),
+        dataset=args.dataset.as_posix(),
         dataset_sha256=hashlib.sha256(source).hexdigest(), prompt_sha256=prompt_sha256,
         gpu=subprocess.check_output(['nvidia-smi', '-i', '0', '--query-gpu=name',
                                      '--format=csv,noheader'], text=True).strip(),
