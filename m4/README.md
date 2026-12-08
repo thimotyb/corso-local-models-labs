@@ -21,6 +21,17 @@ for precision in bf16 int8 nf4; do
 done
 ```
 
+To see how a precision shares probability among all three teams for a few
+tickets, run `m4/label_distribution.py`. It uses the same prompt and
+checkpoint, loads BF16, INT8 and NF4 in turn, and records the generated reply
+and the probability of `billing`, `engineering` and `sales` (the module's
+example uses tickets 31 and 7):
+
+```bash
+python m4/label_distribution.py --tickets 31 7 \
+  --output m4/results/qwen3.5-0.8b/label-distribution.json
+```
+
 The script reads all 120 English tickets in the [original case-study dataset](../m15/data/tickets.jsonl).
 It uses the original team labels, `billing`, `engineering` and `sales`.
 The dataset contains 100 templated tickets and 20 hand-written hard tickets.

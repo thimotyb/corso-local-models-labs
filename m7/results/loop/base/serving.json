@@ -1,0 +1,987 @@
+{
+  "arm": "base",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "passes": 1,
+  "dataset_sha256": "008074cd1e6ddc506c3ec594a20e686422ebdd1988ab7addc3d28e6a30379340",
+  "prompt_sha256": "a9441eb069a0b9ffc682d050c7afa5b653a963ebdfa7bbb2b7a3ccdc340c4373",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "sample_interval_ms": 50,
+  "cache": "none",
+  "tickets": 120,
+  "idle_samples_mib": [
+    1419,
+    1419,
+    1419,
+    1419,
+    1419
+  ],
+  "peak_device_mib": 3064,
+  "additional_peak_mib": 1645,
+  "median_label_latency_ms": 206.64047650643624,
+  "correct": 88,
+  "hard_correct": 19,
+  "invalid": 3,
+  "cases": [
+    {
+      "id": 0,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 221.15156397921965,
+      "output_tokens": 1
+    },
+    {
+      "id": 1,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 206.54176798416302,
+      "output_tokens": 1
+    },
+    {
+      "id": 2,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 201.64575398666784,
+      "output_tokens": 1
+    },
+    {
+      "id": 3,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 204.30239802226424,
+      "output_tokens": 1
+    },
+    {
+      "id": 4,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 204.13139800075442,
+      "output_tokens": 1
+    },
+    {
+      "id": 5,
+      "team": "sales",
+      "hard": false,
+      "answer": "no",
+      "latency_ms": 203.007414995227,
+      "output_tokens": 1
+    },
+    {
+      "id": 6,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.22965100826696,
+      "output_tokens": 1
+    },
+    {
+      "id": 7,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 209.13893595570698,
+      "output_tokens": 1
+    },
+    {
+      "id": 8,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 210.13784199021757,
+      "output_tokens": 1
+    },
+    {
+      "id": 9,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 209.34502797899768,
+      "output_tokens": 1
+    },
+    {
+      "id": 10,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 211.48258802713826,
+      "output_tokens": 1
+    },
+    {
+      "id": 11,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 203.70769198052585,
+      "output_tokens": 1
+    },
+    {
+      "id": 12,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 207.64582097763196,
+      "output_tokens": 1
+    },
+    {
+      "id": 13,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 208.80445401417091,
+      "output_tokens": 1
+    },
+    {
+      "id": 14,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 202.9917259933427,
+      "output_tokens": 1
+    },
+    {
+      "id": 15,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 212.38766598980874,
+      "output_tokens": 1
+    },
+    {
+      "id": 16,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 217.99805102637038,
+      "output_tokens": 1
+    },
+    {
+      "id": 17,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 214.32667400222272,
+      "output_tokens": 1
+    },
+    {
+      "id": 18,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 209.93823203025386,
+      "output_tokens": 1
+    },
+    {
+      "id": 19,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.12376498663798,
+      "output_tokens": 1
+    },
+    {
+      "id": 20,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 217.55862998543307,
+      "output_tokens": 1
+    },
+    {
+      "id": 21,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 217.43531798711047,
+      "output_tokens": 1
+    },
+    {
+      "id": 22,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 209.26952495938167,
+      "output_tokens": 1
+    },
+    {
+      "id": 23,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 253.776966012083,
+      "output_tokens": 1
+    },
+    {
+      "id": 24,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 211.86016499996185,
+      "output_tokens": 1
+    },
+    {
+      "id": 25,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 200.91387402499095,
+      "output_tokens": 1
+    },
+    {
+      "id": 26,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 208.04975897772238,
+      "output_tokens": 1
+    },
+    {
+      "id": 27,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 197.1677879919298,
+      "output_tokens": 1
+    },
+    {
+      "id": 28,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 204.88492405274883,
+      "output_tokens": 1
+    },
+    {
+      "id": 29,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 228.0081600183621,
+      "output_tokens": 1
+    },
+    {
+      "id": 30,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.2041490096599,
+      "output_tokens": 1
+    },
+    {
+      "id": 31,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 202.62645999900997,
+      "output_tokens": 1
+    },
+    {
+      "id": 32,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 224.22777296742424,
+      "output_tokens": 1
+    },
+    {
+      "id": 33,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 204.31116101099178,
+      "output_tokens": 1
+    },
+    {
+      "id": 34,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 204.06404603272676,
+      "output_tokens": 1
+    },
+    {
+      "id": 35,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 217.95360697433352,
+      "output_tokens": 1
+    },
+    {
+      "id": 36,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 209.2248609988019,
+      "output_tokens": 1
+    },
+    {
+      "id": 37,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 206.2884519691579,
+      "output_tokens": 1
+    },
+    {
+      "id": 38,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 197.66809098655358,
+      "output_tokens": 1
+    },
+    {
+      "id": 39,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 208.14168598735705,
+      "output_tokens": 1
+    },
+    {
+      "id": 40,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 207.5169559684582,
+      "output_tokens": 1
+    },
+    {
+      "id": 41,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 196.99466199381277,
+      "output_tokens": 1
+    },
+    {
+      "id": 42,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 212.44672901229933,
+      "output_tokens": 1
+    },
+    {
+      "id": 43,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 206.73918502870947,
+      "output_tokens": 1
+    },
+    {
+      "id": 44,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 195.23712299996987,
+      "output_tokens": 1
+    },
+    {
+      "id": 45,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 204.7057889867574,
+      "output_tokens": 1
+    },
+    {
+      "id": 46,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 202.70326599711552,
+      "output_tokens": 1
+    },
+    {
+      "id": 47,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 191.61967100808397,
+      "output_tokens": 1
+    },
+    {
+      "id": 48,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 208.10284599428996,
+      "output_tokens": 1
+    },
+    {
+      "id": 49,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 213.50673999404535,
+      "output_tokens": 1
+    },
+    {
+      "id": 50,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 217.46159897884354,
+      "output_tokens": 1
+    },
+    {
+      "id": 51,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 215.91698098927736,
+      "output_tokens": 1
+    },
+    {
+      "id": 52,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.80257498659194,
+      "output_tokens": 1
+    },
+    {
+      "id": 53,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 193.0092889815569,
+      "output_tokens": 1
+    },
+    {
+      "id": 54,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 201.88336895080283,
+      "output_tokens": 1
+    },
+    {
+      "id": 55,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 199.9750790419057,
+      "output_tokens": 1
+    },
+    {
+      "id": 56,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 208.38022301904857,
+      "output_tokens": 1
+    },
+    {
+      "id": 57,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 221.2514759739861,
+      "output_tokens": 1
+    },
+    {
+      "id": 58,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 208.7604679982178,
+      "output_tokens": 1
+    },
+    {
+      "id": 59,
+      "team": "sales",
+      "hard": false,
+      "answer": "no",
+      "latency_ms": 201.2864220305346,
+      "output_tokens": 1
+    },
+    {
+      "id": 60,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 202.49606104334816,
+      "output_tokens": 1
+    },
+    {
+      "id": 61,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.46369499061257,
+      "output_tokens": 1
+    },
+    {
+      "id": 62,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 216.4642620482482,
+      "output_tokens": 1
+    },
+    {
+      "id": 63,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 210.4532570228912,
+      "output_tokens": 1
+    },
+    {
+      "id": 64,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 205.25853498838842,
+      "output_tokens": 1
+    },
+    {
+      "id": 65,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 204.18222196167335,
+      "output_tokens": 1
+    },
+    {
+      "id": 66,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 203.9337070309557,
+      "output_tokens": 1
+    },
+    {
+      "id": 67,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 202.666146971751,
+      "output_tokens": 1
+    },
+    {
+      "id": 68,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 201.33565395371988,
+      "output_tokens": 1
+    },
+    {
+      "id": 69,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 208.00163998501375,
+      "output_tokens": 1
+    },
+    {
+      "id": 70,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 209.27074301289394,
+      "output_tokens": 1
+    },
+    {
+      "id": 71,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 237.32833802932873,
+      "output_tokens": 1
+    },
+    {
+      "id": 72,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 217.78349101077765,
+      "output_tokens": 1
+    },
+    {
+      "id": 73,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.49878402380273,
+      "output_tokens": 1
+    },
+    {
+      "id": 74,
+      "team": "sales",
+      "hard": false,
+      "answer": "no",
+      "latency_ms": 200.03271498717368,
+      "output_tokens": 1
+    },
+    {
+      "id": 75,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 195.54734200937673,
+      "output_tokens": 1
+    },
+    {
+      "id": 76,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 213.4182220324874,
+      "output_tokens": 1
+    },
+    {
+      "id": 77,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 198.690713965334,
+      "output_tokens": 1
+    },
+    {
+      "id": 78,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 197.99079099902883,
+      "output_tokens": 1
+    },
+    {
+      "id": 79,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 211.00616396870464,
+      "output_tokens": 1
+    },
+    {
+      "id": 80,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 202.81678199535236,
+      "output_tokens": 1
+    },
+    {
+      "id": 81,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 217.8675740142353,
+      "output_tokens": 1
+    },
+    {
+      "id": 82,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 202.83933001337573,
+      "output_tokens": 1
+    },
+    {
+      "id": 83,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 199.5737770339474,
+      "output_tokens": 1
+    },
+    {
+      "id": 84,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 195.92637801542878,
+      "output_tokens": 1
+    },
+    {
+      "id": 85,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.412547045853,
+      "output_tokens": 1
+    },
+    {
+      "id": 86,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 202.12854398414493,
+      "output_tokens": 1
+    },
+    {
+      "id": 87,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 199.28711198735982,
+      "output_tokens": 1
+    },
+    {
+      "id": 88,
+      "team": "engineering",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 205.5178139708005,
+      "output_tokens": 1
+    },
+    {
+      "id": 89,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 208.53609696496278,
+      "output_tokens": 1
+    },
+    {
+      "id": 90,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 211.7374480003491,
+      "output_tokens": 1
+    },
+    {
+      "id": 91,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 281.4231239608489,
+      "output_tokens": 1
+    },
+    {
+      "id": 92,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 368.8001170521602,
+      "output_tokens": 1
+    },
+    {
+      "id": 93,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 269.40041896887124,
+      "output_tokens": 1
+    },
+    {
+      "id": 94,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 211.11793298041448,
+      "output_tokens": 1
+    },
+    {
+      "id": 95,
+      "team": "sales",
+      "hard": false,
+      "answer": "sales",
+      "latency_ms": 196.5380529873073,
+      "output_tokens": 1
+    },
+    {
+      "id": 96,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 212.11319300346076,
+      "output_tokens": 1
+    },
+    {
+      "id": 97,
+      "team": "engineering",
+      "hard": false,
+      "answer": "engineering",
+      "latency_ms": 213.44716800376773,
+      "output_tokens": 1
+    },
+    {
+      "id": 98,
+      "team": "sales",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 204.84258298529312,
+      "output_tokens": 1
+    },
+    {
+      "id": 99,
+      "team": "billing",
+      "hard": false,
+      "answer": "billing",
+      "latency_ms": 208.22792500257492,
+      "output_tokens": 1
+    },
+    {
+      "id": 100,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 200.80182200763375,
+      "output_tokens": 1
+    },
+    {
+      "id": 101,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 203.1976559665054,
+      "output_tokens": 1
+    },
+    {
+      "id": 102,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 203.0826270347461,
+      "output_tokens": 1
+    },
+    {
+      "id": 103,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 212.65012299409136,
+      "output_tokens": 1
+    },
+    {
+      "id": 104,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 204.88864200888202,
+      "output_tokens": 1
+    },
+    {
+      "id": 105,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 205.54941199952736,
+      "output_tokens": 1
+    },
+    {
+      "id": 106,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 207.41721196100116,
+      "output_tokens": 1
+    },
+    {
+      "id": 107,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 197.59973196778446,
+      "output_tokens": 1
+    },
+    {
+      "id": 108,
+      "team": "engineering",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 213.96188001381233,
+      "output_tokens": 1
+    },
+    {
+      "id": 109,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 205.7364889769815,
+      "output_tokens": 1
+    },
+    {
+      "id": 110,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 204.56285402178764,
+      "output_tokens": 1
+    },
+    {
+      "id": 111,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 204.54436301952228,
+      "output_tokens": 1
+    },
+    {
+      "id": 112,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 214.30638898164034,
+      "output_tokens": 1
+    },
+    {
+      "id": 113,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 209.84364702599123,
+      "output_tokens": 1
+    },
+    {
+      "id": 114,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 210.74351202696562,
+      "output_tokens": 1
+    },
+    {
+      "id": 115,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 209.63734097313136,
+      "output_tokens": 1
+    },
+    {
+      "id": 116,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 211.332269012928,
+      "output_tokens": 1
+    },
+    {
+      "id": 117,
+      "team": "engineering",
+      "hard": true,
+      "answer": "engineering",
+      "latency_ms": 206.3002780196257,
+      "output_tokens": 1
+    },
+    {
+      "id": 118,
+      "team": "sales",
+      "hard": true,
+      "answer": "sales",
+      "latency_ms": 263.4221389889717,
+      "output_tokens": 1
+    },
+    {
+      "id": 119,
+      "team": "billing",
+      "hard": true,
+      "answer": "billing",
+      "latency_ms": 210.32824204303324,
+      "output_tokens": 1
+    }
+  ]
+}

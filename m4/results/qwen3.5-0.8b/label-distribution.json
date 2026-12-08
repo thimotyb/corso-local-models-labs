@@ -1,0 +1,86 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "dataset": "m15/data/tickets.jsonl",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cases": [
+    {
+      "id": 31,
+      "text": "The checkout page returns a 500 error on order 1000. Please just fix it. No rush, whenever you have time.",
+      "team": "engineering",
+      "precision": "bf16",
+      "answer": "engineering",
+      "probabilities": {
+        "billing": 0.04638829082250595,
+        "engineering": 0.9317337870597839,
+        "sales": 0.0038077831268310547
+      },
+      "other": 0.01807013899087906
+    },
+    {
+      "id": 7,
+      "text": "I cannot log in and the reset email never arrives. I want my money back. Take your time.",
+      "team": "engineering",
+      "precision": "bf16",
+      "answer": "billing",
+      "probabilities": {
+        "billing": 0.6321042776107788,
+        "engineering": 0.26350027322769165,
+        "sales": 0.03566088527441025
+      },
+      "other": 0.0687345638871193
+    },
+    {
+      "id": 31,
+      "text": "The checkout page returns a 500 error on order 1000. Please just fix it. No rush, whenever you have time.",
+      "team": "engineering",
+      "precision": "int8",
+      "answer": "engineering",
+      "probabilities": {
+        "billing": 0.03254026919603348,
+        "engineering": 0.9509661197662354,
+        "sales": 0.0018357965163886547
+      },
+      "other": 0.014657814521342516
+    },
+    {
+      "id": 7,
+      "text": "I cannot log in and the reset email never arrives. I want my money back. Take your time.",
+      "team": "engineering",
+      "precision": "int8",
+      "answer": "engineering",
+      "probabilities": {
+        "billing": 0.3943256139755249,
+        "engineering": 0.5063241124153137,
+        "sales": 0.01963231712579727
+      },
+      "other": 0.0797179564833641
+    },
+    {
+      "id": 31,
+      "text": "The checkout page returns a 500 error on order 1000. Please just fix it. No rush, whenever you have time.",
+      "team": "engineering",
+      "precision": "nf4",
+      "answer": "billing",
+      "probabilities": {
+        "billing": 0.43303000926971436,
+        "engineering": 0.43303000926971436,
+        "sales": 0.003746443660929799
+      },
+      "other": 0.1301935377996415
+    },
+    {
+      "id": 7,
+      "text": "I cannot log in and the reset email never arrives. I want my money back. Take your time.",
+      "team": "engineering",
+      "precision": "nf4",
+      "answer": "billing",
+      "probabilities": {
+        "billing": 0.8306706547737122,
+        "engineering": 0.036497119814157486,
+        "sales": 0.009227917529642582
+      },
+      "other": 0.12360430788248777
+    }
+  ]
+}

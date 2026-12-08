@@ -1,0 +1,68 @@
+{
+  "arm": "loop3",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "passes": 3,
+  "core_layers": [
+    8,
+    15
+  ],
+  "trainable_parameters": 589826,
+  "steps": 24,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "gate_learning_rate": 0.01,
+  "rank": 8,
+  "alpha": 16,
+  "seed": 42,
+  "training_sha256": "3fc0479db7ad9a0fd61ff08b0edc34943803f300185c17cfd9d23a733e6ff62c",
+  "seconds": 25.033043287985492,
+  "peak_allocated_mib": 2138.94482421875,
+  "losses": [
+    {
+      "step": 1,
+      "validation_loss": 0.14997206048833,
+      "gates_tanh": [
+        -0.01,
+        -0.01
+      ]
+    },
+    {
+      "step": 6,
+      "validation_loss": 0.11571706997023688,
+      "gates_tanh": [
+        -0.059,
+        -0.059
+      ]
+    },
+    {
+      "step": 12,
+      "validation_loss": 0.07426240481436253,
+      "gates_tanh": [
+        -0.1141,
+        -0.1141
+      ]
+    },
+    {
+      "step": 18,
+      "validation_loss": 0.04719896511071258,
+      "gates_tanh": [
+        -0.1491,
+        -0.1497
+      ]
+    },
+    {
+      "step": 24,
+      "validation_loss": 0.023884177815893456,
+      "gates_tanh": [
+        -0.1769,
+        -0.1779
+      ]
+    }
+  ],
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.25.0",
+    "peft": "0.22.0"
+  }
+}

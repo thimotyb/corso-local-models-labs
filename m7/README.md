@@ -304,3 +304,59 @@ The [saved reports](results/lab4-experiment-2/) include the adapter and merged
 weights hashes and the per-ticket predictions. Compare each quantized run
 against the merged BF16 GGUF to measure the effect of quantization. Compare the
 two experiments at Q6_K to see what the LoRA update changed in the same format.
+
+## Lab · Loop the middle layers of the reference
+
+`loop_routing.py` keeps Qwen3.5-0.8B frozen and runs layers 8-15 (the
+"core") once, twice or three times per token. After each extra pass a gate
+moves the hidden state towards the new result by `tanh(g)`, and each extra pass
+has its own rank-8 LoRA on the MLP down projection of the core layers. The
+gates start at 0, so the untrained adapter gives exactly the base model.
+
+The same script also trains the plain LoRA of the first lab as the control,
+and measures all four arms with the same uncached greedy decoding:
+
+```bash
+for arm in lora loop2 loop3; do
+  python m7/loop_routing.py train --arm "$arm" --run "m7/results/loop/$arm"
+done
+for arm in base lora loop2 loop3; do
+  python m7/loop_routing.py measure --arm "$arm" --run "m7/results/loop/$arm"
+done
+```
+
+| Arm | Trainable parameters | Correct | Hard | Additional peak VRAM (MiB) | Median latency (ms) |
+|---|---:|---:|---:|---:|---:|
+| base | — | 88/120 | 19/20 | 1,645 | 206.6 |
+| lora | 319,488 | 99/120 | 19/20 | 1,641 | 206.5 |
+| loop2 | 294,913 | 97/120 | 19/20 | 1,647 | 287.7 |
+| loop3 | 589,826 | 98/120 | 19/20 | 1,649 | 365.1 |
+
+### Qwen4-35B-A3B with the published loop adapter
+
+`loop_qwen4_speed.py` runs the first 30 HumanEvalFix problems (Python, with
+tests; `data/humanevalpack-python-test.parquet` from `bigcode/humanevalpack`)
+on Qwen4-35B-A3B at 1, 2 and 3 passes, with Jason Titus's v2.2 loop adapter
+(`netprojects/Looped-Qwen4`, MIT). It records thinking tokens, decode speed,
+time per task and whether the fixed function passes the tests. It needs the
+patched llama.cpp described in [`patches/README.md`](patches/README.md), the
+`Q4_K_XL` GGUF from `netprojects/Qwen4-35B-A3B-GGUF` (38.8 GB) and the loop
+file `looped-qwen4-loop.gguf`, both under `.models/`. With 16 GB of VRAM the
+experts of the MoE layers stay in system memory (`--n-cpu-moe 40`).
+
+```bash
+for t in 1 2 3; do
+  python m7/loop_qwen4_speed.py --passes "$t" --tasks 30 --output "m7/results/loop-qwen4/t$t.json"
+done
+```
+
+| Passes | Fixed | Thinking tokens (mean) | Generated tokens (mean) | Decode tok/s (median) | Time for 30 problems (s) |
+|---|---:|---:|---:|---:|---:|
+| 1 (stock) | 26/30 | 134 | 349 | 21.8 | 653 |
+| 2 | 26/30 | 89 | 286 | 16.0 | 695 |
+| 3 | 26/30 | 66 | 247 | 12.6 | 772 |
+
+The loop halves the thinking but slows every token to 58% at three passes,
+and the fixed function itself does not get shorter, so the 30 problems take
+18% longer. Only the problems with long thinking finish sooner: Python/20 goes
+from 1,652 thinking tokens and 113 s to 150 tokens and 39 s.

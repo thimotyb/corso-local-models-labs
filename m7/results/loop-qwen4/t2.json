@@ -1,0 +1,321 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_XL.gguf",
+  "passes": 2,
+  "effort": "high",
+  "max_tokens": 12288,
+  "server_args": "--n-cpu-moe 40",
+  "loop_log": [
+    "0.01.391.104 W load_arch_hparams: qwen4exp loop: 2 passes over layers [12, 28), LoopCD omega 0.000, 56 cache slots"
+  ],
+  "tasks": 30,
+  "passed": 26,
+  "median_seconds": 21.662688126030844,
+  "total_seconds": 694.6498314270866,
+  "mean_thinking_tokens": 89.2,
+  "median_thinking_tokens": 27.5,
+  "mean_completion_tokens": 286.1,
+  "median_decode_tok_s": 16.032262445487575,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "cases": [
+    {
+      "task_id": "Python/0",
+      "seconds": 67.15649857698008,
+      "completion_tokens": 957,
+      "thinking_tokens": 299,
+      "finish": "stop",
+      "decode_tok_s": 15.789359114868347,
+      "prompt_tok_s": 89.8090628355474,
+      "passed": true
+    },
+    {
+      "task_id": "Python/1",
+      "seconds": 43.654164234991185,
+      "completion_tokens": 622,
+      "thinking_tokens": 228,
+      "finish": "stop",
+      "decode_tok_s": 16.119590855192577,
+      "prompt_tok_s": 79.85221381324116,
+      "passed": false
+    },
+    {
+      "task_id": "Python/2",
+      "seconds": 24.846792138996534,
+      "completion_tokens": 351,
+      "thinking_tokens": 113,
+      "finish": "stop",
+      "decode_tok_s": 16.21610827578893,
+      "prompt_tok_s": 68.53449359925555,
+      "passed": true
+    },
+    {
+      "task_id": "Python/3",
+      "seconds": 24.327801638981327,
+      "completion_tokens": 336,
+      "thinking_tokens": 15,
+      "finish": "stop",
+      "decode_tok_s": 16.144640557650344,
+      "prompt_tok_s": 100.76072923365614,
+      "passed": true
+    },
+    {
+      "task_id": "Python/4",
+      "seconds": 20.556190110044554,
+      "completion_tokens": 272,
+      "thinking_tokens": 13,
+      "finish": "stop",
+      "decode_tok_s": 16.211514925391437,
+      "prompt_tok_s": 86.88743692689498,
+      "passed": true
+    },
+    {
+      "task_id": "Python/5",
+      "seconds": 11.654740473022684,
+      "completion_tokens": 135,
+      "thinking_tokens": 18,
+      "finish": "stop",
+      "decode_tok_s": 16.227127470262275,
+      "prompt_tok_s": 84.38892323049238,
+      "passed": true
+    },
+    {
+      "task_id": "Python/6",
+      "seconds": 25.044038004009053,
+      "completion_tokens": 349,
+      "thinking_tokens": 94,
+      "finish": "stop",
+      "decode_tok_s": 16.155531342891404,
+      "prompt_tok_s": 100.77700233855073,
+      "passed": true
+    },
+    {
+      "task_id": "Python/7",
+      "seconds": 7.14677412097808,
+      "completion_tokens": 57,
+      "thinking_tokens": 13,
+      "finish": "stop",
+      "decode_tok_s": 15.233498245019396,
+      "prompt_tok_s": 90.92876351347562,
+      "passed": true
+    },
+    {
+      "task_id": "Python/8",
+      "seconds": 11.858191687031649,
+      "completion_tokens": 127,
+      "thinking_tokens": 14,
+      "finish": "stop",
+      "decode_tok_s": 15.89826322830133,
+      "prompt_tok_s": 82.34497781087688,
+      "passed": true
+    },
+    {
+      "task_id": "Python/9",
+      "seconds": 24.421589758014306,
+      "completion_tokens": 329,
+      "thinking_tokens": 21,
+      "finish": "stop",
+      "decode_tok_s": 16.28081143564195,
+      "prompt_tok_s": 87.93549576366652,
+      "passed": false
+    },
+    {
+      "task_id": "Python/10",
+      "seconds": 38.368935518024955,
+      "completion_tokens": 574,
+      "thinking_tokens": 255,
+      "finish": "stop",
+      "decode_tok_s": 16.425151016794246,
+      "prompt_tok_s": 93.64059263565478,
+      "passed": true
+    },
+    {
+      "task_id": "Python/11",
+      "seconds": 37.17691203800496,
+      "completion_tokens": 557,
+      "thinking_tokens": 194,
+      "finish": "stop",
+      "decode_tok_s": 16.402183909487082,
+      "prompt_tok_s": 80.9194963921823,
+      "passed": false
+    },
+    {
+      "task_id": "Python/12",
+      "seconds": 27.463384387025144,
+      "completion_tokens": 340,
+      "thinking_tokens": 37,
+      "finish": "stop",
+      "decode_tok_s": 14.91267441395499,
+      "prompt_tok_s": 54.53200029025798,
+      "passed": false
+    },
+    {
+      "task_id": "Python/13",
+      "seconds": 11.517891541006975,
+      "completion_tokens": 103,
+      "thinking_tokens": 16,
+      "finish": "stop",
+      "decode_tok_s": 15.899331666917108,
+      "prompt_tok_s": 51.298283646843295,
+      "passed": true
+    },
+    {
+      "task_id": "Python/14",
+      "seconds": 12.407775297004264,
+      "completion_tokens": 102,
+      "thinking_tokens": 15,
+      "finish": "stop",
+      "decode_tok_s": 15.998357713140892,
+      "prompt_tok_s": 36.17933457690928,
+      "passed": true
+    },
+    {
+      "task_id": "Python/15",
+      "seconds": 9.611239920952357,
+      "completion_tokens": 45,
+      "thinking_tokens": 9,
+      "finish": "stop",
+      "decode_tok_s": 15.831876980558814,
+      "prompt_tok_s": 35.04849020262607,
+      "passed": true
+    },
+    {
+      "task_id": "Python/16",
+      "seconds": 13.20552678097738,
+      "completion_tokens": 123,
+      "thinking_tokens": 96,
+      "finish": "stop",
+      "decode_tok_s": 15.771979578647688,
+      "prompt_tok_s": 42.03751427774146,
+      "passed": true
+    },
+    {
+      "task_id": "Python/17",
+      "seconds": 14.648677951015998,
+      "completion_tokens": 102,
+      "thinking_tokens": 34,
+      "finish": "stop",
+      "decode_tok_s": 15.865727562208969,
+      "prompt_tok_s": 61.55052919331193,
+      "passed": true
+    },
+    {
+      "task_id": "Python/18",
+      "seconds": 37.26304421201348,
+      "completion_tokens": 493,
+      "thinking_tokens": 199,
+      "finish": "stop",
+      "decode_tok_s": 15.911484540860855,
+      "prompt_tok_s": 47.81522666330047,
+      "passed": true
+    },
+    {
+      "task_id": "Python/19",
+      "seconds": 22.769186142017134,
+      "completion_tokens": 157,
+      "thinking_tokens": 11,
+      "finish": "stop",
+      "decode_tok_s": 15.290482409819235,
+      "prompt_tok_s": 28.754441997066213,
+      "passed": true
+    },
+    {
+      "task_id": "Python/20",
+      "seconds": 58.28366915101651,
+      "completion_tokens": 777,
+      "thinking_tokens": 276,
+      "finish": "stop",
+      "decode_tok_s": 15.850374750042551,
+      "prompt_tok_s": 62.558158688180434,
+      "passed": true
+    },
+    {
+      "task_id": "Python/21",
+      "seconds": 13.51786111597903,
+      "completion_tokens": 104,
+      "thinking_tokens": 10,
+      "finish": "stop",
+      "decode_tok_s": 15.728230830569695,
+      "prompt_tok_s": 88.2425911652727,
+      "passed": true
+    },
+    {
+      "task_id": "Python/22",
+      "seconds": 13.745636396983173,
+      "completion_tokens": 123,
+      "thinking_tokens": 45,
+      "finish": "stop",
+      "decode_tok_s": 16.14262885886566,
+      "prompt_tok_s": 44.10907830178233,
+      "passed": true
+    },
+    {
+      "task_id": "Python/23",
+      "seconds": 6.111393958039116,
+      "completion_tokens": 29,
+      "thinking_tokens": 7,
+      "finish": "stop",
+      "decode_tok_s": 16.29317473091531,
+      "prompt_tok_s": 32.298021922787036,
+      "passed": true
+    },
+    {
+      "task_id": "Python/24",
+      "seconds": 39.1698835589923,
+      "completion_tokens": 562,
+      "thinking_tokens": 240,
+      "finish": "stop",
+      "decode_tok_s": 16.066167177834256,
+      "prompt_tok_s": 51.68591503153636,
+      "passed": true
+    },
+    {
+      "task_id": "Python/25",
+      "seconds": 25.990212162956595,
+      "completion_tokens": 348,
+      "thinking_tokens": 260,
+      "finish": "stop",
+      "decode_tok_s": 16.24272529525951,
+      "prompt_tok_s": 113.95195932429674,
+      "passed": true
+    },
+    {
+      "task_id": "Python/26",
+      "seconds": 29.238874636997934,
+      "completion_tokens": 388,
+      "thinking_tokens": 119,
+      "finish": "stop",
+      "decode_tok_s": 16.236794388563858,
+      "prompt_tok_s": 53.19422530524034,
+      "passed": true
+    },
+    {
+      "task_id": "Python/27",
+      "seconds": 6.656748090055771,
+      "completion_tokens": 30,
+      "thinking_tokens": 6,
+      "finish": "stop",
+      "decode_tok_s": 15.86851675332336,
+      "prompt_tok_s": 37.61322808170902,
+      "passed": true
+    },
+    {
+      "task_id": "Python/28",
+      "seconds": 7.408544873003848,
+      "completion_tokens": 37,
+      "thinking_tokens": 8,
+      "finish": "stop",
+      "decode_tok_s": 15.561181595098919,
+      "prompt_tok_s": 36.44904609991914,
+      "passed": true
+    },
+    {
+      "task_id": "Python/29",
+      "seconds": 9.42765295197023,
+      "completion_tokens": 54,
+      "thinking_tokens": 11,
+      "finish": "stop",
+      "decode_tok_s": 16.090138778964906,
+      "prompt_tok_s": 38.23523919698884,
+      "passed": true
+    }
+  ]
+}
