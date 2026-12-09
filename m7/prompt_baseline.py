@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from huggingface_hub import snapshot_download
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-from train import MODEL, REVISION, SYSTEM
+from queue_codes_qlora import MODEL, REVISION, SYSTEM
 
 
 def main():

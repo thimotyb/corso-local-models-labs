@@ -223,13 +223,13 @@ Pod with `python scripts/runpodctl.py pod delete <POD_ID>`.
 
 ## Optional lab · Learn internal queue codes with QLoRA
 
-[train.py](train.py) and [01_unsloth_qlora.ipynb](01_unsloth_qlora.ipynb)
+[queue_codes_qlora.py](queue_codes_qlora.py) and [01_unsloth_qlora.ipynb](01_unsloth_qlora.ipynb)
 show the smaller Qwen3-0.6B NF4 exercise with the invented queue codes
 A17, B42 and C93. It has 24 training, 6 validation and 9 test examples.
 Its saved results measure that separate task.
 
 ```bash
-python m7/train.py --steps 60 --output m7/results/my-queue-codes
+python m7/queue_codes_qlora.py --steps 60 --output m7/results/my-queue-codes
 python m7/prompt_baseline.py --run m7/results/my-queue-codes
 ```
 
